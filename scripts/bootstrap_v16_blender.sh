@@ -35,7 +35,7 @@ if [ ! -x "${VENV_DIR}/bin/python3" ]; then
   python3 -m venv "${VENV_DIR}"
 fi
 
-if ! LD_LIBRARY_PATH="${SHIM_DIR}" "${VENV_DIR}/bin/python3" -c "import bpy, trimesh, skimage, PIL, imageio_ffmpeg" >/dev/null 2>&1; then
+if ! LD_LIBRARY_PATH="${SHIM_DIR}" "${VENV_DIR}/bin/python3" -c "import bpy, trimesh, skimage, PIL, imageio_ffmpeg, soundfile, pedalboard, pyloudnorm" >/dev/null 2>&1; then
   "${VENV_DIR}/bin/pip" install --upgrade pip -q
   "${VENV_DIR}/bin/pip" install -r "${REPO_ROOT}/requirements-v16.txt"
 fi
