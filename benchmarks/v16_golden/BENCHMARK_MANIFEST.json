@@ -1,0 +1,63 @@
+{
+  "benchmark_id": "MONARCH_V16_BLENDER_CYCLES_GOLDEN",
+  "engine": "Blender 4.5.17 LTS Headless (CYCLES + OpenImageDenoise RGB_ALBEDO_NORMAL)",
+  "reference_deliverable": {
+    "project_dir": "projects/planthopper-gears-v16-pilot",
+    "google_drive_folder_url": "https://drive.google.com/drive/folders/1jOG-4abpg9JAuk8s29pBHCARKAItgkYr",
+    "google_drive_video_url": "https://drive.google.com/file/d/1TJNxXKKw8f7y5ybNMj6Rgm32YZzxoGy2/view?usp=drivesdk",
+    "resolution": "1080x1920",
+    "fps": 30,
+    "frames_rendered": 552,
+    "duration_sec": 18.4,
+    "integrated_loudness_lufs": -14.3,
+    "true_lra_lu": 1.7
+  },
+  "golden_frames": [
+    {
+      "file": "01_S01_macro_nymph_1080p.jpg",
+      "shot": "S01 (0.00s - 4.03s)",
+      "must_match_qualities": [
+        "106k+ triangle Smooth-SDF organic body with zero CSG primitive intersection seams",
+        "Principled BSDF v2 Burley SSS (scale ~0.014) + Pointiness ridge/groove melanin + Voronoi mottling",
+        "Bulging faceted ruby compound eye seated in smooth raised sclerotized ocular collar",
+        "Outward surface-normal sensory micro-setae bristles catching warm rim sun",
+        "Refractive IOR 1.333 morning dewdrop on veined botanical leaf + creamy optical macro bokeh"
+      ]
+    },
+    {
+      "file": "02_S02A_swiss_horology_1080p.jpg",
+      "shot": "S02A (4.03s - 6.37s)",
+      "must_match_qualities": [
+        "Spoked 18k yellow-rose gold escapement gears with circular sunburst Wave->Rings normal brushing",
+        "Outward-verified face normals (zero inverted-normal blue tint or fireflies)",
+        "High-contrast dark gunmetal Geneva-striped steel plate + synthetic crimson ruby jewel bearing"
+      ]
+    },
+    {
+      "file": "03_S02B_sem_trochanter_gears_1080p.jpg",
+      "shot": "S02B (6.37s - 8.80s)",
+      "must_match_qualities": [
+        "True Scanning Electron Micrograph (SEM) Layer Weight grazing secondary-electron rim emission",
+        "Curved 3D asymmetric trochanter gear strips capped with concentric domed rings + Taubin smoothing (zero radial fan streaks)",
+        "ASCII-clean '50 um SEM' calibration bar (zero Tofu glyphs)"
+      ]
+    },
+    {
+      "file": "04_S03_cambridge_street_vault_1080p.jpg",
+      "shot": "S03 (8.80s - 15.07s)",
+      "must_match_qualities": [
+        "All AR ShadowQuad / bounding Icosphere helpers stripped so tires contact wet cobblestone at exact Z = 0.000",
+        "Photographed brick diffuse + roughness + bump maps with physical mortar relief",
+        "Live ballistic range telemetry pill + clean broadcast subtitle framing"
+      ]
+    },
+    {
+      "file": "05_S04_gearless_yaw_tumble_1080p.jpg",
+      "shot": "S04 (15.07s - 18.40s)",
+      "must_match_qualities": [
+        "Tack-sharp millimeter-calibrated aperture_fstop (0.55 - 0.65) keeping tumbling organism sharp against emerald-gold garden bokeh",
+        "Clean Beat-2 VO sentence boundary cut with smooth cosine audio fade-out"
+      ]
+    }
+  ]
+}
