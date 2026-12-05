@@ -1,0 +1,39 @@
+# Python & Virtual Environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build Caches, Heavy Renders & Scratch Directories
+.cache/
+.arena/
+node_modules/
+dist/
+build/
+out/
+Unselected files/
+projects/*/frames_*/
+projects/*/lookdev/
+projects/*/meshes/
+projects/*/renders/
+*.blend1
+
+# Ephemeral Turn Scratch Files (keep index.html + core portfolio media clean)
+build_master_audio_v2.py
+generate_scifi_video*.py
+sci-fi-cinema.html
+google_drive/
+monarch_invincible_sdk/
+tools/
+projects/planthopper-gears-v15/
+media/Decoded-MP4-Proof-Sheet*
+media/eclipse-protocol-*
+media/planthopper-gears-v15*
+media/planthopper-gears-v16-pilot-20s.mp4
+
+# OS / Editor
+.DS_Store
+*.swp

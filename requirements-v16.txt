@@ -1,0 +1,9 @@
+# Monarch Studio V16 Cinema Benchmark Stack (Python 3.11, Headless Linux x86_64)
+bpy==4.5.17
+numpy==1.26.4
+scipy==1.17.1
+scikit-image==0.26.0
+trimesh==5.2.2
+pillow>=10.4.0
+imageio>=2.36.0
+imageio-ffmpeg>=0.5.1
