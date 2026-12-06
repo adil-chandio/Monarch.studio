@@ -108,6 +108,21 @@ Use this table when the user asks "how long will this take" — quote the phase,
 | Video/deliverable | `scripts/verify_v16_gate.py <mp4> --scripts <compositor>` | V17.1 full film: `passed: true`, `errors: []` |
 | Audio | `scripts/verify_audio_gate.py <wav> --profile master` | V17.1 full master: `passed: true` (`-14.0 LUFS`, `-0.99 dBTP`, `+20.6 dB` warmth) |
 | Audio (negative control) | same, on a deliberately re-harshened master (`+9 dB @ 3–7 kHz`) | `passed: false` (`+11.6 dB` warmth, `-16.1 LUFS`, `>8.5 kHz` leakage) |
+| Leg IK (contact) | `scripts/verify_ik_gate.py` | plant drift `0.000 mm`, `0` reach violations, `0` knee inversions; rig-locked control skates `1.193 mm` |
+| Aspect honesty | `scripts/verify_multi_aspect_gate.py` | `16:9` / `1:1` exact within one even-pixel step; subject-aware crop retains `100%` of detail energy vs `0%` blind |
+| Trap-jaw latch | `projects/trapjaw-latch-pilot/trapjaw_physics.py` | stroke `0.1298 ms`, tip `55.87 m/s`, `85.0 µJ`, tip accel `2.84e5 g` (solved k = `1.723e-5` N·m/rad) |
+| Macro DOF trap | `blender_trapjaw_engine.py` | at a `2 mm` working distance the `0.48–0.65` mm-scene f-stop law is a `~0.1 mm` focal slice (everything is mush, `f/11` did not save it). Fix the framing, not the f-stop |
+| 2 workers on 2 vCPUs | `scripts/render_parallel.py` | **slower**: 6.0 f/min vs 7.7 f/min single (Cycles already saturates both cores; 3 GB RAM thrashes). Sharding is for real core counts, not this box |
+| Render tier economics | `bombardier_engine` | 960x540/spp6 = `7.8 s/frame`; 720x405/spp4 = `2.3 s`; 640x360/spp4 = `1.5 s`. Pixels x samples is the only order-of-magnitude lever (see docs/FASTLANE_PLAN.md) |
+| Bombardier engine optics | `blender_bombardier_engine.py` | at 1 BU = 1 mm this subject sits 150-220 mm from the lens, so `AREA` lights need six-figure watts — the first lookdev frame was pure black. `SUN` lamps carry no distance term and fixed it in one pass |
+| Trap-jaw render cost | `blender_trapjaw_engine.py` | `7 s/frame` at `540x960` `spp 6` + motion blur; **`25 s/frame` when 18 refractive dust motes were in shot** — emissive motes fixed it |
+| Trap-jaw pilot master | `media/trapjaw-latch-pilot.mp4` | `12.0 s`, `360` frames, `1080x1920`, `4.7 MiB`, `8.2 s/frame` render, frame gate clean |
+| Trap-jaw audio | `build_trapjaw_audio.py` | `-14.36 LUFS`, peak `-1.50 dBFS` with `BrickwallLimiter(ceiling_db=...)`; a tanh "limiter" measured `-20.9 LUFS` and was replaced |
+| Thumbnail provenance | `scripts/verify_distribution.py --self-test` | own frames `0.833–0.993` ssim / colour `~2`; another film `0.074–0.288` / colour `37–88` (bars `0.70` and `12`) |
+| GPU parity bars | `scripts/verify_gpu_parity.py --real-check` | same seed `1.0000`; re-seed `0.9962` (passes); light `80%` → SSIM `0.9955` passes structure but `mean_delta 0.0207` fails tone |
+| Season arc | `scripts/verify_series_gate.py` | 6 episodes, `+5.0` orders of consequence, siblings diverge `30–53%`, finale callback `33%`; 9/9 negative cases caught |
+| Originality | `scripts/verify_anti_clone.py` | identical film `0%`, unrelated film `81%` (threshold `65%`) |
+| Biomechanics (catapult) | `scripts/verify_physics_gate.py` | `418.08 G` peak, `0.556 ms` stroke, `1.458 m/s`, `25.3%` energy transfer, `0` latch leak; yaw `3.58 deg` geared vs `35.77 deg` gearless (`10x`) |
 | Frame sequence | `scripts/verify_frames.py <frames>` | V17.1 master: `2,298` frames, longest hold **`0.00 s`**, `0` duplicate pairs, `53.3` cut/motion spikes per min, first-frame motion `3.14` |
 | Audio (shipped AAC) | `scripts/verify_audio_gate.py --from-mp4 <mp4>` | `-14.01 LUFS`, `-1.00 dBTP`, `+20.59 dB` warmth — passes, but the peak sits **exactly** on the ceiling |
 | Repo self-audit | `scripts/audit_repo.py` | `12/12` green (assets, doc links, compiles, both gates forced to fail) |
@@ -144,3 +159,26 @@ Use this table when the user asks "how long will this take" — quote the phase,
 | Shipped AAC (`256k`, 48 kHz) | `-14.01 LUFS` | **`-1.00 dBTP`** |
 
 AAC is lossy and re-shapes peaks: a master cut at `-1.0` can ship **at** the ceiling or `0.1 dB` over it on a different encoder build. Master to **`-1.5 dBTP`** so every codec downstream lands at or below `-1.0`. Verify with `--from-mp4`, never on the WAV alone.
+
+## 2026-12-04 — tier B measured on the real engines (not a benchmark scene)
+
+The `2.3 s/frame` tier-B figure held, but only when nothing else is running on the
+box. Measured on the Act II section engine at `720x405 / spp 4`: **2.30 s/frame**
+with a clean CPU. The same shot measured **3.4 s/frame** while a second Blender
+process was doing lookdev on the other core — i.e. contention costs ~50 %, which
+is why the plan's "two workers" result was never a speed-up.
+
+| config | measured | 14,880 frames |
+|---|---|---|
+| 720x405 spp4, clean | 2.30 s/f | **9.5 h** |
+| 720x405 spp4, contended | 3.4 s/f | 14.1 h |
+| 640x360 spp4 | 1.5 s/f | 6.2 h (rejected: tier C) |
+
+Volume step rate, bounce caps and OIDN prefilter were all A/B tested and changed
+nothing (18 s vs 18 s for four frames); the cost is path tracing at 291k pixels
+on two cores, not the haze. The smaller haze box (`120x120x70` instead of
+`400x400x220`) is kept anyway because it is free.
+
+**Act III** is now an engine (`projects/bombardier-beetle/blender_bombardier_act3.py`):
+five archetypes (`card`, `explode`, `lab`, `macro`, `foam`, `duel`) cover the
+twenty argument shots, with the same night-bench light language as Act II.

@@ -1,0 +1,138 @@
+# Eaten Alive — Then It Fired From Inside
+# ---------------------------------------------------------------------------
+# Compiled from the Bombardier Beetle script pack (Stage 2, v1).
+# Corrections made against the primary literature — see the FACT rows:
+#   * the pack's "~70 micro-explosions at ~500 per second" does not match
+#     Arndt et al. 2015 (median 13 explosions per spray; 341-976 Hz, median 667 Hz)
+#   * "about twenty shots then empty" is pop-science, not a measured magazine
+#     size -> demoted to EV2 and removed from the spoken numbers
+# Those two fixes also invalidate the A/B title "500 Explosions a Second".
+
+TITLE: Eaten Alive — Then It Fired From Inside
+TOPIC: How a bombardier beetle builds a chemical cannon inside its own abdomen, and how it survives being swallowed by the animal it shoots
+SERIES: chemistry-of-small-things
+EPISODE: 1
+ASPECT: 16:9
+FPS: 24
+DURATION: 620
+LANGUAGE: en
+ENGINE: bombardier
+ENGINE_PATH: projects/bombardier-beetle/blender_bombardier_engine.py
+LOGLINE: A beetle that keeps a boiling pulse-jet in its abdomen, survives a toad's stomach for up to 562 days, and makes engineers copy its rhythm.
+PACE: 125
+ANSWER_AT: 490
+SILENCE_AT: 520
+QUESTION: The toad just swallowed it whole — so how is this beetle still alive?
+PREMISE: A weapon that explodes inside an animal should kill the animal that carries it.
+SAME_PROP: yes
+
+WORLD: forest_floor_night__wet_leaf_litter__macro_lab_hybrid
+PALETTE: bark_umber, chitin_black, quinone_amber, stomach_pink, steam_white, lab_cyan
+INSTRUMENTS: synchrotron_xray_beam, high_speed_camera_2000fps, glass_reaction_chamber, toad_dissection_tray, macro_probe_lens
+MATERIALS: pulse_train_pops, sub_bass_heartbeat, wet_gurgle, typewriter_ticks, glass_room_tone, relief_string_swell
+SOUND_CHOSEN: pulse_train_pops, sub_bass_heartbeat, wet_gurgle, typewriter_ticks, relief_string_swell
+SOUND_BANNED: orchestral_trailer_hits, stock_whoosh_transitions, ambient_pad_bed
+LOOP_OBJECT: the same beetle on the same wet leaf, abdomen raised and aiming, exactly as the first frame showed it
+
+SPINE: The spine is a pressure budget. Two reservoirs hold a defused mix, a valve gates it into an enzyme-lined chamber, the reaction pushes the mixture to 100 °C — the boiling point of water — in a few milliseconds, the pressure shuts the valve in less time than the reaction takes to travel backwards, and the jet leaves at the tip of the abdomen rather than through it. Every beat spends or withholds pressure.
+STAKES: Your own kitchen has the same two chemicals under the sink — peroxide and a reducer — and mixing them does nothing but turn brown. That is the experiment the film runs on screen, and it is the reason the beetle's cannon is chemistry with a trigger rather than chemistry that happens by accident.
+SCALE: The whole weapon is smaller than a grain of rice, and it throws a jet at 10 m/s, hot enough to reach the boiling point of water, which is a range of numbers that does not belong to something you can hold between two fingers.
+IMAGE: One image carries the film: a beetle walking out of a toad's mouth after up to 107 min inside, covered in mucus, on its own legs. Every act either builds the machine that makes that possible or argues about whether it could exist at all, and the last frame is identical to the first.
+REVERSAL: The premise is that the cannon is irreducibly complex and half a cannon would kill its owner. The film disproves its own premise with the same object it opened on: a living beetle called Metrius foams the identical mixture out of the identical glands rather than firing it, with no valve, no chamber pressure and no aim — a half-built cannon that wins fights.
+INSTRUMENT: The instrument is the reaction chamber itself, filmed from inside: synchrotron X-rays through a living beetle at two thousand frames per second turn an argument about design into a pressure trace you can read faster than any diagram, which is why the argument dies on film rather than in a footnote.
+TRUTH: Every number on screen carries a tag. Measured and published values are tagged measured, and the numbers on screen are the published ones: a median of 13 explosions per spray and 43 % of toads vomiting, not the popular 70 and the invented magazine count. The sequence of evolutionary steps is tagged as still unproven in its details, and the magazine size is tagged contested because the popular figure is not a measured value. The film says out loud which rung of the ladder nobody has evidence for.
+SOUND: Sound identity is mechanical: a pulse train of dry pops recorded tight and pitched at the measured 976 Hz ceiling, a sub-bass heartbeat under the toad, a wet gurgle for the stomach, and typewriter ticks for claims. No orchestral hit appears anywhere in the film, the score is thinner than the room tone, and the pops are the only thing allowed to be loud.
+RESTRAINT: No explosions on screen that the beetle did not make. No slow-motion shot without a number attached to it. The score stops for one beat before the vomit, because the reveal is a sound inside a body and a chord would cover it up.
+LOOP: The first frame and the last frame are the same beetle on the same wet leaf with the abdomen raised; the first frame has it about to be eaten and the last has it walking away, with framing identical to the first, so the film closes without a seam.
+CLONE: A different world from the season's macro bench: a wet forest floor at night with a living predator in frame, versus an empty black vacuum with museum optics. Different instruments (a synchrotron beam, a dissection tray), different palette, different sound material.
+DENSITY: Every beat carries one of three things: a mechanism that is drawn and labelled, a number with a source, or a claim that the film then tests. Nothing is repeated for rhythm, and the single repeated shot is the beetle itself, used as a measuring stick across five acts rather than as filler.
+
+FACT: 100 °C | the spray leaves the beetle at about the boiling point of water | EV0 | SOURCE: Arndt et al., Science 348:563 (2015); Aneshansley & Eisner, Science 166 (1969)
+FACT: 10 m/s | jet velocity at the tip of the abdomen | EV0 | SOURCE: Arndt et al., Science 348:563 (2015)
+FACT: 13 | median number of explosions in a single spray, range 2 to 46 | EV0 | SOURCE: Arndt et al., Science 348:563 (2015), table S2
+FACT: 667 Hz | median pulsation rate across 35 gland firings | EV0 | SOURCE: Arndt et al., Science 348:563 (2015)
+FACT: 976 Hz | upper end of the measured pulsation range, which starts at 341 Hz | EV0 | SOURCE: Arndt et al., Science 348:563 (2015)
+FACT: 25 % | hydrogen peroxide concentration in the reservoir | EV0 | SOURCE: Aneshansley & Eisner, Science 166 (1969)
+FACT: 10 % | hydroquinone concentration in the same reservoir | EV0 | SOURCE: Aneshansley & Eisner, Science 166 (1969)
+FACT: 20 % | fraction of the mixture that flash-vaporizes to steam in the chamber | EV0 | SOURCE: Aneshansley & Eisner, Science 166 (1969)
+FACT: 5 nL | volume of the droplets the inlet admits per pulse | EV0 | SOURCE: Arndt et al., Science 348:563 (2015)
+FACT: 43 % | share of toads that vomited the beetle after swallowing it | EV0 | SOURCE: Sugiura & Sato, Biology Letters 14:20170647 (2018)
+FACT: 12 min | shortest time between being swallowed and being vomited | EV0 | SOURCE: Sugiura & Sato, Biology Letters 14:20170647 (2018)
+FACT: 107 min | longest time between being swallowed and being vomited | EV0 | SOURCE: Sugiura & Sato, Biology Letters 14:20170647 (2018)
+FACT: 16 | vomited beetles that were all alive and active | EV0 | SOURCE: Sugiura & Sato, Biology Letters 14:20170647 (2018)
+FACT: 562 days | survival of the longest-lived vomited beetle | EV0 | SOURCE: Sugiura & Sato, Biology Letters 14:20170647 (2018)
+FACT: 2 weeks | minimum survival for 15 of the 16 vomited beetles | EV0 | SOURCE: Sugiura & Sato, Biology Letters 14:20170647 (2018)
+FACT: 37 | beetles used in the escape experiment, 23 to one toad species and 14 to the other | EV0 | SOURCE: Sugiura & Sato, Biology Letters 14:20170647 (2018)
+FACT: 1996 | year Darwin's Black Box made the irreducibility argument mainstream | EV0 | SOURCE: Behe, Darwin's Black Box, Free Press (1996)
+FACT: 2018 | year of the Kobe University escape experiment | EV0 | SOURCE: Sugiura & Sato, Biology Letters 14:20170647 (2018)
+
+## ACT: I | Hook — the toad that made a mistake
+BEAT: toad_open | 10.0 | forest_night_toad | A toad on wet leaf litter, eyes up, and something moving at the edge of its tongue's reach.
+BEAT: tongue_snap | 10.0 | tongue_snap | The tongue snaps out and back, and the beetle is gone in under a frame of human vision.
+BEAT: black_beat | 10.0 | black | One beat of black, and the sound of something swallowing.
+BEAT: pop_inside | 10.0 | toad_silhouette_pop | A muffled pop from inside the toad's body, and the toad stops moving.
+BEAT: promise | 10.0 | toad_still | The claim: within the hour this toad will vomit the beetle back up, alive and walking.
+
+## ACT: II | Weapon — two tanks, one valve, and a rhythm nobody designed
+BEAT: turntable | 10.0 | beetle_turntable | The beetle turns in place, abdomen raised, and the weapon is inside the part we cannot see.
+BEAT: dive_inside | 10.0 | cross_section_dive | The camera dives through the cuticle into a labelled cross-section: two reservoirs and a chamber.
+BEAT: tank_one | 10.0 | tank_peroxide | Tank one holds a 25 % peroxide solution mixed with 10 % hydroquinone, defused like ammunition with the pins pulled.
+BEAT: tank_two | 10.0 | chamber_enzymes | Tank two is the reaction chamber, lined with catalase and peroxidase packed at crystal density.
+BEAT: valve | 10.0 | valve_between | Between the two tanks sits a valve, and the beetle squeezes muscle to open it.
+BEAT: catalase | 10.0 | catalase_split | The enzymes un-defuse the mix: catalase tears peroxide into oxygen and water.
+BEAT: peroxidase | 10.0 | peroxidase_burn | Peroxidase burns the hydroquinone into benzoquinone, a compound that attacks eyes and lungs.
+BEAT: heat | 10.0 | chamber_heat | The reaction dumps heat fast enough to push the mixture to 100 °C, the boiling point of water.
+BEAT: steam | 10.0 | flash_vapour | About 20 % of the mixture flash-vaporizes to steam, and the chamber becomes a pressure vessel.
+BEAT: pressure_shuts | 10.0 | valve_slam | Pressure slams the valve shut before the reaction can travel backwards into the beetle's own organs.
+BEAT: jet | 10.0 | jet_exit | A boiling jet leaves at 10 m/s from the tip of the abdomen, aimed by a flexible turret.
+BEAT: xray_setup | 10.0 | synchrotron_bench | Inside a synchrotron beamline, a living beetle is filmed through its own shell.
+BEAT: xray_frames | 10.0 | xray_pulses | At two thousand frames per second the spray is not a stream: it is a pulse train of separate explosions.
+BEAT: pulse_count | 10.0 | pulse_count_graph | The measured median is 13 explosions in one spray, and the count ranges from 2 to 46.
+BEAT: pulse_rate | 10.0 | pulse_rate_dial | The pulsation rate is measured between 341 and 976 Hz, with a median near 667 Hz.
+BEAT: pulse_sound | 10.0 | pop_stream | The pops overlap into a single tearing sound, tighter than a firecracker string.
+BEAT: valve_reopen | 10.0 | cycle_repeat | The pressure drops, the valve reopens, and the whole cycle starts again on its own.
+BEAT: magazine | 10.0 | abdomen_emptying | The beetle has a limited magazine, and when it runs dry it has to reload before it can fire again.
+
+## ACT: III | The argument — the beetle that broke the internet
+BEAT: gish | 10.0 | debate_card_gish | The weapon becomes famous in the seventies as the textbook case of irreducible complexity.
+BEAT: irreducible | 10.0 | parts_explode_apart | The argument: take the valve away, the enzymes away, the chamber away, and the beetle kills itself.
+BEAT: behe | 10.0 | book_1996 | In 1996 the same argument reaches a mass audience in Darwin's Black Box.
+BEAT: internet_claim | 10.0 | claim_card_screen | The version the internet repeats: half a bombardier beetle would explode in its own face.
+BEAT: test_setup | 10.0 | lab_bench_glassware | The film tests it: two beakers, the same two chemicals, nothing else.
+BEAT: test_result | 10.0 | slow_brown_liquid | Mixed alone they do not explode. They sit there and slowly turn brown, on camera, for as long as it takes.
+BEAT: enzymes_note | 10.0 | enzyme_micrograph | The explosion needs the enzymes, and enzymes are proteins every cell already carries a version of.
+BEAT: day_jobs | 10.0 | cuticle_quinone | The chemicals have day jobs: quinones are what beetles use to harden their armour.
+BEAT: ground_beetles | 10.0 | stink_sac | Ground beetles already store quinone sacs under the skin as a basic repellent.
+BEAT: metrius | 10.0 | metrius_foam | Meet Metrius: the same glands, no turret, no pressure vessel, and it foams instead of firing.
+BEAT: foam_close | 10.0 | foam_on_leaf | A hot foam oozing out of an abdomen is a weapon that works without a cannon.
+BEAT: selection | 10.0 | beetle_vs_beetle | A hotter spray irritates a predator more than a cold one, so every rung pays for itself.
+BEAT: rung_one | 10.0 | gland_wall | Rung one: a gland that stores a repellent, which is a plain beetle's ordinary equipment.
+BEAT: rung_two | 10.0 | hotter_mix | Rung two: a mix that reacts hotter, and hurts more coming out.
+BEAT: rung_three | 10.0 | chamber_cuticle | Rung three: a chamber whose cuticle survives the heat it makes.
+BEAT: rung_four | 10.0 | valve_and_aim | Rung four: a valve that keeps the pressure in, and an abdomen that can aim it.
+BEAT: sequence_unknown | 10.0 | missing_rungs | What is missing is the order of the rungs, not the possibility of the ladder.
+BEAT: genomics | 10.0 | gene_map | The gene map shows adaptive change in peroxidase genes, and both key chemicals built from one safe precursor.
+BEAT: honest_label | 10.0 | label_card | The honest label: the exact historical sequence is still unproven in its details.
+BEAT: dead_claim | 10.0 | claim_card_broken | What died is the word impossible: the chemistry was wrong, the intermediates are alive, the parts had jobs.
+
+## ACT: IV | Escape — inside the stomach
+BEAT: kobe | 11.0 | kobe_lab | Kobe University, in a lab built for a monstrously simple experiment.
+BEAT: experiment | 11.0 | feeding_tray | 37 beetles are fed, one at a time, to hungry toads.
+BEAT: pop_heard | 11.0 | toad_recoil | The researchers hear it: an audible explosion from inside each toad.
+BEAT: clock | 11.0 | clock_timelapse | Then they wait, and the clock runs from 12 min to 107 min.
+BEAT: vomit | 11.0 | stomach_evert | 43 % of the toads vomit the beetle back out, stomach turning inside out to do it.
+BEAT: alive | 11.0 | beetle_mucus | All 16 vomited beetles are alive and walking, covered in mucus.
+BEAT: weeks | 11.0 | counter_two_weeks | 15 of the 16 live at least 2 weeks afterwards.
+BEAT: record | 11.0 | counter_562 | One lived 562 days.
+BEAT: control | 11.0 | empty_beetle | The control is the cruel part: beetles that fired before being swallowed were digested completely.
+BEAT: plan | 11.0 | beetle_walk_away | It does not survive being eaten by luck. It gets eaten with a plan.
+
+## ACT: V | Why — the rhythm is the safety system
+BEAT: why_pulse | 10.0 | single_bang_vs_train | One large explosion would rupture the abdomen, so the weapon is split into pulses.
+BEAT: cooling | 10.0 | cooling_between_pulses | Fresh fuel arriving between pulses cools the chamber and protects the enzymes.
+BEAT: rhythm_safety | 10.0 | rhythm_diagram | The rhythm is not a limitation. The rhythm is the safety system.
+BEAT: engineers | 10.0 | injector_blueprint | Engineers now copy it: pulse injectors, micro-detonation extinguishers, burst drug delivery.
+BEAT: armory | 10.0 | blueprints_wall | Cannon, loader, valve, turret, escape plan: nature did not build a gun, it built the armory.
+BEAT: engineering_two | 10.0 | drug_capsule | The third copy is medical: a capsule that releases in bursts instead of dissolving at one rate.
+BEAT: blueprint_close | 10.0 | blueprint_to_beetle | The blueprint collapses back into a beetle standing on a wet leaf in the dark.
+BEAT: next_hook | 10.0 | end_card | Next: the only animal louder than a gunshot, and the story is real.

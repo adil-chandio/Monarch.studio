@@ -40,3 +40,6 @@ media/planthopper-gears-v17-ultra-full-film.mp4
 # OS / Editor
 .DS_Store
 *.swp
+
+# WIP previews and local scratch cuts
+media_tmp/

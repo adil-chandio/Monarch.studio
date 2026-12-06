@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "films": [
+    {
+      "id": "planthopper-gears-v17",
+      "aspect": "9:16",
+      "mean_shot_s": 3.83,
+      "median_shot_s": 2.733,
+      "shot_sd_s": 1.91,
+      "cuts_per_min": 15.7,
+      "mean_shutter": 0.223,
+      "spp_mode": 2,
+      "cards_per_word": 0.362,
+      "vo_lines": 9,
+      "loops": true,
+      "series": "small-machines",
+      "world": "macro_garden__black_vacuum__museum_optics",
+      "palette": [
+        "brass_gold",
+        "coral_alert",
+        "cyan_resilin",
+        "obsidian_black"
+      ],
+      "instruments": [
+        "1957_brass_magnifier",
+        "2020s_high_speed_camera",
+        "cambridge_micro_forceps"
+      ],
+      "sound_materials": [
+        "rosewood_marimba",
+        "silk_leather",
+        "sub_heartbeat",
+        "walnut_ratchet",
+        "water_bloop"
+      ]
+    },
+    {
+      "id": "trapjaw-latch",
+      "aspect": "9:16",
+      "mean_shot_s": 4.429,
+      "median_shot_s": 4.667,
+      "shot_sd_s": 0.623,
+      "cuts_per_min": 13.5,
+      "mean_shutter": 0.254,
+      "spp_mode": 6,
+      "cards_per_word": 0.32,
+      "vo_lines": 0,
+      "loops": true,
+      "series": "small-machines",
+      "world": "macro_garden__black_vacuum__museum_optics",
+      "palette": [
+        "brass_gold",
+        "chitin_brown",
+        "coral_alert",
+        "cyan_resilin",
+        "obsidian_black",
+        "venom_amber"
+      ],
+      "instruments": [
+        "1957_brass_magnifier",
+        "2020s_high_speed_camera",
+        "cambridge_micro_forceps",
+        "field_ant_lens",
+        "strike_strobe"
+      ],
+      "sound_materials": [
+        "bamboo_clack",
+        "chamber_thump",
+        "rosewood_marimba",
+        "silk_leather",
+        "sub_heartbeat",
+        "walnut_ratchet",
+        "water_bloop"
+      ]
+    }
+  ]
+}

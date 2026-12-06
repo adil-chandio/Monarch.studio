@@ -1,0 +1,73 @@
+# The Leaf That Counts to Two
+# ---------------------------------------------------------------------------
+# FIXTURE — demonstrates the .mst syntax to `scripts/script_to_film.py`.
+# Not a commissioned film. The SOURCE strings show the required shape; the
+# compiler can prove a source EXISTS and that every number is covered by one,
+# it cannot prove the citation says what you claim. That check is a human's job.
+
+TITLE: The Leaf That Counts to Two
+TOPIC: Why a Venus flytrap refuses to close on one touch
+SERIES: small-machines-notes
+ASPECT: 9:16
+FPS: 30
+DURATION: 62
+ENGINE: act1
+ENGINE_PATH: projects/venus-trap/blender_engine.py
+LOGLINE: A plant that measures two touches before it spends a week of digestion.
+SILENCE_AT: 38.0
+ANSWER_AT: 47.0
+QUESTION: Why does the leaf refuse to close when a finger pushes the hair?
+PREMISE: The trap looks slow, so the leaf must be weak.
+SAME_PROP: yes
+SOUND_CHOSEN: wet_click, fibrous_snap, string_detune, water_drip
+SOUND_BANNED: orchestral_swell, whoosh_transition, drone_bed
+LOOP_OBJECT: the same closed trap at the same angle, now open and waiting for a second touch
+
+WORLD: greenhouse_wet_glass__overcast_daylight__handheld_macro
+PALETTE: greenhouse_green, wet_glass_cyan, leaf_lime, soil_umber, sky_white, hair_amber
+INSTRUMENTS: ten_x_hand_loupe, greenhouse_mister, human_fingertip, mechanical_stopwatch, rain_gauge
+MATERIALS: wet_click, fibrous_snap, string_detune, water_drip, leaf_rustle, glass_room_tone
+
+SPINE: The spine is stored elastic energy behind a tripwire. The lobes hold bending strain until a trigger hair is pushed twice inside a 20 s window, then snap-buckling releases the shape in 0.1 s. Every beat is an energy-accounting beat: where the strain sits, what releases it, and why one touch is not enough.
+STAKES: Your own mousetrap runs the same three steps at a slower clock — load, latch, release. This one fires in 0.1 s, faster than the hand that touches it, and it can only re-arm after the leaf has reset, so every false trigger costs a day of hunting.
+SCALE: The whole machine is smaller than a coin, and the part that decides is a hair you can barely see. The leaf moves faster than the finger pushing it, which is why the first touch feels like nothing happened.
+IMAGE: One image carries the film: a single trigger hair bending under a fingertip, and two lobes snapping shut around nothing but air. The camera never leaves that hair and those lobes, and the held shot runs longer than any cut in the film.
+REVERSAL: The mouth is not a mouth. The trap is a modified leaf, the teeth never bite — they interlock like fingers — and the closing motion is a buckling instability rather than a muscle pulling shut, which is why nothing about it looks like a jaw working.
+INSTRUMENT: The instrument is a stopwatch you already own: a blink against a 0.1 s closure, and a 20 s patience window you can count out loud while a hair waits for its second touch.
+TRUTH: Every number on screen is a measured value with a citation, and the film says which are measured and which are still contested. The 0.1 s closure is a measured buckling time; the 20 s window is a measured refractory period, not a guess dressed as a rule.
+SOUND: Sound identity is dry and fibrous: a wet click for the hair, a low string detuning under the buckling lobes, and silence where a narrator would explain. The click is placed inside the 0.1 s, not on top of it.
+RESTRAINT: No glow, no slow-motion waterfall, no drone under the whole film. One light and one lens versus the season's usual three-point rig, and the only music is a single sustained note that stops before the snap so the click has somewhere to land.
+LOOP: The first frame and the last frame are the same leaf at the same angle: first closed and dark, last open and waiting — the last frame is identical to the first, so the film plays again without a seam.
+CLONE: Deliberately a different world from the season's macro bench: a bright greenhouse with wet glass and green bounce light, versus the black vacuum and amber rim of episode two. Different palette, different instruments, different sound material.
+DENSITY: Every beat carries an object, a number, or a reversal; no beat repeats a claim already made. The film earns its length with new information rather than with pace.
+
+FACT: 0.1 s | the lobes snap shut in about a tenth of a second, by snap-buckling instability | EV0 | SOURCE: Forterre, Skotheim, Dumais & Mahadevan, "How the Venus flytrap snaps", Nature 435, 2005
+FACT: 20 s | a hair must be deflected a second time within roughly twenty seconds, or the count resets | EV0 | SOURCE: Darwin, Insectivorous Plants, 1875 (repeated-stimulation requirement); Volkov et al., plant electrophysiology, 2008
+FACT: 1 leaf | the trap is a modified leaf blade, not a mouth or a jaw | EV0 | SOURCE: Juniper, Robins & Joel, The Carnivorous Plants, 1989
+
+## ACT: I | Hook — nothing happened
+BEAT: cold_open | 4.0 | trap_closed_dark | A closed trap fills the frame, seam tight, and nothing moves.
+BEAT: fingertip | 3.2 | hair_bend | A fingertip pushes one trigger hair; the lobes stay shut.
+BEAT: claim | 3.4 | lobes_still | The film's claim: it did not close, and that refusal is the machine.
+
+## ACT: II | Mechanism — where the strain sits
+BEAT: strain | 3.6 | lobe_surface | The lobe is bowed like a coin held between two fingers, holding strain.
+BEAT: buckling | 3.4 | seam_thin | The seam is the only place the shape can go, and it goes there.
+BEAT: release | 3.0 | lobes_snap | Released: the lobes cross the gap in 0.1 s, and the sound lands after.
+BEAT: teeth | 3.2 | teeth_interlock | The teeth do not bite; they interlock like fingers and cage what is inside.
+
+## ACT: III | The count — why two touches
+BEAT: one_touch | 3.4 | hair_untouched | One touch charges the leaf and starts a clock that expires in 20 s.
+BEAT: clock | 3.2 | greenhouse_glass | The clock is invisible, so the film measures it against rain on the glass.
+BEAT: second_touch | 3.0 | hair_bend_close | The second touch inside the window, and only then, the leaf commits.
+BEAT: false_alarm | 3.4 | trap_open_again | A raindrop can do it too — which is exactly why the leaf demands two.
+
+## ACT: IV | Price — a week for a mistake
+BEAT: cost | 3.4 | trap_closed_still | Closed means a week of digestion for whatever is inside, or nothing.
+BEAT: reset | 3.2 | lobe_reopen | Re-opening is slow and visible: the leaf unbends and the hair stands back up.
+BEAT: human | 3.0 | hand_scale | A human hand beside the trap gives the scale nobody expects.
+BEAT: close_claim | 3.4 | trap_open_waiting | The claim returns: it is not slow because it is weak, it is slow because it is careful.
+BEAT: rain | 2.8 | greenhouse_rain | Rain hits the glass, and a drop is not a hair.
+BEAT: slow_touch | 2.8 | hair_bend_slow | The same hair, pushed slowly, still counts.
+BEAT: week | 2.8 | trap_closed_moss | A week is what the closed leaf costs, and the moss keeps growing.
+BEAT: loop | 3.8 | trap_closed_dark | Back to the first frame, seam tight, waiting for a second touch.

@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "id": "trapjaw-latch",
+  "title": "The Mandible That Is a Held Breath",
+  "series": "small-machines",
+  "episode": 2,
+  "fps": 30,
+  "frames": 1860,
+  "duration_sec": 62.0,
+  "aspect": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "logline": "A trap-jaw ant does not bite fast. It loads a spring in its own head, holds it with a hair, and lets go in 0.13 ms \u2014 and then fires the same weapon into the ground to escape.",
+  "render": {
+    "resolution": [
+      540,
+      960
+    ],
+    "engine": "CYCLES",
+    "denoiser": "OPENIMAGEDENOISE",
+    "denoising_passes": "RGB_ALBEDO",
+    "denoising_prefilter": "FAST",
+    "motion_blur": true,
+    "seed": 11
+  },
+  "engines": {
+    "act1": "projects/trapjaw-latch-pilot/blender_trapjaw_engine.py"
+  },
+  "build": {
+    "frames_3d": "/tmp/trapjaw_build/frames_3d",
+    "frames_1080p": "/tmp/trapjaw_build/frames_1080p",
+    "lookdev": "/tmp/trapjaw_build/lookdev",
+    "master_wav": "/tmp/trapjaw_build/trapjaw_master.wav",
+    "audio_builder": "projects/trapjaw-latch-pilot/build_trapjaw_audio.py",
+    "compositor": "projects/trapjaw-latch-pilot/compose_trapjaw_master.py"
+  },
+  "acts": [
+    {
+      "id": "I",
+      "title": "Hook: the jaw is already loaded",
+      "shots": [
+        "S01A",
+        "S01B",
+        "S01C",
+        "S01D"
+      ]
+    },
+    {
+      "id": "II",
+      "title": "Mechanism: where the 85 uJ is stored",
+      "shots": [
+        "S02A",
+        "S02B",
+        "S02C",
+        "S02D",
+        "S02E"
+      ]
+    },
+    {
+      "id": "III",
+      "title": "Reversal: the weapon is a leg",
+      "shots": [
+        "S03A",
+        "S03B",
+        "S03C"
+      ]
+    },
+    {
+      "id": "IV",
+      "title": "Loop: held open again",
+      "shots": [
+        "S04A",
+        "S04B"
+      ]
+    }
+  ],
+  "shots": {
+    "S01A": {
+      "start": 0,
+      "end": 119,
+      "engine": "act1",
+      "scene": "jaw_loaded",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S01B": {
+      "start": 120,
+      "end": 239,
+      "engine": "act1",
+      "scene": "trigger_hair",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S01C": {
+      "start": 240,
+      "end": 359,
+      "engine": "act1",
+      "scene": "strike_bullet_time",
+      "shutter": 0.38,
+      "spp": 6
+    },
+    "S01D": {
+      "start": 360,
+      "end": 499,
+      "engine": "act1",
+      "scene": "aftermath_smear",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S02A": {
+      "start": 500,
+      "end": 649,
+      "engine": "act1",
+      "scene": "cross_section",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S02B": {
+      "start": 650,
+      "end": 799,
+      "engine": "act1",
+      "scene": "feeler_gauge",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S02C": {
+      "start": 800,
+      "end": 959,
+      "engine": "act1",
+      "scene": "spring_windup",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S02D": {
+      "start": 960,
+      "end": 1099,
+      "engine": "act1",
+      "scene": "latch_shear",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S02E": {
+      "start": 1100,
+      "end": 1199,
+      "engine": "act1",
+      "scene": "load_cycle",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S03A": {
+      "start": 1200,
+      "end": 1339,
+      "engine": "act1",
+      "scene": "ground_strike",
+      "shutter": 0.38,
+      "spp": 6
+    },
+    "S03B": {
+      "start": 1340,
+      "end": 1459,
+      "engine": "act1",
+      "scene": "launch",
+      "shutter": 0.38,
+      "spp": 6
+    },
+    "S03C": {
+      "start": 1460,
+      "end": 1559,
+      "engine": "act1",
+      "scene": "airborne",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S04A": {
+      "start": 1560,
+      "end": 1709,
+      "engine": "act1",
+      "scene": "landing",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S04B": {
+      "start": 1710,
+      "end": 1859,
+      "engine": "act1",
+      "scene": "loop",
+      "shutter": 0.22,
+      "spp": 6
+    }
+  },
+  "audio": {
+    "target_lufs": -14.0,
+    "lufs_tolerance": 2.0,
+    "max_true_peak_dbtp": -1.0,
+    "master_ceiling_dbtp": -1.5,
+    "sample_rate": 48000,
+    "vo_dir": "assets/vo/trapjaw-latch",
+    "vo_lines": [],
+    "silence_at_sec": 38.0
+  },
+  "typography": {
+    "mode": "karaoke-spring-clean-screen",
+    "cards": 48,
+    "narrated_words": 150,
+    "max_words_per_card": 4
+  },
+  "gates": {
+    "max_static_hold_sec": 3.0,
+    "min_cuts_per_min": 12,
+    "level_plan": "films/plans/trapjaw-latch-plan.json",
+    "visual_ssim_min": 0.85
+  },
+  "biomech": {
+    "module": "projects/trapjaw-latch-pilot/trapjaw_physics.py",
+    "gate": "scripts/verify_physics_gate.py",
+    "params": {
+      "m_body_kg": 1.2e-05,
+      "k_nm_per_rad": 1.723e-05,
+      "theta0_rad": 3.1416,
+      "r_eff_m": 0.0015,
+      "m_mandible_kg": 1.8e-07
+    },
+    "measured": {
+      "stroke_ms": 0.1298,
+      "tip_speed_m_s": 55.87,
+      "tip_accel_g": 284100,
+      "spring_energy_uj": 85.03
+    },
+    "targets": {
+      "stroke_ms": [
+        0.11,
+        0.15
+      ],
+      "tip_speed_m_s": [
+        35,
+        64
+      ],
+      "tip_accel_g": [
+        30000,
+        300000
+      ]
+    }
+  },
+  "deliverable": {
+    "filename": "media/trapjaw-latch-pilot.mp4",
+    "sha256": "4ba48053645702a516c9ec005df6bb7d79b93ceb16cefece813bb798a38384b8",
+    "faststart": true,
+    "drive_file_id": "",
+    "rendered_sec": 12.0,
+    "rendered_frames": 360,
+    "pilot_shots": [
+      "S01A",
+      "S01B",
+      "S01C"
+    ],
+    "note": "Act I pilot only: 12.0 s of the 62 s plan. Not publishable as a long-form upload (see the distribution gate)."
+  },
+  "fingerprint": {
+    "world": "macro_garden__black_vacuum__museum_optics",
+    "palette": [
+      "obsidian_black",
+      "brass_gold",
+      "cyan_resilin",
+      "coral_alert",
+      "chitin_brown",
+      "venom_amber"
+    ],
+    "instruments": [
+      "cambridge_micro_forceps",
+      "1957_brass_magnifier",
+      "2020s_high_speed_camera",
+      "field_ant_lens",
+      "strike_strobe"
+    ],
+    "sound_materials": [
+      "rosewood_marimba",
+      "walnut_ratchet",
+      "silk_leather",
+      "water_bloop",
+      "sub_heartbeat",
+      "bamboo_clack",
+      "chamber_thump"
+    ]
+  },
+  "loop": {
+    "first_frame": 0,
+    "last_frame": 1859,
+    "object_returned": "the same trap-jaw ant on the same leaf, jaws held open again"
+  }
+}

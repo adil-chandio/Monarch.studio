@@ -1,0 +1,718 @@
+{
+  "schema_version": 1,
+  "id": "eaten-alive-then-it-fired-from-inside",
+  "title": "Eaten Alive — Then It Fired From Inside",
+  "series": "chemistry-of-small-things",
+  "episode": 1,
+  "fps": 24,
+  "frames": 14880,
+  "duration_sec": 620.0,
+  "aspect": "16:9",
+  "resolution": [
+    960,
+    540
+  ],
+  "logline": "A beetle that keeps a boiling pulse-jet in its abdomen, survives a toad's stomach for up to 562 days, and makes engineers copy its rhythm.",
+  "render": {
+    "resolution": [
+      960,
+      540
+    ],
+    "engine": "CYCLES",
+    "denoiser": "OPENIMAGEDENOISE",
+    "denoising_passes": "RGB_ALBEDO",
+    "denoising_prefilter": "FAST",
+    "motion_blur": true,
+    "seed": 11
+  },
+  "engines": {
+    "bombardier": "projects/bombardier-beetle/blender_bombardier_engine.py"
+  },
+  "build": {
+    "frames_3d": "/tmp/eaten-alive-then-it-fired-from-inside/frames_3d",
+    "frames_1080p": "/tmp/eaten-alive-then-it-fired-from-inside/frames_1080p",
+    "lookdev": "/tmp/eaten-alive-then-it-fired-from-inside/lookdev",
+    "master_wav": "/tmp/bombardier_build/master.wav",
+    "audio_builder": "projects/bombardier-beetle/build_bombardier_audio.py"
+  },
+  "acts": [
+    {
+      "id": "I",
+      "title": "Act 1",
+      "shots": [
+        "S01_TOADOPEN",
+        "S02_TONGUESNAP",
+        "S03_BLACKBEAT",
+        "S04_POPINSIDE",
+        "S05_PROMISE"
+      ]
+    },
+    {
+      "id": "II",
+      "title": "Act 2",
+      "shots": [
+        "S06_TURNTABLE",
+        "S07_DIVEINSIDE",
+        "S08_TANKONE",
+        "S09_TANKTWO",
+        "S10_VALVE",
+        "S11_CATALASE",
+        "S12_PEROXIDASE",
+        "S13_HEAT",
+        "S14_STEAM",
+        "S15_PRESSURESHUTS",
+        "S16_JET",
+        "S17_XRAYSETUP",
+        "S18_XRAYFRAMES",
+        "S19_PULSECOUNT",
+        "S20_PULSERATE",
+        "S21_PULSESOUND",
+        "S22_VALVEREOPEN",
+        "S23_MAGAZINE"
+      ]
+    },
+    {
+      "id": "III",
+      "title": "Act 3",
+      "shots": [
+        "S24_GISH",
+        "S25_IRREDUCIBLE",
+        "S26_BEHE",
+        "S27_INTERNETCLAIM",
+        "S28_TESTSETUP",
+        "S29_TESTRESULT",
+        "S30_ENZYMESNOTE",
+        "S31_DAYJOBS",
+        "S32_GROUNDBEETLES",
+        "S33_METRIUS",
+        "S34_FOAMCLOSE",
+        "S35_SELECTION",
+        "S36_RUNGONE",
+        "S37_RUNGTWO",
+        "S38_RUNGTHREE",
+        "S39_RUNGFOUR",
+        "S40_SEQUENCEUNKNOWN",
+        "S41_GENOMICS",
+        "S42_HONESTLABEL",
+        "S43_DEADCLAIM"
+      ]
+    },
+    {
+      "id": "IV",
+      "title": "Act 4",
+      "shots": [
+        "S44_KOBE",
+        "S45_EXPERIMENT",
+        "S46_POPHEARD",
+        "S47_CLOCK",
+        "S48_VOMIT",
+        "S49_ALIVE",
+        "S50_WEEKS",
+        "S51_RECORD",
+        "S52_CONTROL",
+        "S53_PLAN"
+      ]
+    },
+    {
+      "id": "V",
+      "title": "Act 5",
+      "shots": [
+        "S54_WHYPULSE",
+        "S55_COOLING",
+        "S56_RHYTHMSAFETY",
+        "S57_ENGINEERS",
+        "S58_ARMORY",
+        "S59_ENGINEERINGTWO",
+        "S60_BLUEPRINTCLOSE",
+        "S61_NEXTHOOK"
+      ]
+    }
+  ],
+  "shots": {
+    "S01_TOADOPEN": {
+      "start": 0,
+      "end": 239,
+      "engine": "bombardier",
+      "scene": "forest-night-toad",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S02_TONGUESNAP": {
+      "start": 240,
+      "end": 479,
+      "engine": "bombardier",
+      "scene": "tongue-snap",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S03_BLACKBEAT": {
+      "start": 480,
+      "end": 719,
+      "engine": "bombardier",
+      "scene": "black",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S04_POPINSIDE": {
+      "start": 720,
+      "end": 959,
+      "engine": "bombardier",
+      "scene": "toad-silhouette-pop",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S05_PROMISE": {
+      "start": 960,
+      "end": 1199,
+      "engine": "bombardier",
+      "scene": "toad-still",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S06_TURNTABLE": {
+      "start": 1200,
+      "end": 1439,
+      "engine": "bombardier",
+      "scene": "beetle-turntable",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S07_DIVEINSIDE": {
+      "start": 1440,
+      "end": 1679,
+      "engine": "bombardier",
+      "scene": "cross-section-dive",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S08_TANKONE": {
+      "start": 1680,
+      "end": 1919,
+      "engine": "bombardier",
+      "scene": "tank-peroxide",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S09_TANKTWO": {
+      "start": 1920,
+      "end": 2159,
+      "engine": "bombardier",
+      "scene": "chamber-enzymes",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S10_VALVE": {
+      "start": 2160,
+      "end": 2399,
+      "engine": "bombardier",
+      "scene": "valve-between",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S11_CATALASE": {
+      "start": 2400,
+      "end": 2639,
+      "engine": "bombardier",
+      "scene": "catalase-split",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S12_PEROXIDASE": {
+      "start": 2640,
+      "end": 2879,
+      "engine": "bombardier",
+      "scene": "peroxidase-burn",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S13_HEAT": {
+      "start": 2880,
+      "end": 3119,
+      "engine": "bombardier",
+      "scene": "chamber-heat",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S14_STEAM": {
+      "start": 3120,
+      "end": 3359,
+      "engine": "bombardier",
+      "scene": "flash-vapour",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S15_PRESSURESHUTS": {
+      "start": 3360,
+      "end": 3599,
+      "engine": "bombardier",
+      "scene": "valve-slam",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S16_JET": {
+      "start": 3600,
+      "end": 3839,
+      "engine": "bombardier",
+      "scene": "jet-exit",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S17_XRAYSETUP": {
+      "start": 3840,
+      "end": 4079,
+      "engine": "bombardier",
+      "scene": "synchrotron-bench",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S18_XRAYFRAMES": {
+      "start": 4080,
+      "end": 4319,
+      "engine": "bombardier",
+      "scene": "xray-pulses",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S19_PULSECOUNT": {
+      "start": 4320,
+      "end": 4559,
+      "engine": "bombardier",
+      "scene": "pulse-count-graph",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S20_PULSERATE": {
+      "start": 4560,
+      "end": 4799,
+      "engine": "bombardier",
+      "scene": "pulse-rate-dial",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S21_PULSESOUND": {
+      "start": 4800,
+      "end": 5039,
+      "engine": "bombardier",
+      "scene": "pop-stream",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S22_VALVEREOPEN": {
+      "start": 5040,
+      "end": 5279,
+      "engine": "bombardier",
+      "scene": "cycle-repeat",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S23_MAGAZINE": {
+      "start": 5280,
+      "end": 5519,
+      "engine": "bombardier",
+      "scene": "abdomen-emptying",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S24_GISH": {
+      "start": 5520,
+      "end": 5759,
+      "engine": "bombardier",
+      "scene": "debate-card-gish",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S25_IRREDUCIBLE": {
+      "start": 5760,
+      "end": 5999,
+      "engine": "bombardier",
+      "scene": "parts-explode-apart",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S26_BEHE": {
+      "start": 6000,
+      "end": 6239,
+      "engine": "bombardier",
+      "scene": "book-1996",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S27_INTERNETCLAIM": {
+      "start": 6240,
+      "end": 6479,
+      "engine": "bombardier",
+      "scene": "claim-card-screen",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S28_TESTSETUP": {
+      "start": 6480,
+      "end": 6719,
+      "engine": "bombardier",
+      "scene": "lab-bench-glassware",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S29_TESTRESULT": {
+      "start": 6720,
+      "end": 6959,
+      "engine": "bombardier",
+      "scene": "slow-brown-liquid",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S30_ENZYMESNOTE": {
+      "start": 6960,
+      "end": 7199,
+      "engine": "bombardier",
+      "scene": "enzyme-micrograph",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S31_DAYJOBS": {
+      "start": 7200,
+      "end": 7439,
+      "engine": "bombardier",
+      "scene": "cuticle-quinone",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S32_GROUNDBEETLES": {
+      "start": 7440,
+      "end": 7679,
+      "engine": "bombardier",
+      "scene": "stink-sac",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S33_METRIUS": {
+      "start": 7680,
+      "end": 7919,
+      "engine": "bombardier",
+      "scene": "metrius-foam",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S34_FOAMCLOSE": {
+      "start": 7920,
+      "end": 8159,
+      "engine": "bombardier",
+      "scene": "foam-on-leaf",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S35_SELECTION": {
+      "start": 8160,
+      "end": 8399,
+      "engine": "bombardier",
+      "scene": "beetle-vs-beetle",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S36_RUNGONE": {
+      "start": 8400,
+      "end": 8639,
+      "engine": "bombardier",
+      "scene": "gland-wall",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S37_RUNGTWO": {
+      "start": 8640,
+      "end": 8879,
+      "engine": "bombardier",
+      "scene": "hotter-mix",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S38_RUNGTHREE": {
+      "start": 8880,
+      "end": 9119,
+      "engine": "bombardier",
+      "scene": "chamber-cuticle",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S39_RUNGFOUR": {
+      "start": 9120,
+      "end": 9359,
+      "engine": "bombardier",
+      "scene": "valve-and-aim",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S40_SEQUENCEUNKNOWN": {
+      "start": 9360,
+      "end": 9599,
+      "engine": "bombardier",
+      "scene": "missing-rungs",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S41_GENOMICS": {
+      "start": 9600,
+      "end": 9839,
+      "engine": "bombardier",
+      "scene": "gene-map",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S42_HONESTLABEL": {
+      "start": 9840,
+      "end": 10079,
+      "engine": "bombardier",
+      "scene": "label-card",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S43_DEADCLAIM": {
+      "start": 10080,
+      "end": 10319,
+      "engine": "bombardier",
+      "scene": "claim-card-broken",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S44_KOBE": {
+      "start": 10320,
+      "end": 10583,
+      "engine": "bombardier",
+      "scene": "kobe-lab",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S45_EXPERIMENT": {
+      "start": 10584,
+      "end": 10847,
+      "engine": "bombardier",
+      "scene": "feeding-tray",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S46_POPHEARD": {
+      "start": 10848,
+      "end": 11111,
+      "engine": "bombardier",
+      "scene": "toad-recoil",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S47_CLOCK": {
+      "start": 11112,
+      "end": 11375,
+      "engine": "bombardier",
+      "scene": "clock-timelapse",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S48_VOMIT": {
+      "start": 11376,
+      "end": 11639,
+      "engine": "bombardier",
+      "scene": "stomach-evert",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S49_ALIVE": {
+      "start": 11640,
+      "end": 11903,
+      "engine": "bombardier",
+      "scene": "beetle-mucus",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S50_WEEKS": {
+      "start": 11904,
+      "end": 12167,
+      "engine": "bombardier",
+      "scene": "counter-two-weeks",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S51_RECORD": {
+      "start": 12168,
+      "end": 12431,
+      "engine": "bombardier",
+      "scene": "counter-562",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S52_CONTROL": {
+      "start": 12432,
+      "end": 12695,
+      "engine": "bombardier",
+      "scene": "empty-beetle",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S53_PLAN": {
+      "start": 12696,
+      "end": 12959,
+      "engine": "bombardier",
+      "scene": "beetle-walk-away",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S54_WHYPULSE": {
+      "start": 12960,
+      "end": 13199,
+      "engine": "bombardier",
+      "scene": "single-bang-vs-train",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S55_COOLING": {
+      "start": 13200,
+      "end": 13439,
+      "engine": "bombardier",
+      "scene": "cooling-between-pulses",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S56_RHYTHMSAFETY": {
+      "start": 13440,
+      "end": 13679,
+      "engine": "bombardier",
+      "scene": "rhythm-diagram",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S57_ENGINEERS": {
+      "start": 13680,
+      "end": 13919,
+      "engine": "bombardier",
+      "scene": "injector-blueprint",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S58_ARMORY": {
+      "start": 13920,
+      "end": 14159,
+      "engine": "bombardier",
+      "scene": "blueprints-wall",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S59_ENGINEERINGTWO": {
+      "start": 14160,
+      "end": 14399,
+      "engine": "bombardier",
+      "scene": "drug-capsule",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S60_BLUEPRINTCLOSE": {
+      "start": 14400,
+      "end": 14639,
+      "engine": "bombardier",
+      "scene": "blueprint-to-beetle",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S61_NEXTHOOK": {
+      "start": 14640,
+      "end": 14879,
+      "engine": "bombardier",
+      "scene": "end-card",
+      "shutter": 0.22,
+      "spp": 6
+    }
+  },
+  "audio": {
+    "target_lufs": -14.0,
+    "lufs_tolerance": 2.0,
+    "max_true_peak_dbtp": -1.0,
+    "master_ceiling_dbtp": -1.5,
+    "sample_rate": 48000,
+    "vo_dir": "assets/vo/bombardier",
+    "vo_lines": [
+      {
+        "file": "act1_hook.mp3",
+        "start_sec": 0.8,
+        "end_sec": 41.64,
+        "act": "I"
+      },
+      {
+        "file": "act2a_weapon.mp3",
+        "start_sec": 50.8,
+        "end_sec": 118.12,
+        "act": "II"
+      },
+      {
+        "file": "act2b_pulses.mp3",
+        "start_sec": 119.32,
+        "end_sec": 164.92,
+        "act": "II"
+      },
+      {
+        "file": "act3a_argument.mp3",
+        "start_sec": 230.8,
+        "end_sec": 309.08,
+        "act": "III"
+      },
+      {
+        "file": "act3b_metrius.mp3",
+        "start_sec": 310.28,
+        "end_sec": 382.48,
+        "act": "III"
+      },
+      {
+        "file": "act4_escape.mp3",
+        "start_sec": 430.8,
+        "end_sec": 506.44,
+        "act": "IV"
+      },
+      {
+        "file": "act5_outro.mp3",
+        "start_sec": 540.8,
+        "end_sec": 609.56,
+        "act": "V"
+      }
+    ],
+    "silence_at_sec": 520.0
+  },
+  "typography": {
+    "mode": "karaoke-spring-clean-screen",
+    "cards": 496,
+    "narrated_words": 1292,
+    "max_words_per_card": 4
+  },
+  "gates": {
+    "max_static_hold_sec": 3.0,
+    "min_cuts_per_min": 12,
+    "level_plan": "films/plans/eaten-alive-then-it-fired-from-inside-plan.json",
+    "visual_ssim_min": 0.85
+  },
+  "deliverable": {
+    "filename": "media/eaten-alive-then-it-fired-from-inside.mp4",
+    "sha256": "",
+    "faststart": true,
+    "rendered_sec": 0.0
+  },
+  "fingerprint": {
+    "world": "forest_floor_night__wet_leaf_litter__macro_lab_hybrid",
+    "palette": [
+      "bark_umber",
+      "chitin_black",
+      "quinone_amber",
+      "stomach_pink",
+      "steam_white",
+      "lab_cyan"
+    ],
+    "instruments": [
+      "synchrotron_xray_beam",
+      "high_speed_camera_2000fps",
+      "glass_reaction_chamber",
+      "toad_dissection_tray",
+      "macro_probe_lens"
+    ],
+    "sound_materials": [
+      "pulse_train_pops",
+      "sub_bass_heartbeat",
+      "wet_gurgle",
+      "typewriter_ticks",
+      "glass_room_tone",
+      "relief_string_swell"
+    ]
+  }
+}

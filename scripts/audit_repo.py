@@ -258,6 +258,191 @@ def check_audio_gate_bites():
         os.unlink(path)
 
 
+def check_film_validates():
+    film = REPO / "films" / "planthopper-gears-v17.json"
+    if not film.exists():
+        add("reference film.json validates", False, "films/planthopper-gears-v17.json missing")
+        return
+    res = run([sys.executable, str(REPO / "scripts" / "validate_film.py"), str(film)])
+    lines = [l.strip() for l in (res.stdout or "").splitlines() if l.strip() and not set(l.strip()) <= {"-", "="}]
+    add("reference film.json validates", res.returncode == 0, (lines[-1] if lines else "no output")[:90])
+
+
+def check_physics_gate_bites():
+    script = REPO / "scripts" / "verify_physics_gate.py"
+    if not script.exists():
+        add("physics gate: catapult in band", False, "verify_physics_gate.py missing")
+        return
+    res = run([sys.executable, str(script), "--self-test"])
+    lines = [l.strip() for l in (res.stdout or "").splitlines() if l.strip()]
+    add("physics gate: catapult in band", res.returncode == 0, (lines[-1] if lines else "")[:90])
+
+
+def check_visual_gate_bites():
+    script = REPO / "scripts" / "verify_visual_gate.py"
+    if not script.exists():
+        add("visual gate: self-test", False, "verify_visual_gate.py missing")
+        return
+    res = run([sys.executable, str(script), "--self-test"])
+    ok = res.returncode == 0
+    add("visual gate: self-test", ok,
+        (res.stdout.strip().splitlines()[-1] if res.stdout else "no output")[:90])
+
+
+def _gate(path, label, extra=()):
+    script = REPO / "scripts" / path
+    if not script.exists():
+        add(label, False, f"{path} missing")
+        return
+    res = run([sys.executable, str(script), *extra])
+    lines = [l.strip() for l in (res.stdout or "").splitlines() if l.strip()]
+    add(label, res.returncode == 0, (lines[-1] if lines else "no output")[:90])
+
+
+def check_ik_gate():
+    _gate("verify_ik_gate.py", "ik gate: feet planted", ("--self-test",))
+
+
+def check_multi_aspect_gate():
+    _gate("verify_multi_aspect_gate.py", "aspect gate: subject preserved")
+
+
+def check_anti_clone_gate():
+    _gate("verify_anti_clone.py", "anti-clone gate: metric works", ("--self-test",))
+
+
+def check_series_gate():
+    _gate("verify_series_gate.py", "series gate: season not a playlist", ("--self-test",))
+
+
+def check_season_valid():
+    season = REPO / "films" / "season.json"
+    if not season.exists():
+        add("season plan valid", False, "films/season.json missing")
+        return
+    _gate("verify_series_gate.py", "season plan valid", (str(season),))
+
+
+def check_gpu_parity_gate():
+    _gate("verify_gpu_parity.py", "gpu parity: metric works", ("--self-test",))
+
+
+def check_gpu_readiness():
+    _gate("verify_gpu_parity.py", "gpu readiness for reference film",
+          ("--film", "films/planthopper-gears-v17.json"))
+
+
+def check_episode_plan():
+    plan = REPO / "films" / "plans" / "trapjaw-latch-plan.json"
+    if not plan.exists():
+        add("season episode plan is at level", False, "plan missing")
+        return
+    _gate_path = run([sys.executable, "scripts/verify_level_gate.py", str(plan)])
+    lines = [l.strip() for l in (_gate_path.stdout or "").splitlines() if l.strip()]
+    add("season episode plan is at level", _gate_path.returncode == 0,
+        (lines[-1] if lines else "no output")[:90])
+
+
+def check_season_film_validates():
+    film = REPO / "films" / "trapjaw-latch.json"
+    if not film.exists():
+        add("season film.json validates", False, "films/trapjaw-latch.json missing")
+        return
+    res = run([sys.executable, "scripts/validate_film.py", str(film)])
+    lines = [l.strip() for l in (res.stdout or "").splitlines() if l.strip()]
+    verdict = next((l for l in lines if "PASSED" in l or "FAILED" in l),
+                   lines[-1] if lines else "no output")
+    add("season film.json validates", res.returncode == 0, verdict[:90])
+
+
+def check_trapjaw_latch_physics():
+    script = REPO / "projects" / "trapjaw-latch-pilot" / "trapjaw_physics.py"
+    if not script.exists():
+        add("trapjaw latch reproduces the strike", False, "trapjaw_physics.py missing")
+        return
+    res = run([sys.executable, str(script)])
+    lines = [l.strip() for l in (res.stdout or "").splitlines() if l.strip()]
+    verdict = next((l for l in lines if l.startswith("GATE")), lines[-1] if lines else "no output")
+    add("trapjaw latch reproduces the strike", res.returncode == 0, verdict[:90])
+
+
+def check_script_compiler():
+    res = run([sys.executable, "scripts/script_to_film.py", "--self-test"])
+    add("script compiler blocks what it claims", res.returncode == 0,
+        (res.stdout or "").strip().splitlines()[-1] if res.stdout else "no output")
+    film = REPO / "projects" / "script-compiler" / "example-vft.mst"
+    if film.exists():
+        res = run([sys.executable, "scripts/script_to_film.py", str(film)])
+        out = (res.stdout or "").strip().splitlines()
+        verdict = next((l for l in out if l.startswith("level gate:")), "no gate line")
+        add("example .mst compiles to a level plan", res.returncode == 0, verdict[:90])
+
+
+def check_long_form_plan():
+    plan = REPO / "films" / "plans" / "eaten-alive-then-it-fired-from-inside-plan.json"
+    film = REPO / "films" / "eaten-alive-then-it-fired-from-inside.json"
+    if not plan.exists() or not film.exists():
+        add("long-form plan clears the level gate", False, "bombedier plan/film missing")
+        return
+    res = run([sys.executable, "scripts/verify_level_gate.py", str(plan)])
+    line = next((l.strip() for l in (res.stdout or "").splitlines()
+                 if l.strip().startswith(("PASSED", "FAILED", "SCORE"))), "no verdict")
+    add("long-form plan clears the level gate", res.returncode == 0, line[:90])
+
+    # the act rule must bite in BOTH directions, or it is decoration
+    import json as _json
+    import subprocess as _sp
+    import tempfile as _tf
+    data = _json.loads(plan.read_text())
+    short = _json.loads(_json.dumps(data))
+    short["film"]["duration_sec"] = 60
+    short["acts"] = short["acts"][:4]
+    with _tf.TemporaryDirectory() as td:
+        p = Path(td) / "short.json"
+        p.write_text(_json.dumps(short))
+        r2 = _sp.run([sys.executable, "scripts/verify_level_gate.py", str(p)],
+                     cwd=REPO, capture_output=True, text=True)
+    add("act-count law bites both ways", r2.returncode != 0,
+        "a 5-act/620s plan relabelled as 60s is rejected" if r2.returncode != 0
+        else "a 60s plan with 5 acts was accepted")
+
+
+def check_pilot_master_frames():
+    mp4 = REPO / "media" / "trapjaw-latch-pilot.mp4"
+    if not mp4.exists():
+        add("season pilot master passes frame gate", False, "pilot mp4 missing")
+        return
+    res = run([sys.executable, "scripts/verify_frames.py", "--from-mp4", str(mp4)])
+    lines = [l.strip() for l in (res.stdout or "").splitlines() if l.strip()]
+    verdict = next((l for l in lines if l.startswith("PASSED") or l.startswith("FAILED")),
+                   lines[-1] if lines else "no output")
+    add("season pilot master passes frame gate", res.returncode == 0, verdict[:90])
+
+
+def check_distribution_gate():
+    _gate("verify_distribution.py", "distribution: platform rules bite", ("--self-test",))
+
+
+def check_distribution_package():
+    film = "films/planthopper-gears-v17.json"
+    mp4 = "media/planthopper-gears-v17-ultra-full-film.mp4"
+    if not (REPO / mp4).exists():
+        add("distribution package valid", False, "master mp4 missing")
+        return
+    _gate("verify_distribution.py", "distribution package valid",
+          ("--film", film, "--mp4", mp4, "--out", "dist"))
+
+
+def check_deliverables_exist():
+    out = REPO / "media" / "deliverables"
+    thumbs = sorted((out / "thumbnails").glob("*.jpg")) if (out / "thumbnails").is_dir() else []
+    ok = len(thumbs) >= 3 and (out / "metadata.md").exists() and (out / "shorts.md").exists() \
+        and (out / "manifest.json").exists()
+    add("delivery kit present", ok,
+        f"{len(thumbs)} thumbnails + metadata/shorts/manifest" if ok
+        else "run scripts/make_deliverables.py")
+
+
 def check_tmp_free_imports():
     """A fresh clone must be able to import the SDK without /tmp state."""
     code = ("import sys; sys.path.insert(0, 'sdk');"
@@ -277,6 +462,13 @@ def main():
         check_tmp_asset_dependency, check_fonts, check_glyphs, check_skills_indexed,
         check_tmp_free_imports, check_version_consistency, check_requirements_pinned,
         check_level_gate_bites, check_frame_gate_bites, check_audio_gate_bites,
+        check_film_validates, check_visual_gate_bites, check_physics_gate_bites,
+        check_ik_gate, check_multi_aspect_gate, check_anti_clone_gate,
+        check_deliverables_exist, check_series_gate, check_season_valid,
+        check_gpu_parity_gate, check_gpu_readiness,
+        check_episode_plan, check_season_film_validates, check_trapjaw_latch_physics,
+        check_pilot_master_frames, check_script_compiler, check_long_form_plan,
+        check_distribution_gate, check_distribution_package,
     ]
     for fn in checks:
         try:
