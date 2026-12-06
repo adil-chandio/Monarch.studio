@@ -49,7 +49,7 @@ SHOT_PLAN = {
     "S01": dict(set="leaf", start=0, end=215, lens=30.0, radius=(26.0, 17.5),
                 az=(114.0, 146.0), el=(18.0, 11.0), fstop=4.0,
                 action="beetle_idle", optics=(0.34, 0.95)),
-    "S02": dict(set="leaf", start=216, end=335, lens=55.0, radius=(18.0, 12.5),
+    "S02": dict(set="leaf", start=216, end=335, lens=42.0, radius=(24.0, 18.0),
                 az=(150.0, 116.0), el=(10.0, 16.0), fstop=3.5,
                 action="abdomen_raise", optics=(0.30, 1.0)),
     "S03": dict(set="gut", start=336, end=397, lens=60.0, radius=(26.0, 18.0),
@@ -165,6 +165,29 @@ def leaf_world(seed=3):
     pool = bpy.context.object
     pool.name = "Puddle"
     pool.data.materials.append(water)
+
+    # moisture + detritus: a forest floor is a wet mat of fragments, not a plane.
+    for i in range(12):
+        a = random.uniform(0, 2 * math.pi)
+        r = random.uniform(1.8, 9.0)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=18, ring_count=8,
+                                             radius=random.uniform(1.1, 3.4),
+                                             location=(r * math.cos(a), r * math.sin(a), -0.02))
+        skim = bpy.context.object
+        skim.name = f"Skim{i}"
+        skim.scale = (1.0, 0.8, 0.055)
+        skim.data.materials.append(water)
+    det = A.wet_leaf("Detritus", tint=(0.030, 0.020, 0.009), veins=False)
+    _db = det.node_tree.nodes["Principled BSDF"]
+    _db.inputs["Roughness"].default_value = 0.5
+    for i in range(34):
+        a = random.uniform(0, 2 * math.pi)
+        r = random.uniform(1.0, 11.0)
+        A.leaf_blade(det, length=random.uniform(0.5, 1.8), width=random.uniform(0.18, 0.5),
+                     curl=random.uniform(-0.4, 0.4), seed=700 + i,
+                     loc=(r * math.cos(a), r * math.sin(a), random.uniform(0.0, 0.12)),
+                     rot=(random.uniform(-0.15, 0.15), random.uniform(-0.15, 0.15),
+                          random.uniform(0, 6.28)))
 
     # rain as falling drops: with the shutter they smear into streaks, and the
     # near ones go to bokeh. Static rods read as chopsticks.
@@ -361,38 +384,46 @@ def animate_subject(world, cfg, frames):
     n = len(frames)
     if world["kind"] == "creature":
         rig = world["rig"]
+        base_rot = tuple(rig["rig"].rotation_euler)
+        base_loc = tuple(rig["rig"].location)
         for i, f in enumerate(frames):
             t = i / max(n - 1, 1)
+            breath = math.sin(2 * math.pi * 1.2 * t)          # 1.2 s cycle: alive, not animated
             if act == "beetle_idle":
-                A.pose_legs(rig, phase=t * math.pi * 5.0, amp=1.0)
+                # moving hold: the body never truly stops, it only slows
+                A.pose_legs(rig, phase=t * math.pi * 2.4, amp=0.35)
+                rig["rig"].rotation_euler = (base_rot[0] + math.radians(0.5 * breath),
+                                             base_rot[1] + math.radians(0.7 * math.sin(2.1 * t)),
+                                             base_rot[2] + math.radians(0.9 * math.sin(math.pi * 1.3 * t)))
+                rig["rig"].scale = (1.0 + 0.006 * breath,) * 3
             elif act == "abdomen_raise":
-                A.pose_legs(rig, phase=t * math.pi * 2.0, amp=0.5)
-                rig["rig"].rotation_euler.x = math.radians(-10.0 * t)
+                # anticipation -> rise -> overshoot -> settle (Johnston & Thomas,
+                # applied literally: the parts do not arrive together)
+                dip = -0.14 * min(t / 0.16, 1.0) ** 2
+                rise = 1.0 if t < 0.16 else min((t - 0.16) / 0.52, 1.0)
+                rise = 1 - (1 - rise) ** 3
+                over = 0.16 * math.exp(-((t - 0.80) / 0.075) ** 2)
+                lift = -34.0 * (dip + rise + over)
+                A.pose_legs(rig, phase=t * math.pi * 1.8, amp=0.45)
+                rig["rig"].rotation_euler = (base_rot[0] + math.radians(lift + 0.4 * breath),
+                                             base_rot[1], base_rot[2])
+                rig["rig"].scale = (1.0 + 0.010 * breath,
+                                    1.0 + 0.010 * breath,
+                                    1.0 + 0.016 * breath)
             elif act == "walk_out":
                 A.pose_legs(rig, phase=t * math.pi * 12.0, amp=1.4)
-                rig["rig"].location = (0.0 + 3.2 * t, -0.4 * t, 0.85)
+                bob = 0.03 * math.sin(t * math.pi * 24.0)
+                rig["rig"].location = (base_loc[0] + 3.2 * t, base_loc[1] - 0.4 * t,
+                                       base_loc[2] + bob)
             else:
                 A.pose_legs(rig, phase=t * math.pi * 6.0, amp=1.0)
+                rig["rig"].rotation_euler = (base_rot[0] + math.radians(0.6 * breath),
+                                             base_rot[1], base_rot[2])
             for ob in rig["parts"]:
                 ob.keyframe_insert("rotation_euler", frame=f)
             rig["rig"].keyframe_insert("rotation_euler", frame=f)
             rig["rig"].keyframe_insert("location", frame=f)
-
-        glow = world.get("glow")
-        if glow is not None:
-            mat = glow.data.materials[0]
-            bsdf = next(nd for nd in mat.node_tree.nodes if nd.type == "BSDF_PRINCIPLED")
-            sock = bsdf.inputs["Emission Strength"]
-            for i, f in enumerate(frames):
-                t = i / max(n - 1, 1)
-                if act == "gut_fire":
-                    pulse = math.exp(-((t - 0.45) ** 2) / 0.003)
-                    sock.default_value = 0.2 + 30.0 * pulse
-                elif act == "gut_survive":
-                    sock.default_value = 0.6 + 0.8 * math.sin(2 * math.pi * 0.6 * t)
-                else:
-                    sock.default_value = 0.5
-                sock.keyframe_insert("default_value", frame=f)
+            rig["rig"].keyframe_insert("scale", frame=f)
 
     elif world["kind"] == "section":
         objs = world["objs"]
@@ -440,6 +471,22 @@ def animate_camera(cam, cfg, frames):
                      roll=(0.0, 1.4), shake=0.0018,
                      focus=cfg["radius"] if cam.data.dof.use_dof else None,
                      lens=(cfg["lens"], cfg["lens"] * 1.06), seed=float(cfg["start"] % 17))
+
+    # Operator life. A flawless CG move reads as a slider; a real macro plate has
+    # 1-2 px of pulse in it. Layered sines at incommensurate rates never repeat.
+    rng = random.Random(cfg["start"])
+    ph = [rng.uniform(0, 2 * math.pi) for _ in range(6)]
+    base_loc = cam.location.copy()
+    base_rot = cam.rotation_euler.copy()
+    for i, f in enumerate(frames):
+        t = i / 24.0
+        jx = 0.030 * math.sin(1.7 * t + ph[0]) + 0.018 * math.sin(4.3 * t + ph[1])
+        jy = 0.026 * math.sin(1.3 * t + ph[2]) + 0.014 * math.sin(5.1 * t + ph[3])
+        roll = math.radians(0.16 * math.sin(0.9 * t + ph[4]) + 0.08 * math.sin(3.7 * t + ph[5]))
+        cam.location = base_loc + Vector((jx, jy, 0.012 * math.sin(2.9 * t + ph[0])))
+        cam.rotation_euler = (base_rot[0], base_rot[1], base_rot[2] + roll)
+        cam.keyframe_insert("location", frame=f)
+        cam.keyframe_insert("rotation_euler", frame=f)
 
 
 # ---------------------------------------------------------------------- build

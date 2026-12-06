@@ -101,14 +101,22 @@ def build_body():
     for sx in (-1, 1):
         mand = sd_capsule(P, (sx * 0.55, 6.2, -0.35), (sx * 0.72, 7.0, -0.75), 0.34, 0.10)
         sdf = smin(sdf, mand, k=0.10)
-        # eye collar
-        eye = sd_ellipsoid(P, (sx * 1.15, 5.35, 0.52), (0.55, 0.62, 0.55))
-        sdf = smin(sdf, eye, k=0.14)
+        # compound eye: a dome, blended tight so it reads as a separate organ
+        eye = sd_ellipsoid(P, (sx * 1.28, 5.28, 0.56), (0.66, 0.74, 0.62))
+        sdf = smin(sdf, eye, k=0.05)
 
     # ------------------------------------------------------------- pronotum
     # cordate, wider than the head, with a raised median keel
-    pro = sd_ellipsoid(P, (0.0, 3.05, 0.35), (2.55, 1.75, 1.10))
-    sdf = smin(sdf, pro, k=0.30)
+    # A pronotum is a shield that sits *on* the thorax, not a bulge that melts
+    # into it. Tight blend + flared lateral corners + a real posterior edge.
+    pro = sd_ellipsoid(P, (0.0, 3.10, 0.30), (2.62, 1.52, 1.06))
+    sdf = smin(sdf, pro, k=0.14)
+    for sx in (-1, 1):
+        flare = sd_capsule(P, (sx * 1.9, 3.35, 0.22), (sx * 2.78, 2.85, -0.02), 0.52, 0.30)
+        sdf = smin(sdf, flare, k=0.10)
+    # transverse groove behind the pronotum: the seam between shield and elytra
+    groove = 0.150 * np.exp(-((Y - 1.62) / 0.17) ** 2) * np.clip((Z + 0.2) / 0.6, 0.0, 1.0)
+    sdf = sdf + groove
     keel = np.exp(-((X / 0.12) ** 2)) * np.exp(-(((Y - 3.05) / 1.5) ** 2))
     sdf = sdf - 0.045 * keel
 

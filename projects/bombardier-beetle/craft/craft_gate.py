@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -97,6 +98,25 @@ def rhythm_report(engine: Path) -> dict:
     }
 
 
+def audio_report(path: Path) -> dict:
+    """G4: three-layered design is a judgement call; loudness and silence are not."""
+    import soundfile as sf
+    from .sound_bed import lufs, true_peak  # type: ignore[import-not-found]
+    x, sr = sf.read(str(path))
+    if x.ndim == 1:
+        x = np.stack([x, x], axis=1)
+    env = np.abs(x).mean(axis=1)
+    win = int(0.05 * sr)
+    blocks = np.array([env[i:i + win].mean() for i in range(0, len(env) - win, win)])
+    quiet = blocks < blocks.mean() * 0.06
+    longest = run = 0
+    for q in quiet:
+        run = run + 1 if q else 0
+        longest = max(longest, run)
+    return {"lufs": lufs(x), "peak": true_peak(x), "silence_s": longest * 0.05,
+            "length_s": len(x) / sr}
+
+
 def verdicts(mot: dict, blk: dict, grain: float, rhy: dict) -> list[tuple[str, str, str]]:
     v = []
     v.append(("motion", f"{mot['mean_pct']:.2f} %",
@@ -118,11 +138,33 @@ def main() -> int:
     ap.add_argument("--frames", required=True)
     ap.add_argument("--plan", default="projects/bombardier-beetle/wetleaf_engine.py")
     ap.add_argument("--sample", type=int, default=2)
+    ap.add_argument("--audio", default=None)
     a = ap.parse_args()
 
     frames = sorted(Path(a.frames).glob("frame_*.png"))
     if not frames:
         raise SystemExit(f"no frames in {a.frames}")
+
+    aud = None
+    if a.audio:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        try:
+            from sound_bed import lufs, true_peak
+            import soundfile as sf
+            x, sr = sf.read(a.audio)
+            if x.ndim == 1:
+                x = np.stack([x, x], axis=1)
+            env = np.abs(x).mean(axis=1)
+            win = int(0.05 * sr)
+            blocks = np.array([env[i:i + win].mean() for i in range(0, len(env) - win, win)])
+            quiet = blocks < blocks.mean() * 0.06
+            longest = run = 0
+            for q in quiet:
+                run = run + 1 if q else 0
+                longest = max(longest, run)
+            aud = {"lufs": lufs(x), "peak": true_peak(x), "silence_s": longest * 0.05}
+        except Exception as exc:                     # noqa: BLE001
+            print(f"audio gate skipped: {exc}")
 
     mot = motion_report(frames, a.sample)
     blk = black_floor(frames)
@@ -134,12 +176,23 @@ def main() -> int:
     if rhy:
         print(f"rhythm   {rhy['shots']} shots  {rhy['seconds']} s  ASL {rhy['asl_s']} s  "
               f"{rhy['cuts_per_min']} cuts/min  {rhy['unique_durations']} distinct lengths")
+    if aud:
+        print(f"audio    {aud['lufs']:+.1f} LUFS   peak {aud['peak']:+.1f} dBTP   "
+              f"longest silence {aud['silence_s']:.2f} s")
     print()
     failed = 0
-    for name, value, verdict in verdicts(mot, blk, grain, rhy):
+    checks = verdicts(mot, blk, grain, rhy)
+    if aud:
+        checks.append(("loudness", f"{aud['lufs']:+.1f} LUFS",
+                       "PASS" if -16.0 <= aud["lufs"] <= -12.5 else "FAIL  (target -14 +/-1.5)"))
+        checks.append(("true peak", f"{aud['peak']:+.1f} dBTP",
+                       "PASS" if aud["peak"] <= -1.0 else "FAIL  (lossy encode will clip)"))
+        checks.append(("silence", f"{aud['silence_s']:.2f} s",
+                       "PASS" if aud["silence_s"] >= 0.40 else "FAIL  (impact needs a hole)"))
+    for name, value, verdict in checks:
         failed += verdict.startswith("FAIL")
         print(f"  {name:<12} {value:>26}   {verdict}")
-    print(f"\n{len(verdicts(mot, blk, grain, rhy)) - failed}/{len(verdicts(mot, blk, grain, rhy))} gates passed")
+    print(f"\n{len(checks) - failed}/{len(checks)} gates passed")
     return 1 if failed else 0
 
 

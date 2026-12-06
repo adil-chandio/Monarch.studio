@@ -146,9 +146,9 @@ def chitin(name="Chitin", dark=(0.030, 0.018, 0.008), light=(0.42, 0.27, 0.070),
         vc = nodes.new("ShaderNodeVertexColor")
         vc.layer_name = "margin"
         rim = nodes.new("ShaderNodeValToRGB")
-        rim.color_ramp.elements[0].position = 0.42
+        rim.color_ramp.elements[0].position = 0.30
         rim.color_ramp.elements[0].color = (0, 0, 0, 1)
-        rim.color_ramp.elements[1].position = 0.78
+        rim.color_ramp.elements[1].position = 0.58
         rim.color_ramp.elements[1].color = (1, 1, 1, 1)
         links.new(vc.outputs["Color"], rim.inputs["Fac"])
 
@@ -177,7 +177,7 @@ def chitin(name="Chitin", dark=(0.030, 0.018, 0.008), light=(0.42, 0.27, 0.070),
     return mat
 
 
-def margin_attribute(ob, name="margin", rx=(2.62, 3.02), y_range=(-7.4, 0.30)):
+def margin_attribute(ob, name="margin", rx=(2.78, 3.02), y_range=(-7.4, 0.30)):
     """Per-vertex mask for the orange marginal line, from the mesh itself.
 
     A rim is where the surface turns away from the camera, so the test is
@@ -198,7 +198,7 @@ def margin_attribute(ob, name="margin", rx=(2.62, 3.02), y_range=(-7.4, 0.30)):
         inside_y = 1.0 if y_range[0] <= v.co.y <= y_range[1] else 0.0
         upper = 1.0 if v.co.z > -0.35 else 0.0
         wobble = 0.92 + 0.08 * math.sin(v.co.y * 3.1 + v.co.z * 4.7)
-        m = max(0.0, min(1.0, (laterality - 0.42) / 0.34)) * (t ** 2.2) * inside_y * upper * wobble
+        m = max(0.0, min(1.0, (laterality - 0.72) / 0.16)) * (t ** 1.6) * inside_y * upper * wobble
         layer.data[i].color = (m, m, m, 1.0)
     return layer
 
@@ -427,6 +427,9 @@ def beetle_rig(scale=1.0, light=(0.055, 0.030, 0.010), dark=(0.006, 0.004, 0.002
     bpy.context.collection.objects.link(rig)
 
     body = import_ply(MESHES / "beetle_body.ply", "Beetle_Body")
+    # A beetle is a low wedge, not a loaf. Flattening the dome in Z costs nothing
+    # and does more for the silhouette than any amount of shader work.
+    body.scale = (1.0, 1.0, 0.86)
     margin_attribute(body)
     body.data.materials.append(mat_body)
 
@@ -438,7 +441,25 @@ def beetle_rig(scale=1.0, light=(0.055, 0.030, 0.010), dark=(0.006, 0.004, 0.002
     for mesh in sorted(MESHES.glob("antenna_*.ply")):
         ob = import_ply(mesh, mesh.stem)
         ob.data.materials.append(mat_leg)
+        # an antenna is a jointed whip, not a wire: shorter, drooped, and tapered
+        # by scale so it reads as an organ rather than a hair
+        ob.scale = (0.72, 0.62, 0.72)
+        ob.rotation_euler = (math.radians(16.0), 0.0, 0.0)
         parts.append(ob)
+
+    # eyes as their own objects: the body SDF carries the socket, these carry the
+    # optical surface. A compound eye is the only part of a beetle that is a
+    # perfect black mirror, and it is where the audience looks for intent.
+    for sx, tag in ((-1, "l"), (1, "r")):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=28, ring_count=16, radius=0.52,
+                                             location=(sx * 1.34, 5.34, 0.52))
+        eye = bpy.context.object
+        eye.name = f"eye_{tag}"
+        eye.scale = (0.94, 1.04, 0.92)
+        eye.data.materials.append(mat_eye)
+        for poly in eye.data.polygons:
+            poly.use_smooth = True
+        parts.append(eye)
 
     for ob in parts:
         ob.parent = rig
