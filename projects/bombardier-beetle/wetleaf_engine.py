@@ -55,12 +55,12 @@ SHOT_PLAN = {
     "S03": dict(set="gut", start=336, end=397, lens=60.0, radius=(26.0, 18.0),
                 az=(70.0, 96.0), el=(6.0, 2.0), fstop=4.5,
                 action="gut_swallow", optics=(0.42, 0.85)),
-    "S04": dict(set="gut", start=398, end=455, lens=85.0, radius=(17.0, 11.5),
-                az=(-30.0, 8.0), el=(2.0, 8.0), fstop=2.8,
+    "S04": dict(set="gut", start=398, end=455, lens=85.0, radius=(19.5, 10.0),
+                az=(-40.0, 16.0), el=(0.0, 12.0), fstop=2.8,
                 action="gut_fire", optics=(0.55, 0.75)),
     # --- act 2: the machine, in the instrument's language
-    "S05": dict(set="cutaway", start=456, end=545, lens=44.0, radius=(30.0, 23.0),
-                az=(96.0, 126.0), el=(20.0, 12.0), fstop=5.6,
+    "S05": dict(set="cutaway", start=456, end=545, lens=44.0, radius=(33.0, 20.0),
+                az=(88.0, 134.0), el=(22.0, 9.0), fstop=5.6,
                 action="tanks_fill", optics=(0.28, 1.05)),
     "S06": dict(set="cutaway", start=546, end=581, lens=78.0, radius=(17.0, 12.5),
                 az=(140.0, 112.0), el=(8.0, 14.0), fstop=4.0,
@@ -97,8 +97,8 @@ SHOT_PLAN = {
     "S16": dict(set="tray", start=1178, end=1255, lens=54.0, radius=(24.0, 17.0),
                 az=(78.0, 104.0), el=(24.0, 16.0), fstop=5.0,
                 action="tray_feed", optics=(0.30, 0.98)),
-    "S17": dict(set="gut", start=1256, end=1351, lens=70.0, radius=(20.0, 14.0),
-                az=(-46.0, -18.0), el=(4.0, 9.0), fstop=3.0,
+    "S17": dict(set="gut", start=1256, end=1351, lens=70.0, radius=(22.0, 12.0),
+                az=(-56.0, -8.0), el=(2.0, 13.0), fstop=3.0,
                 action="gut_survive", optics=(0.40, 0.88)),
     "S18": dict(set="card", start=1352, end=1459, lens=64.0, radius=(12.4, 10.5),
                 az=(88.0, 96.0), el=(2.0, 4.0), fstop=8.0,
@@ -106,8 +106,8 @@ SHOT_PLAN = {
     "S19": dict(set="blueprint", start=1460, end=1615, lens=52.0, radius=(15.0, 11.5),
                 az=(92.0, 104.0), el=(3.0, 6.0), fstop=8.0,
                 action="bp_draw", optics=(0.24, 1.1)),
-    "S20": dict(set="cutaway", start=1616, end=1727, lens=38.0, radius=(38.0, 27.0),
-                az=(104.0, 132.0), el=(26.0, 17.0), fstop=6.0,
+    "S20": dict(set="cutaway", start=1616, end=1727, lens=38.0, radius=(41.0, 23.0),
+                az=(96.0, 140.0), el=(28.0, 13.0), fstop=6.0,
                 action="machine_hero", optics=(0.30, 1.0)),
     # --- act 5: the close
     "S21": dict(set="leaf", start=1728, end=1835, lens=85.0, radius=(26.0, 17.0),
@@ -254,10 +254,53 @@ def gut_world():
     return dict(kind="creature", rig=rig, glow=glow, gut=gut)
 
 
+def retune_instrument(m):
+    """Re-dress the cutaway so the *instrument* is visible, not just its fluids.
+
+    The first pass rendered three glowing spheres on a black floor: every material
+    except the liquids was either rim-only or black. An instrument shot lives on
+    metal catching a hard light, so bench, steel and glass get real surfaces and
+    the fluids come down to a glow you can believe.
+    """
+    def bsdf(mat_name):
+        mat = bpy.data.materials.get(mat_name)
+        return mat.node_tree.nodes["Principled BSDF"] if mat and mat.use_nodes else None
+
+    bench = bsdf("Bench")
+    if bench:
+        bench.inputs["Base Color"].default_value = (0.020, 0.019, 0.017, 1.0)
+        bench.inputs["Roughness"].default_value = 0.58
+
+    steel = bsdf("SteelEdge")
+    if steel:
+        steel.inputs["Base Color"].default_value = (0.055, 0.056, 0.060, 1.0)
+        steel.inputs["Metallic"].default_value = 1.0
+        steel.inputs["Roughness"].default_value = 0.24
+
+    glass = bsdf("TankShell")
+    if glass:
+        glass.inputs["Base Color"].default_value = (0.30, 0.34, 0.38, 1.0)
+        glass.inputs["Roughness"].default_value = 0.06
+        glass.inputs["Transmission Weight"].default_value = 0.88
+        glass.inputs["IOR"].default_value = 1.46
+        glass.inputs["Emission Strength"].default_value = 0.15
+
+    # fluids: rebuilt with a low glow instead of 1.25, so the fill line reads as
+    # liquid density and not as a lightbulb
+    for key, name, tint, rim in (("peroxide", "TankPeroxide", (0.16, 0.88, 0.62), (0.62, 0.86, 1.0)),
+                                 ("enzyme", "TankEnzyme", (0.95, 0.42, 0.08), (1.0, 0.72, 0.32))):
+        mat = bpy.data.materials.get(name)
+        if mat:
+            b = mat.node_tree.nodes["Principled BSDF"]
+            b.inputs["Emission Strength"].default_value = 0.55
+            b.inputs["Roughness"].default_value = 0.30
+    return m
+
+
 def cutaway_world():
     """The instrument plate: dark bodies, lit edges, animatable fill lines."""
     A.hdri_world(strength=0.06, rot_z=2.2, name="hdr/ferndale_studio_04_1k.hdr", visible=False)
-    m = A2.mats()
+    m = retune_instrument(A2.mats())
     objs = A2.build_section(m, dict(mode="section"))
     return dict(kind="section", objs=objs, mats=m)
 
@@ -364,6 +407,22 @@ def light_creature():
 
 
 def light_bench():
+    # hard side light: the edge of every cylinder and tank, which is what makes
+    # machined metal read as machined
+    bpy.ops.object.light_add(type="AREA", location=(-11.0, -5.0, 6.5))
+    side = bpy.context.object
+    side.data.energy = 1400.0
+    side.data.size = 2.2
+    side.data.color = (0.72, 0.82, 1.0)
+    side.rotation_euler = (Vector((0, -1.4, 3.0)) - side.location).to_track_quat("-Z", "Y").to_euler()
+
+    bpy.ops.object.light_add(type="AREA", location=(9.0, 4.0, 5.0))
+    kick = bpy.context.object
+    kick.data.energy = 900.0
+    kick.data.size = 1.6
+    kick.data.color = (1.0, 0.66, 0.34)
+    kick.rotation_euler = (Vector((0, -2.0, 2.8)) - kick.location).to_track_quat("-Z", "Y").to_euler()
+
     bpy.ops.object.light_add(type="AREA", location=(0.0, 8.0, 12.0))
     box = bpy.context.object
     box.data.energy = 2200.0

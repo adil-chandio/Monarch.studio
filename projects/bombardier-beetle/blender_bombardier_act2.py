@@ -137,6 +137,12 @@ def build_section(m, cfg=None):
     bench.name = "Bench"
     bench.data.materials.append(m["bench"])
 
+    bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 16.0, 10.0),
+                                     rotation=(math.radians(90), 0, 0))
+    back = bpy.context.object
+    back.name = "Backdrop"
+    back.data.materials.append(m["bench"])
+
     for name, x in (("tank_a", -1.9), ("tank_b", 1.9)):
         bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0,
                                              location=(x, 0.4, 2.6))
@@ -146,9 +152,30 @@ def build_section(m, cfg=None):
         shell.data.materials.append(m["tank"])
         bpy.ops.object.shade_smooth()
 
-        shell.data.materials.clear()
-        shell.data.materials.append(m["peroxide"] if name == "tank_a" else m["enzyme"])
-        objs[name] = shell
+        # The shell is glass; the *fluid* lives inside it as its own body. Painting
+        # the shell with the fluid material turned the tanks into glowing balls —
+        # an instrument image needs a surface you can see through and a liquid you
+        # can see into.
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=20, radius=0.88,
+                                             location=(x, 0.4, 2.6))
+        fluid = bpy.context.object
+        fluid.name = name + "_fluid"
+        fluid.scale = (1.05, 1.42, 1.05)
+        fluid.data.materials.append(m["peroxide"] if name == "tank_a" else m["enzyme"])
+        bpy.ops.object.shade_smooth()
+        objs[name] = fluid
+        objs[name + "_shell"] = shell
+
+        # machined hoops: they sit *on* the tank and give the eye a scale cue.
+        for hz in (-0.92, 0.34, 1.02):
+            bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.042,
+                                             major_segments=44, minor_segments=8,
+                                             location=(x, 0.4, 2.6 + hz))
+            hoop = bpy.context.object
+            hoop.name = f"{name}_hoop{int((hz + 2) * 10)}"
+            hoop.scale = (1.05, 1.45, 1.0)
+            hoop.data.materials.append(m["steel"])
+            objs[hoop.name] = hoop
 
         # feed tube from each tank down to the valve
         p0 = Vector((x * 0.62, -0.9, 2.2))
@@ -190,7 +217,7 @@ def build_section(m, cfg=None):
     objs["nozzle"] = nozzle
 
     # the reaction core: what actually lights up
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=0.52,
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=0.34,
                                          location=(0.0, -4.7, 2.55))
     core = bpy.context.object
     core.name = "ReactionCore"
