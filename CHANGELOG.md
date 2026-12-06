@@ -28,7 +28,7 @@ changed how a *future session* behaves, not just what a video looked like.
 7. **A still subject plus a locked camera is a static hold, even if the animation runs.** The trigger shot produced 119 pixel-identical frames; the camera now dollies on every shot (house rule), which is both better filmmaking and what the frame gate is measuring.
 
 **Delivered (pilot, Act I)**
-- `media/trapjaw-latch-pilot.mp4` — `12.0 s`, `1080x1920`, `360` frames, `4.7 MiB`, sha256 `9ae843e4…`, AAC `-14.4 LUFS`
+- `media/trapjaw-latch-pilot.mp4` — `12.0 s`, `1080x1920`, `360` frames, `4.7 MiB`, sha256 `4ba48053…`, AAC `-14.4 LUFS`
 - Frame gate: contiguous, `0` static runs, `0` duplicate pairs, first frame in motion
 - Shipped-audio gate: passed on the AAC, not the WAV
 - Delivery kit: `media/deliverables-trapjaw-latch/`
