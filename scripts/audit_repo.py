@@ -175,8 +175,12 @@ def check_requirements_pinned():
 
 def check_frame_gate_bites():
     """A sequence with a 3.5 s freeze must be rejected."""
-    from PIL import Image
-    import numpy as np
+    try:
+        from PIL import Image
+        import numpy as np
+    except Exception as e:
+        add("frame gate: static hold fails", False, f"pillow/numpy unavailable: {e}")
+        return
     script = REPO / "scripts" / "verify_frames.py"
     with tempfile.TemporaryDirectory() as td:
         rng = np.random.default_rng(0)
@@ -268,20 +272,18 @@ def main():
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
-    check_doc_links()
-    check_py_compiles()
-    check_json()
-    check_assets()
-    check_tmp_asset_dependency()
-    check_fonts()
-    check_glyphs()
-    check_skills_indexed()
-    check_tmp_free_imports()
-    check_version_consistency()
-    check_requirements_pinned()
-    check_level_gate_bites()
-    check_frame_gate_bites()
-    check_audio_gate_bites()
+    checks = [
+        check_doc_links, check_py_compiles, check_json, check_assets,
+        check_tmp_asset_dependency, check_fonts, check_glyphs, check_skills_indexed,
+        check_tmp_free_imports, check_version_consistency, check_requirements_pinned,
+        check_level_gate_bites, check_frame_gate_bites, check_audio_gate_bites,
+    ]
+    for fn in checks:
+        try:
+            fn()
+        except Exception as e:  # a broken environment is a finding, not a crash
+            add(fn.__name__.replace("check_", "").replace("_", " "), False,
+                f"check crashed: {type(e).__name__}: {e}")
 
     failed = [r for r in results if not r["ok"]]
     if args.json:
