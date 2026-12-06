@@ -245,9 +245,17 @@
   },
   "deliverable": {
     "filename": "media/trapjaw-latch-pilot.mp4",
-    "sha256": "",
+    "sha256": "9ae843e4df640a229f1daacc729dc1fc30c76cb303a00d61362aecd1675f55e6",
     "faststart": true,
-    "drive_file_id": ""
+    "drive_file_id": "",
+    "rendered_sec": 12.0,
+    "rendered_frames": 360,
+    "pilot_shots": [
+      "S01A",
+      "S01B",
+      "S01C"
+    ],
+    "note": "Act I pilot only: 12.0 s of the 62 s plan. Not publishable as a long-form upload (see the distribution gate)."
   },
   "fingerprint": {
     "world": "macro_garden__black_vacuum__museum_optics",

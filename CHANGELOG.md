@@ -23,6 +23,16 @@ changed how a *future session* behaves, not just what a video looked like.
 2. **A missing `fingerprint` block fakes divergence.** The pilot first scored `83%` against ep1 because its palette/instrument/sound lists were empty. With the real block it is `32%` — and honest.
 3. **The first tip-acceleration metric was garbage**: differentiating the whole curve through the hard stop produced `9.3e10 rad/s²` (the stop is a discontinuity, not an acceleration). Excluding it gives `4.7e8 rad/s²`.
 4. **18 glass dust motes cost more render time than the entire ant** (`25 s/frame` vs `7 s/frame` after making them emissive).
+5. **Provenance graded a stale file.** Fixed temp filenames meant that when a seek ran past the end of a shorter master, ffmpeg wrote nothing and the check read the *previous film's* frame — `0.986` against the wrong film, passing. The decode now deletes the target first, and a past-EOF case is in the self-test.
+6. **The package certified the plan, not the file.** Platform durations were checked against `film.json` (`62 s`) while the master was `12 s`. `media_info()` now probes the MP4 and the gate prints `PILOT master: 12.0s of 62.0s planned` — after which YouTube long-form (`min 33 s`) and Shorts (`min 15 s`) correctly **fail**.
+7. **A still subject plus a locked camera is a static hold, even if the animation runs.** The trigger shot produced 119 pixel-identical frames; the camera now dollies on every shot (house rule), which is both better filmmaking and what the frame gate is measuring.
+
+**Delivered (pilot, Act I)**
+- `media/trapjaw-latch-pilot.mp4` — `12.0 s`, `1080x1920`, `360` frames, `4.7 MiB`, sha256 `9ae843e4…`, AAC `-14.4 LUFS`
+- Frame gate: contiguous, `0` static runs, `0` duplicate pairs, first frame in motion
+- Shipped-audio gate: passed on the AAC, not the WAV
+- Delivery kit: `media/deliverables-trapjaw-latch/`
+- Upload package: built, and **correctly not publishable** at `12 s`
 
 ## `18.3.0` — P7: distribution package
 

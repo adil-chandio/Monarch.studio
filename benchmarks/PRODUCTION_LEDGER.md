@@ -111,7 +111,9 @@ Use this table when the user asks "how long will this take" — quote the phase,
 | Leg IK (contact) | `scripts/verify_ik_gate.py` | plant drift `0.000 mm`, `0` reach violations, `0` knee inversions; rig-locked control skates `1.193 mm` |
 | Aspect honesty | `scripts/verify_multi_aspect_gate.py` | `16:9` / `1:1` exact within one even-pixel step; subject-aware crop retains `100%` of detail energy vs `0%` blind |
 | Trap-jaw latch | `projects/trapjaw-latch-pilot/trapjaw_physics.py` | stroke `0.1298 ms`, tip `55.87 m/s`, `85.0 µJ`, tip accel `2.84e5 g` (solved k = `1.723e-5` N·m/rad) |
+| Macro DOF trap | `blender_trapjaw_engine.py` | at a `2 mm` working distance the `0.48–0.65` mm-scene f-stop law is a `~0.1 mm` focal slice (everything is mush, `f/11` did not save it). Fix the framing, not the f-stop |
 | Trap-jaw render cost | `blender_trapjaw_engine.py` | `7 s/frame` at `540x960` `spp 6` + motion blur; **`25 s/frame` when 18 refractive dust motes were in shot** — emissive motes fixed it |
+| Trap-jaw pilot master | `media/trapjaw-latch-pilot.mp4` | `12.0 s`, `360` frames, `1080x1920`, `4.7 MiB`, `8.2 s/frame` render, frame gate clean |
 | Trap-jaw audio | `build_trapjaw_audio.py` | `-14.36 LUFS`, peak `-1.50 dBFS` with `BrickwallLimiter(ceiling_db=...)`; a tanh "limiter" measured `-20.9 LUFS` and was replaced |
 | Thumbnail provenance | `scripts/verify_distribution.py --self-test` | own frames `0.833–0.993` ssim / colour `~2`; another film `0.074–0.288` / colour `37–88` (bars `0.70` and `12`) |
 | GPU parity bars | `scripts/verify_gpu_parity.py --real-check` | same seed `1.0000`; re-seed `0.9962` (passes); light `80%` → SSIM `0.9955` passes structure but `mean_delta 0.0207` fails tone |

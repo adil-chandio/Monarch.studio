@@ -100,6 +100,15 @@ def self_test():
                   f"{rep['rows'][0]['best_ssim']} colour {rep['rows'][0]['colour_delta']} "
                   f"passed={rep['passed']} (want {want})")
             ok = ok and good_res
+        # a seek past the end of a shorter master must FAIL (it used to reuse a stale
+        # temp frame from the previous film and pass)
+        tj = tmp / "future.json"
+        tj.write_text(json.dumps([{"file": str(good_frame), "time_sec": 900.0,
+                                   "time": "15:00", "act": "I"}]))
+        rep = dist.provenance(tj, master, window=0.0, step=1.0)
+        print(f"  [{'ok' if not rep['passed'] else 'FAIL'}] provenance: timestamp past end "
+              f"of master -> passed={rep['passed']} (must be False)")
+        ok = ok and not rep["passed"]
     else:
         print("  [skip] provenance negative control — media masters unavailable")
         ok = False
@@ -117,6 +126,9 @@ def main():
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--skip-provenance", action="store_true")
+    ap.add_argument("--thumbs", default=None,
+                    help="thumbs.json from this film's delivery kit "
+                         "(default: media/deliverables-<film-id>/thumbs.json)")
     a = ap.parse_args()
 
     if a.self_test:
@@ -126,18 +138,34 @@ def main():
 
     film = json.loads(Path(a.film).read_text())
     man = dist.build_package(film, a.out, mp4=a.mp4)
-    rep = dist.verify_package(a.out, film)
+
+    info, pilot = None, False
+    if a.mp4 and Path(a.mp4).exists():
+        info = dist.media_info(a.mp4)
+        planned = float(film.get("duration_sec") or 0)
+        pilot = bool(planned and info["duration_sec"] < planned * 0.95)
+        if pilot:
+            print(f"PILOT master: {info['duration_sec']:.1f}s of {planned:.1f}s planned — "
+                  f"platform checks run against the file, not the plan")
+
+    rep = dist.verify_package(a.out, film,
+                              mp4_seconds=info["duration_sec"] if info else None)
     prov = None
-    thumbs = REPO / "media/deliverables/thumbs.json"
+    thumbs = Path(a.thumbs) if a.thumbs else (
+        REPO / "media" / f"deliverables-{film.get('id', 'film')}" / "thumbs.json")
     if not a.skip_provenance and a.mp4 and thumbs.exists():
         prov = dist.provenance(thumbs, a.mp4)
         rep["errors"].extend(prov["errors"])
         rep["passed"] = rep["passed"] and prov["passed"]
 
     if a.json:
-        print(json.dumps({"package": man, "verify": rep, "provenance": prov}, indent=2))
+        print(json.dumps({"package": man, "verify": rep, "provenance": prov,
+                          "media": info, "pilot": pilot}, indent=2))
     else:
         print(dist.summarise(rep))
+        if not a.skip_provenance and a.mp4 and not thumbs.exists():
+            print(f"  provenance SKIPPED — no thumbs.json at {thumbs}; build the delivery "
+                  f"kit for THIS film first (make_deliverables.py)")
         if prov:
             for r in prov["rows"]:
                 print(f"  provenance {r['thumb']:<14} {r['declared_time']} act {r['act']}: "

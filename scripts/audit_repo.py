@@ -366,6 +366,18 @@ def check_trapjaw_latch_physics():
     add("trapjaw latch reproduces the strike", res.returncode == 0, verdict[:90])
 
 
+def check_pilot_master_frames():
+    mp4 = REPO / "media" / "trapjaw-latch-pilot.mp4"
+    if not mp4.exists():
+        add("season pilot master passes frame gate", False, "pilot mp4 missing")
+        return
+    res = run([sys.executable, "scripts/verify_frames.py", "--from-mp4", str(mp4)])
+    lines = [l.strip() for l in (res.stdout or "").splitlines() if l.strip()]
+    verdict = next((l for l in lines if l.startswith("PASSED") or l.startswith("FAILED")),
+                   lines[-1] if lines else "no output")
+    add("season pilot master passes frame gate", res.returncode == 0, verdict[:90])
+
+
 def check_distribution_gate():
     _gate("verify_distribution.py", "distribution: platform rules bite", ("--self-test",))
 
@@ -414,6 +426,7 @@ def main():
         check_deliverables_exist, check_series_gate, check_season_valid,
         check_gpu_parity_gate, check_gpu_readiness,
         check_episode_plan, check_season_film_validates, check_trapjaw_latch_physics,
+        check_pilot_master_frames,
         check_distribution_gate, check_distribution_package,
     ]
     for fn in checks:

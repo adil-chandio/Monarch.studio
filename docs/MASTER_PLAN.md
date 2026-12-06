@@ -82,8 +82,9 @@ Fingerprint components (all derived, none typed by hand): world archetype, domin
 | Level plan | ✅ | `films/plans/trapjaw-latch-plan.json` — `24/24`, five killers `2/2` |
 | `film.json` | ✅ | `films/trapjaw-latch.json` — 14 shots, 1860 frames, validates |
 | Latch physics | ✅ | calibrated to `0.1298 ms` / `55.87 m/s` / `85.0 µJ` / `2.84e5 g` |
-| Act I pilot render | ✅ | `S01A–S01C`, 360 frames, `540x960`, `spp 6` |
+| Act I pilot render | ✅ | `S01A–S01C`, 360 frames, `540x960`, `spp 6`, `~8.2 s/frame`; master `12.0 s`, frame gate clean |
 | Sound identity | ✅ | `build_trapjaw_audio.py` — `-14.4 LUFS`, `-1.5 dBFS` peak, deliberate silence at `7.55 s` |
 | Typography | ✅ | `cards.json` — 5 word-synced cards, one emphasis word each |
-| Acts II–IV | ⏳ | `1,500` frames remaining (`~3 h` on this CPU) |
+| Acts II–IV | ⏳ | `1,500` frames remaining (`~3.4 h` on this CPU at `8.2 s/frame`) |
+| Publishable upload | ❌ (correctly) | the distribution gate refuses a `12 s` master: long-form `min 33 s`, Shorts `min 15 s` |
 | VO + full-length mix | ⏳ | needs `add_voice` lines for a `62 s` cut |

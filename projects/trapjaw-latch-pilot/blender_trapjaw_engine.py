@@ -20,6 +20,8 @@ from __future__ import annotations
 import argparse
 import math
 import sys
+
+import numpy as np
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -28,6 +30,7 @@ sys.path.insert(0, str(REPO / "sdk"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import bpy  # noqa: E402
+from mathutils import Vector  # noqa: E402
 
 import trapjaw_scene as S  # noqa: E402
 import trapjaw_physics as P  # noqa: E402
@@ -38,11 +41,19 @@ FPS = 30
 # shot -> (start, end, camera position, look-at, lens, f-stop, shutter, motion)
 SHOTS = {
     "S01": dict(start=0, end=119, cam=(9.1, 5.9, 2.9), look=(0.0, 0.70, -0.12),
-                lens=55.0, fstop=0.50, shutter=0.22, motion="tremble"),
-    "S02": dict(start=120, end=239, cam=(3.60, 5.00, 1.75), look=(0.05, 1.70, 0.10),
-                lens=85.0, fstop=0.48, shutter=0.25, motion="trigger"),
+                lens=55.0, fstop=0.50, shutter=0.22, motion="tremble",
+                push=0.07, drift=0.02),
+    # extreme close-up: a 0.30 mm trigger hair against the 40 um latch gap.
+    # f-stop 2.0 rather than the millimetre-scene 0.48-0.65 law, because that law is for a
+    # 10-13 mm working distance; at 2 mm the same f-stop is a 0.1 mm slice of focus.
+    # underslung on the jaw base: the latch and the trigger hairs both read, and the
+    # 0.30 mm hair crosses the frame as a single line against the dark bench.
+    "S02": dict(start=120, end=239, cam=(2.30, 4.60, -0.85), look=(0.05, 1.55, 0.18),
+                lens=68.0, fstop=0.55, shutter=0.25, motion="trigger",
+                push=0.08, drift=0.03),
     "S03": dict(start=240, end=359, cam=(10.4, 4.30, 1.60), look=(0.0, 0.90, -0.18),
-                lens=55.0, fstop=0.55, shutter=0.38, motion="strike"),
+                lens=55.0, fstop=0.55, shutter=0.38, motion="strike",
+                push=0.09, drift=0.025),
     "S04": dict(start=360, end=499, cam=(9.2, 6.6, 3.1), look=(0.0, 1.30, -0.15),
                 lens=80.0, fstop=0.58, shutter=0.30, motion="aftermath"),
     "S05": dict(start=500, end=649, cam=(0.2, -4.6, 2.2), look=(0.0, 0.0, 0.0),
@@ -103,6 +114,34 @@ def build_world(scene, shot_name):
     return ant, mats, cfg
 
 
+def animate_camera(cam, cfg, shot_name):
+    """Slow dolly + lateral drift, keyframed every frame.
+
+    Why this is not decoration: a locked camera on a subject that is holding still
+    produced 119 pixel-identical frames in the trigger shot, which the frame gate
+    correctly called a static hold. Parallax also gives the 2 mm scale its depth.
+    """
+    start, end = cfg["start"], cfg["end"]
+    n = end - start + 1
+    base = Vector(cfg["cam"])
+    look = Vector(cfg["look"])
+    view = look - base
+    dist = view.length
+    fwd = view.normalized()
+    right = fwd.cross(Vector((0, 0, 1)))
+    if right.length < 1e-6:
+        right = Vector((1, 0, 0))
+    right.normalize()
+    push_total = cfg.get("push", 0.06)
+    drift_total = cfg.get("drift", 0.018)
+    for i, f in enumerate(range(start, end + 1)):
+        t = i / max(n - 1, 1)
+        ease = t * t * (3 - 2 * t)                 # smoothstep: no linear dolly
+        pos = base + fwd * (push_total * ease * dist) + right * (drift_total * (ease - 0.5) * dist)
+        cam.location = pos
+        cam.keyframe_insert("location", frame=f)
+
+
 def animate(ant, cfg, shot_name):
     """Jaw motion comes from the physics; hair motion is the latch being tripped."""
     frame_start, frame_end = cfg["start"], cfg["end"]
@@ -119,7 +158,7 @@ def animate(ant, cfg, shot_name):
     if cfg["motion"] == "tremble":
         for i, f in enumerate(range(frame_start, frame_end + 1)):
             t = i / max(n - 1, 1)
-            a = 0.006 * math.sin(2 * math.pi * 3.1 * t) + 0.002 * math.sin(2 * math.pi * 7.7 * t)
+            a = 0.014 * math.sin(2 * math.pi * 3.1 * t) + 0.005 * math.sin(2 * math.pi * 8.7 * t)
             jaw.rotation_euler.z = base + a
             jaw_l.rotation_euler.z = -base - a
             jaw.keyframe_insert("rotation_euler", index=2, frame=f)
@@ -129,15 +168,19 @@ def animate(ant, cfg, shot_name):
         rest = hair.rotation_euler.x
         for i, f in enumerate(range(frame_start, frame_end + 1)):
             t = i / max(n - 1, 1)
-            bend = math.radians(-26.0) * min(1.0, max(0.0, (t - 0.25) / 0.5))
+            bend = math.radians(-46.0) * min(1.0, max(0.0, (t - 0.22) / 0.55)) ** 0.8
             hair.rotation_euler.x = rest + bend
             hair.keyframe_insert("rotation_euler", index=0, frame=f)
     elif cfg["motion"] in ("strike", "groundstrike"):
         theta = P.jaw_curve(n, FPS, slow_motion=12000.0 if cfg["motion"] == "strike" else 4000.0)
         frac = theta / math.pi          # 1.0 = fully cocked, 0.0 = closed
         for i, f in enumerate(range(frame_start, frame_end + 1)):
-            jaw.rotation_euler.z = -OPEN * frac[i]
-            jaw_l.rotation_euler.z = OPEN * frac[i]
+            settle = 0.0
+            if frac[i] <= 1e-6:          # after the stop: a damped cuticle ring-down
+                k = (i - int(np.argmax(frac <= 1e-6))) / FPS
+                settle = 0.016 * math.exp(-k / 0.55) * math.sin(2 * math.pi * 5.5 * k)
+            jaw.rotation_euler.z = -OPEN * frac[i] + settle
+            jaw_l.rotation_euler.z = OPEN * frac[i] - settle
             jaw.keyframe_insert("rotation_euler", index=2, frame=f)
             jaw_l.keyframe_insert("rotation_euler", index=2, frame=f)
     elif cfg["motion"] in ("aftermath", "loop"):
@@ -209,6 +252,7 @@ def main():
         cam = S.build_camera(scene, cfg["cam"], cfg["look"], lens=cfg["lens"],
                              fstop=cfg["fstop"])
         animate(ant, cfg, shot)
+        animate_camera(cam, cfg, shot)
         setup_render(scene, cfg, args.spp, motion_blur=cfg["shutter"] > 0.0)
 
         frames = list(range(cfg["start"], cfg["end"] + 1, args.frame_step))

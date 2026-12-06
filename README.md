@@ -44,6 +44,7 @@ All 3D documentary, macro biology, mechanical cutaway, and sci-fi cinema product
 - **Upload Package (per-platform, gated):** [`sdk/monarch_blender_v16/distribution.py`](./sdk/monarch_blender_v16/distribution.py) · `scripts/verify_distribution.py` · `monarch package`
 - **GPU Parity (honest, not assumed):** [`sdk/monarch_blender_v16/render_backend.py`](./sdk/monarch_blender_v16/render_backend.py) · `scripts/verify_gpu_parity.py --probe | --film | --real-check`
 - **Season episode 2 — *The Mandible That Is a Held Breath* (pilot):** plan [`films/plans/trapjaw-latch-plan.json`](./films/plans/trapjaw-latch-plan.json) · film [`films/trapjaw-latch.json`](./films/trapjaw-latch.json) · engine [`projects/trapjaw-latch-pilot/`](./projects/trapjaw-latch-pilot/) · physics `trapjaw_physics.py`
+- **Pilot master (ep2, Act I):** [`media/trapjaw-latch-pilot.mp4`](./media/trapjaw-latch-pilot.mp4) — `12.0 s`, `1080x1920`, frame + shipped-AAC gates passed
 - **Season Engine (multi-film series):** [`films/season.json`](./films/season.json) · [`sdk/monarch_blender_v16/series.py`](./sdk/monarch_blender_v16/series.py) · `scripts/verify_series_gate.py` · `monarch season`
 - **Delivery Kit (thumbnails, metadata, shorts, manifest):** [`media/deliverables/`](./media/deliverables/) · `monarch ship`
 - **Simulated Biomechanics (latch-spring, `418 G` verified):** [`sdk/monarch_blender_v16/latch_spring.py`](./sdk/monarch_blender_v16/latch_spring.py) · `.venv/bin/python3 scripts/verify_physics_gate.py --self-test`

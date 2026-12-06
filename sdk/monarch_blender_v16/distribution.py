@@ -110,6 +110,30 @@ def build_metadata(film: dict) -> Dict[str, Any]:
     }
 
 
+# ------------------------------------------------------------------- media probing
+def media_info(mp4) -> Dict[str, Any]:
+    """Actual duration/size of the master. The film.json value is a PLAN, this is the file.
+
+    Without this, a 62 s declared film with a 12 s pilot master passes every platform
+    duration check — which is exactly what happened before this function existed.
+    """
+    import re
+    import subprocess
+    import imageio_ffmpeg
+    ff = imageio_ffmpeg.get_ffmpeg_exe()
+    res = subprocess.run([ff, "-i", str(mp4)], capture_output=True, text=True)
+    txt = res.stderr or ""
+    dur = re.search(r"Duration:\s*(\d+):(\d+):(\d+\.\d+)", txt)
+    vs = re.search(r"Video:.*?(\d{2,5})x(\d{2,5}).*?(\d+(?:\.\d+)?) fps", txt)
+    seconds = (int(dur.group(1)) * 3600 + int(dur.group(2)) * 60 + float(dur.group(3))
+               if dur else 0.0)
+    return {"file": str(mp4), "duration_sec": round(seconds, 3),
+            "width": int(vs.group(1)) if vs else None,
+            "height": int(vs.group(2)) if vs else None,
+            "fps": float(vs.group(3)) if vs else None,
+            "has_audio": "Audio:" in txt}
+
+
 # ------------------------------------------------------------------ compliance
 def compliance(meta: Dict[str, Any], platform: str, *, mp4_seconds=None,
                thumb=None) -> Dict[str, Any]:
@@ -189,14 +213,23 @@ def compliance(meta: Dict[str, Any], platform: str, *, mp4_seconds=None,
 
 # ---------------------------------------------------------------- provenance
 def decode_frame(mp4, t_sec, out_png):
-    """Grab the frame the *shipped master* actually contains at t, not a guess."""
+    """Grab the frame the *shipped master* actually contains at t, not a guess.
+
+    The output file is deleted first. Provenance used to reuse fixed temp names, so when
+    a seek ran past the end of a shorter master ffmpeg wrote nothing and the check read
+    the PREVIOUS film's frame — scoring 0.986 against the wrong film and passing. A gate
+    that can silently grade a stale file is worse than no gate.
+    """
     import imageio_ffmpeg
     import subprocess
+    out = Path(out_png)
+    if out.exists():
+        out.unlink()
     ff = imageio_ffmpeg.get_ffmpeg_exe()
     subprocess.run([ff, "-y", "-ss", f"{max(t_sec - 0.05, 0):.3f}", "-i", str(mp4),
-                    "-frames:v", "1", "-q:v", "2", str(out_png)],
+                    "-frames:v", "1", "-q:v", "2", str(out)],
                    capture_output=True, check=False)
-    return Path(out_png)
+    return out
 
 
 PROVENANCE_SSIM_MIN = 0.70      # at 96px wide, after grading + text cards
@@ -251,7 +284,7 @@ def provenance(thumbs_json, mp4, ssim_min=None, colour_max=None,
             frame = Path(tempfile.gettempdir()) / f"prov_{i}_{k}.jpg"
             k += 1
             decode_frame(mp4, tt, frame)
-            if frame.exists():
+            if frame.exists() and frame.stat().st_size > 0:
                 sc = float(_ssim(_small(frame), _small(t["file"]), data_range=1.0))
                 if sc > best[0]:
                     best = (sc, round(tt, 2),
@@ -404,7 +437,7 @@ def build_package(film: dict, out, mp4=None, delivery_dir="media/deliverables") 
     return manifest
 
 
-def verify_package(out, film: dict | None = None) -> Dict[str, Any]:
+def verify_package(out, film: dict | None = None, mp4_seconds=None) -> Dict[str, Any]:
     """Re-read a built package from disk and re-run the platform rules."""
     out = Path(out)
     man = json.loads((out / "manifest.json").read_text())
@@ -433,12 +466,13 @@ def verify_package(out, film: dict | None = None) -> Dict[str, Any]:
                 "tag_chars": len(",".join(body["tags"])),
                 "shorts": json.loads((root / "shorts.json").read_text()),
                 "has_captions": bool(man.get("has_captions"))}
-        rep = compliance(meta, name, thumb=thumb)
+        rep = compliance(meta, name, thumb=thumb, mp4_seconds=mp4_seconds)
         checks[name] = rep
         errors.extend(f"{name}: {e}" for e in rep["errors"])
 
     return {"film": man["film"], "passed": not errors, "errors": errors,
-            "checks": checks, "artifacts": len(man["artifacts"])}
+            "checks": checks, "artifacts": len(man["artifacts"]),
+            "mp4_seconds": mp4_seconds}
 
 
 def summarise(rep: Dict[str, Any]) -> str:
