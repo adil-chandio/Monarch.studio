@@ -43,7 +43,8 @@
 
 1. **Sub-millisecond phrase alignment:** cross-correlate each dry VO phrase against the reference (`48 kHz`, float64). Gate: `max drift <= 1.0 ms` (V17.1: `0.05 ms`). Never hand-place VO on a timeline.
 2. **Sidechain ducking:** `-3.2 dB` on SFX, `-5.5 dB` on the pad while speech is present. Voice is unprocessed apart from presence EQ and a `2.5:1` compressor at `-18 dB` threshold.
-3. **Master chain order:** bus sum -> gentle tape saturation (`tanh`, drive `1.15`) -> `pedalboard` `BrickwallLimiter(ceiling_db=-1.0, release_ms=65, lookahead_ms=5, true_peak=True)` -> `pyloudnorm` to `-14.0 LUFS`.
+3. **Encoder headroom (measured):** the WAV at `-0.99 dBTP` shipped as AAC at **exactly `-1.00 dBTP`**. Master to **`-1.5 dBTP`** so lossy codecs land at or below `-1.0`. Always verify the shipped file: `verify_audio_gate.py --from-mp4 film.mp4`.
+4. **Master chain order:** bus sum -> gentle tape saturation (`tanh`, drive `1.15`) -> `pedalboard` `BrickwallLimiter(ceiling_db=-1.0, release_ms=65, lookahead_ms=5, true_peak=True)` -> `pyloudnorm` to `-14.0 LUFS`.
 4. **NEVER use `pedalboard.Limiter`** — its makeup gain pushes integrated loudness above `-14 LUFS`. Only `BrickwallLimiter`.
 5. **Clamp before sqrt:** `np.maximum(0.0, uniform_filter1d(x*x))` before `np.sqrt` — otherwise negative ringing produces NaN in the float WAV.
 

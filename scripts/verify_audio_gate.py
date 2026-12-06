@@ -9,6 +9,7 @@ Usage:
   .venv/bin/python3 scripts/verify_audio_gate.py master.wav                # final master profile
   .venv/bin/python3 scripts/verify_audio_gate.py sfx_bus.wav --profile sfx # SFX bus profile
   .venv/bin/python3 scripts/verify_audio_gate.py master.wav --json
+  .venv/bin/python3 scripts/verify_audio_gate.py --from-mp4 film.mp4   # verify what SHIPS
 
 WHY TWO PROFILES (read this before changing a threshold):
   The `+63.5 dB` warmth number in the V17.1 build log is an **SFX-bus** measurement
@@ -33,6 +34,8 @@ Exit code 0 = passed, 1 = failed. Every failure names the fix.
 import argparse
 import json
 import math
+import os
+import subprocess
 import sys
 
 import numpy as np
@@ -206,15 +209,38 @@ def run_gate(path, profile="master", min_warmth_db=None, target_lufs=None, lufs_
     return report
 
 
+def extract_mp4_audio(mp4_path):
+    """Decode the muxed AAC back to 48 kHz stereo and gate THAT.
+
+    AAC is lossy: the shipped peak and loudness are not identical to the WAV, so
+    verifying only the WAV checks a file nobody downloads.
+    """
+    import tempfile
+    import imageio_ffmpeg
+    ff = imageio_ffmpeg.get_ffmpeg_exe()
+    out = os.path.join(tempfile.mkdtemp(prefix="monarch_aac_"), "shipped.wav")
+    subprocess.run([ff, "-y", "-v", "error", "-i", mp4_path, "-vn",
+                    "-acodec", "pcm_s24le", "-ar", "48000", "-ac", "2", out], check=True)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description="Monarch Studio V17.1 Velvet ASMR audio gate")
-    ap.add_argument("wav", help="WAV to verify (48 kHz stereo)")
+    ap.add_argument("wav", nargs="?", help="WAV to verify (48 kHz stereo)")
+    ap.add_argument("--from-mp4", help="extract the muxed AAC from an MP4 and verify that instead")
     ap.add_argument("--profile", choices=list(PROFILES), default="master")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--min-warmth-db", type=float, default=None)
     ap.add_argument("--target-lufs", type=float, default=None)
     ap.add_argument("--lufs-tol", type=float, default=None)
     args = ap.parse_args()
+
+    target = args.wav
+    if args.from_mp4:
+        target = extract_mp4_audio(args.from_mp4)
+    if not target:
+        ap.error("give a wav path or --from-mp4")
+    args.wav = target
 
     report = run_gate(args.wav, args.profile, args.min_warmth_db, args.target_lufs, args.lufs_tol)
 

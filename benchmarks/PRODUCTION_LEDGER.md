@@ -51,11 +51,19 @@ Per-batch measurements (from `batch1..batch5` logs):
 
 | Deliverable | Duration | Frames | Size | LUFS / dBTP | Drive ID |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| :--- | :--- | :--- | :--- | :--- | :--- |
 | **Full film** `planthopper-gears-v17-ultra-full-film.mp4` | `76.60s` | `2,298` | `59.68 MiB` | `-14.0 / -1.01` | `1HO8db6oOkBA9PtM249_d1PAbFAD98C1M` |
 | **Pilot** `planthopper-gears-v17-ultra-pilot-20s.mp4` | `18.40s` | `552` | `19.13 MiB` | `-14.1 / -1.00` | `1nyRnk--3BJaqY03nf4Mo3Rdb8cC87HS8` |
 | **V16 baseline** pilot | `18.40s` | `552` | `19.9 MiB` | `-14.0 / -1.02` | `1TJNxXKKw8f7y5ybNMj6Rgm32YZzxoGy2` |
 
 Drive master folder: `Planthopper Gears — V17 Master (Monarch Cam)` — `1907JNcEs0joXGtaDo1NgupDoFB6u2Xrj`.
+
+**Delivery fingerprint (verified by the gate, not asserted):**
+
+```
+sha256    230887e311b6b753e4b21660e878c48ba2d1631042439018c63e5fd4d81f7f1e
+faststart true   (moov precedes mdat — instant Drive preview)
+```
 
 ---
 
@@ -100,6 +108,8 @@ Use this table when the user asks "how long will this take" — quote the phase,
 | Video/deliverable | `scripts/verify_v16_gate.py <mp4> --scripts <compositor>` | V17.1 full film: `passed: true`, `errors: []` |
 | Audio | `scripts/verify_audio_gate.py <wav> --profile master` | V17.1 full master: `passed: true` (`-14.0 LUFS`, `-0.99 dBTP`, `+20.6 dB` warmth) |
 | Audio (negative control) | same, on a deliberately re-harshened master (`+9 dB @ 3–7 kHz`) | `passed: false` (`+11.6 dB` warmth, `-16.1 LUFS`, `>8.5 kHz` leakage) |
+| Frame sequence | `scripts/verify_frames.py <frames>` | V17.1 master: `2,298` frames, longest hold **`0.00 s`**, `0` duplicate pairs, `53.3` cut/motion spikes per min, first-frame motion `3.14` |
+| Audio (shipped AAC) | `scripts/verify_audio_gate.py --from-mp4 <mp4>` | `-14.01 LUFS`, `-1.00 dBTP`, `+20.59 dB` warmth — passes, but the peak sits **exactly** on the ceiling |
 | Repo self-audit | `scripts/audit_repo.py` | `12/12` green (assets, doc links, compiles, both gates forced to fail) |
 | Level (creative plan) | `scripts/verify_level_gate.py plan.json` | Worked example on a *different* topic (spider web): `24/24 passed`; a lazy "epic cinematic web" plan: `11/24 failed` |
 | Audio (historic regression) | same, on the V17.0 pilot master | `passed: false` (`+11.5 dB` warmth, `-0.84 dBTP`) — V17.1 genuinely raised the floor |
@@ -123,3 +133,14 @@ Use this table when the user asks "how long will this take" — quote the phase,
 | Bit-identical pixels | **No** | OIDN/bpy micro-variance; equality is perceptual. Pins: `bpy==4.5.17`, `numpy==1.26.4`, `scipy==1.17.1` |
 
 **Rule:** if a future artifact becomes essential to hitting the benchmark, vendor it in `assets/` and add it to the audit — or delete the dependency.
+
+---
+
+## 8. Encoder Headroom (fine-grained lesson)
+
+| Stage | Integrated | True peak |
+| :--- | :--- | :--- |
+| WAV master | `-14.00 LUFS` | `-0.99 dBTP` |
+| Shipped AAC (`256k`, 48 kHz) | `-14.01 LUFS` | **`-1.00 dBTP`** |
+
+AAC is lossy and re-shapes peaks: a master cut at `-1.0` can ship **at** the ceiling or `0.1 dB` over it on a different encoder build. Master to **`-1.5 dBTP`** so every codec downstream lands at or below `-1.0`. Verify with `--from-mp4`, never on the WAV alone.

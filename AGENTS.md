@@ -1,8 +1,8 @@
-# Monarch Studio — V17.1 "Autonomous Ultra Monarch" Cinema Constitution (`AGENTS.md`)
+# Monarch Studio — V17.3 "Autonomous Ultra Monarch" Cinema Constitution (`AGENTS.md`)
 
 > **MANDATORY ENTRY POINT FOR EVERY AGENT SESSION**
 > Whenever a new chat session connects to `adil-chandio/Monarch.studio`, read this file FIRST — before planning, coding, or rendering any video or 3D visual deliverable.
-> **The `V17.1` Headless Blender `4.5 LTS` (`CYCLES` + `OpenImageDenoise` + 3D Shutter Motion Blur + Linear Optical Halation + Velvet ASMR Binaural Audio + Clean-Screen Karaoke-Spring Kinetic Typography) benchmark is the non-negotiable quality floor.**
+> **The `V17.3` (`17.3.0`) Headless Blender `4.5 LTS` (`CYCLES` + `OpenImageDenoise` + 3D Shutter Motion Blur + Linear Optical Halation + Velvet ASMR Binaural Audio + Clean-Screen Karaoke-Spring Kinetic Typography) benchmark is the non-negotiable quality floor.**
 > Never regress below `benchmarks/v17.1_full_film_golden/`, `benchmarks/v17_ultra_golden/`, or `benchmarks/v16_golden/`.
 
 ---
@@ -95,7 +95,7 @@ Then run the **repository self-audit** — `12` checks that catch a silently deg
 
 ## 3. Repository Architecture, V17.1 SDK & Modular Skillset
 
-Use the reusable V17.1 SDK (`17.1.0`) in `sdk/monarch_blender_v16/` and read the relevant playbook in `skills/` for each stage:
+Use the reusable V17.3 SDK (`17.3.0`) in `sdk/monarch_blender_v16/` and read the relevant playbook in `skills/` for each stage:
 
 | Stage | Skill Playbook | Reusable SDK Module / Tool |
 | :--- | :--- | :--- |
@@ -105,6 +105,7 @@ Use the reusable V17.1 SDK (`17.1.0`) in `sdk/monarch_blender_v16/` and read the
 | **3. Cycles Shaders & Macro Optics** | `skills/03-cycles-shading-and-macro-optics/SKILL.md` | `cycles_materials.py` & `scene_and_optics.py` |
 | **4. Look-Dev Visual Gate** | `skills/04-lookdev-visual-gate/SKILL.md` | Compare `--mode lookdev` stills vs `benchmarks/v17.1_full_film_golden/` via `read_file` |
 | **5. Persistent-BVH Batch Render** | `skills/05-persistent-bvh-batch-render/SKILL.md` | Bake F-curves (`bake_kinetic_camera_and_scene_fcurves`) + render `540x960 @ spp=2` w/ motion blur |
+| **6b. Frame-Sequence Truth** | `skills/05` + `scripts/verify_frames.py` | Contiguity, `<= 3.0 s` static hold, duplicate frames, cut density |
 | **6. 1080p Finishing, QA & Drive** | `skills/06-compositing-forensic-qa-and-drive/SKILL.md` | `retention_compositor.py` + `imax_compositor.py` + `scripts/verify_v16_gate.py` |
 | **7. Pilot -> Full 4-Act Film (`60–90s`)** | `skills/08-full-length-four-act-production/SKILL.md` | `blender_v17_acts2to4_engine.py`, `build_full_film_meshes_v17.py`, `compose_v17_full_master.py` |
 | **8. Velvet ASMR + Clean-Screen Typography** | `skills/09-velvet-asmr-and-clean-screen-typography/SKILL.md` | `build_v17_full_asmr_audio.py` + `build_viral_kinetic_cards` |
@@ -154,6 +155,9 @@ Working end-to-end reference projects:
 
 1. **Encode limits:** portrait `1080x1920`, `30.00 fps`, H.264 High@L4.2 `yuv420p` `bt709`, `+faststart`, AAC `48 kHz` stereo `256k`, final file **`<= 95 MiB`**.
 2. **Forensic gate:** `.venv/bin/python3 scripts/verify_v16_gate.py <mp4> --scripts <compositor>` must print `passed: true` with `errors: []`.
+2b. **Frame gate:** `.venv/bin/python3 scripts/verify_frames.py <frames_dir>` (or `--from-mp4 <mp4>`) — contiguity, `<= 3.0 s` static hold, zero duplicate frames.
+2c. **Audio gate on the SHIPPED file:** `.venv/bin/python3 scripts/verify_audio_gate.py --from-mp4 <mp4>` — the AAC is what the client downloads, and it is not bit-identical to the WAV.
+2d. **Ceiling headroom:** master the WAV to `-1.5 dBTP` so AAC/streaming encoding lands at `<= -1.0 dBTP` (V17.1 measured `-0.99` WAV -> `-1.00` AAC, i.e. exactly on the limit).
 3. **Vision audit:** `read_file` at least `6` decoded frames spanning every act, plus the loop boundary pair (`frame_2297` vs `frame_0000`).
 4. **Google Drive:** `list_connector_tools("google_drive")` -> `upload_file` into the master folder -> `make_public` with `role: reader`, `type: anyone`. Report the file id **and** the view URL.
 5. **Present in-chat:** `present_file` on the local MP4 so the user can watch inline, then give the Drive link in the reply.
@@ -173,6 +177,7 @@ Working end-to-end reference projects:
 - [ ] `scripts/verify_v16_gate.py` -> `passed: true`, `errors: []`.
 - [ ] `6+` master frames vision-audited across acts.
 - [ ] Uploaded to Drive, made public, `present_file` called, link in the reply.
-- [ ] `scripts/audit_repo.py` is `12/12` green in the same session that rendered.
+- [ ] `scripts/audit_repo.py` is fully green in the same session that rendered.
+- [ ] `scripts/verify_frames.py` passes (no static hold, no duplicate frames).
 - [ ] Commit pushed to the current branch + PR description updated.
 - [ ] `benchmarks/PRODUCTION_LEDGER.md` updated with any new measurement.

@@ -15,6 +15,7 @@ Exit 0 = passed, 1 = failed.
 """
 import argparse
 import json
+import re
 import sys
 
 TOTAL_MAX = 24
@@ -41,6 +42,7 @@ def check_criteria(plan, errors):
     crit = plan.get("criteria") or {}
     total = 0
     rows = []
+    numeric_killers = []
     for name in CRITERIA:
         entry = crit.get(name) or {}
         score = entry.get("score")
@@ -53,10 +55,16 @@ def check_criteria(plan, errors):
                          f">= {EVIDENCE_MIN}) — 'yes' is not evidence")
         if name in KILLERS and score < 2:
             fail(errors, f"KILLER FAILED: {name} scored {score}/2 (must be 2)")
+        if name in KILLERS and score == 2 and re.search(r"\d", evidence):
+            numeric_killers.append(name)
         total += score
         rows.append((name, score, name in KILLERS))
     if total < PASS_TOTAL:
         fail(errors, f"total {total}/{TOTAL_MAX} < required {PASS_TOTAL}")
+    if len(numeric_killers) < 3:
+        fail(errors, f"only {len(numeric_killers)}/5 killer criteria carry a number, unit or "
+                     f"measurement (need >= 3) — eloquence is not evidence; name a quantity, "
+                     f"a material, a year or a rate")
     return total, rows
 
 

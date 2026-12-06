@@ -93,3 +93,38 @@ ALL 12 CHECKS PASSED — a fresh clone can reproduce the benchmark.
 ```
 
 If step `2` fails, **stop** — the repo is telling you the pipeline is degraded, and rendering anyway is how a session silently produces a below-benchmark film.
+
+---
+
+## 5. V17.3 — the fine-grained pass (second audit round)
+
+Round one fixed what would **break** a session. This round hunted what would let a session **quietly drift** below the benchmark.
+
+| # | Fine-grained flaw (verified) | Evidence | Fix |
+| :--- | :--- | :--- | :--- |
+| 1 | `bootstrap_v16_blender.sh` ran under `set -euo pipefail` and downloaded assets with `curl -fsSL` **even though the assets are now vendored** | One dead URL (or a rate limit) would abort bootstrap and brick a fresh session at step 1 | Step 3 now verifies `assets/` and skips the network; fallback downloads use `|| echo warning` and never abort |
+| 2 | Requirements floated: `pillow`, `imageio`, `imageio-ffmpeg`, `soundfile` were `>=` | JPEG decode, FFmpeg build and AAC encode could differ between sessions | All `11` packages pinned to the exact versions used for the delivered master |
+| 3 | We gated the **WAV** and shipped the **AAC** | Measured: WAV `-0.99 dBTP` -> shipped AAC **`-1.00 dBTP`** (exactly on the limit, `-14.01 LUFS`) | `verify_audio_gate.py --from-mp4` + a new law: master the WAV to `-1.5 dBTP` for codec headroom |
+| 4 | "No static hold past `3.0 s`" was an **unverified claim** | No tool could detect a freeze; a stalled render would have shipped | `scripts/verify_frames.py` — contiguity, static runs, duplicates, cut density, first-frame motion. Measured on the V17.1 master: **longest hold `0.00 s`**, `0` duplicates, `53.3` motion spikes/min |
+| 5 | The level gate accepted **eloquence as evidence** (any text `>= 40` chars) | A killer criterion could pass on "it will be very moving and true" | `>= 3` of the 5 killers must now contain a number, unit or measurement |
+| 6 | SDK version (`17.1.0`) drifted from the docs (`V17.2`) | Two sources of truth; nothing noticed | Single `__version__` (`17.3.0`), `CHANGELOG.md`, and an audit check that fails on drift |
+| 7 | `+faststart` was claimed but never verified; deliverables had no fingerprint | A mis-encoded file would stall the Drive preview player; two runs could be confused | `verify_v16_gate.py` now checks `moov` before `mdat` and prints the **sha256** of the exact file it gated |
+
+### Delivered-master fingerprint (now recorded, not assumed)
+
+```
+file      planthopper-gears-v17-ultra-full-film.mp4
+sha256    230887e311b6b753e4b21660e878c48ba2d1631042439018c63e5fd4d81f7f1e
+faststart true
+```
+
+### Deeper gaps that remain (ranked, with the honest reason)
+
+| # | Gap | Why it still exists | Next fix |
+| :--- | :--- | :--- | :--- |
+| 1 | **Cut detection is approximate** — it counts motion spikes, so `53.3/min` overstates real cuts (~`34/min`) | Frame-diff cannot separate a cut from a whip-pan | ffmpeg scene-score detection + per-shot registry cross-check |
+| 2 | **No independent VO-sync gate** — the `0.05 ms` drift is measured *inside* the build that places it | A circular measurement | Gate that re-derives word onsets from the shipped mix |
+| 3 | **No SSIM gate vs golden frames** | Needs a reference render at identical settings; costly | `V18` Tier 1 |
+| 4 | **Drive public access cannot be verified from here** | No outbound network to `drive.google.com` in this sandbox | Manual open-in-incognito check, or a CI job with credentials |
+| 5 | **The idea can still be derivative** | A rubric measures structure, not novelty | Human line in the brief; `V18` compares fingerprints pre-render |
+| 6 | **Everything is CPU-bound** (`~3.5 h` per film) | No GPU in this environment | `V19` optional CUDA path |

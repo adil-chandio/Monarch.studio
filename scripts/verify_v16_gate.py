@@ -33,9 +33,29 @@ FORBIDDEN_TOFU_CHARS = {
 }
 
 
+def _faststart_and_hash(mp4_path):
+    """`+faststart` means the `moov` atom precedes `mdat` — required for instant streaming
+    and for the Drive preview player to start without downloading the whole file."""
+    import hashlib
+    with open(mp4_path, "rb") as fh:
+        head = fh.read(2 * 1024 * 1024)
+    moov, mdat = head.find(b"moov"), head.find(b"mdat")
+    faststart = moov != -1 and (mdat == -1 or moov < mdat)
+    h = hashlib.sha256()
+    with open(mp4_path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return faststart, h.hexdigest()
+
+
 def run_gate(mp4_path, script_paths, portrait=True):
     errors = []
-    report = {"mp4_path": mp4_path, "checks": {}}
+    faststart, sha256 = _faststart_and_hash(mp4_path)
+    report = {"mp4_path": mp4_path, "sha256": sha256,
+              "faststart": faststart, "checks": {}}
+    if not faststart:
+        errors.append("`moov` atom does not precede `mdat` — encode with `+faststart` "
+                      "(otherwise the Drive preview must download the whole file to start)")
 
     if not os.path.exists(mp4_path):
         print(f"[FAIL] File does not exist: {mp4_path}", file=sys.stderr)

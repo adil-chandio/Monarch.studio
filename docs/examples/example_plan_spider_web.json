@@ -15,7 +15,7 @@
     },
     "stakes_anchor": {
       "score": 2,
-      "evidence": "The viewer's own seatbelt, airbag and climbing rope use the identical principle. The film opens on the claim that a strong web would kill the bee AND break itself, which is why crash engineers copy the spider, not the steel."
+      "evidence": "The viewer's own seatbelt, airbag and climbing rope use the identical principle: absorb 0.01 J of a bee's impact over 5 ms instead of stopping it in 50 us. The film opens on the claim that a stiff web would kill the bee AND break itself, which is why crash engineers copy the spider, not the steel."
     },
     "scale_inversion": {
       "score": 2,
@@ -23,7 +23,7 @@
     },
     "one_image": {
       "score": 2,
-      "evidence": "From inside the web lattice, one glue droplet visibly unspools its own silk thread like a spool running out, while the bee arrives as a dark blur through the rhombus of threads and the droplet's reflection stretches into a bright vertical line."
+      "evidence": "From inside the web lattice, one 0.4 mm glue droplet visibly unspools its own silk thread like a spool running out, while the bee arrives as a dark blur through the rhombus of threads and the droplet's reflection stretches into a bright vertical line across 12 frames."
     },
     "reversal": {
       "score": 2,
@@ -98,15 +98,45 @@
     }
   ],
   "sound_palette": {
-    "chosen": ["silk thread pluck (bow-string, 180-400 Hz)", "human breath", "paper flex", "48 Hz wooden thud", "rain-room room tone"],
-    "banned": ["cinematic metallic braam", "stock whoosh transition", "orchestral epic bed"],
+    "chosen": [
+      "silk thread pluck (bow-string, 180-400 Hz)",
+      "human breath",
+      "paper flex",
+      "48 Hz wooden thud",
+      "rain-room room tone"
+    ],
+    "banned": [
+      "cinematic metallic braam",
+      "stock whoosh transition",
+      "orchestral epic bed"
+    ],
     "silence_at_sec": 43.0
   },
   "acts": [
-    {"act": "I", "start": 0, "end": 619, "job": "Hook: the impossible catch, the question posed, the web introduced as super-material"},
-    {"act": "II", "start": 620, "end": 1279, "job": "Mechanism: follow the impact energy through radials, spiral, droplets, reel-out"},
-    {"act": "III", "start": 1280, "end": 1639, "job": "Reversal: the same threads let go on purpose; strength was the wrong frame"},
-    {"act": "IV", "start": 1640, "end": 1859, "job": "Loop: the trembling empty web, first sentence re-read"}
+    {
+      "act": "I",
+      "start": 0,
+      "end": 619,
+      "job": "Hook: the impossible catch, the question posed, the web introduced as super-material"
+    },
+    {
+      "act": "II",
+      "start": 620,
+      "end": 1279,
+      "job": "Mechanism: follow the impact energy through radials, spiral, droplets, reel-out"
+    },
+    {
+      "act": "III",
+      "start": 1280,
+      "end": 1639,
+      "job": "Reversal: the same threads let go on purpose; strength was the wrong frame"
+    },
+    {
+      "act": "IV",
+      "start": 1640,
+      "end": 1859,
+      "job": "Loop: the trembling empty web, first sentence re-read"
+    }
   ],
   "loop": {
     "first_frame": 0,
@@ -116,6 +146,12 @@
   "anti_clone": {
     "last_film": "Planthopper Gears V17.1 (76.60s, black vacuum, rigid mechanism, wood/marimba palette)",
     "divergence_pct": 78,
-    "differences": ["daylight garden world", "yielding structure vs rigid gear train", "brass tensiometer vs 1957 optics", "breath/paper palette vs wood/silk percussion", "2.1s average shot vs 1.8s"]
+    "differences": [
+      "daylight garden world",
+      "yielding structure vs rigid gear train",
+      "brass tensiometer vs 1957 optics",
+      "breath/paper palette vs wood/silk percussion",
+      "2.1s average shot vs 1.8s"
+    ]
   }
 }

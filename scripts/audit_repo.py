@@ -141,6 +141,57 @@ def check_skills_indexed():
         f"not referenced: {unindexed}" if unindexed else f"{len(skill_dirs)} skills")
 
 
+def check_version_consistency():
+    import re as _re
+    init = REPO / "sdk" / "monarch_blender_v16" / "__init__.py"
+    m = _re.search(r'__version__\s*=\s*"([^"]+)"', init.read_text())
+    if not m:
+        add("version consistent across docs", False, "__version__ not found")
+        return
+    ver = m.group(1)
+    short = ".".join(ver.split(".")[:2])
+    stale = []
+    for name in ("README.md", "AGENTS.md"):
+        text = (REPO / name).read_text(errors="ignore")
+        if ver not in text and short not in text:
+            stale.append(name)
+    add("version consistent across docs", not stale,
+        f"__version__={ver}; docs not mentioning it: {stale}" if stale else f"{ver}")
+
+
+def check_requirements_pinned():
+    import re as _re
+    req = REPO / "requirements-v16.txt"
+    unpinned = []
+    for line in req.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if not _re.match(r"^[A-Za-z0-9_.\-]+==[0-9]", line):
+            unpinned.append(line)
+    add("requirements fully pinned", not unpinned,
+        f"unpinned: {unpinned}" if unpinned else f"{sum(1 for l in req.read_text().splitlines() if '==' in l and not l.strip().startswith('#'))} pins")
+
+
+def check_frame_gate_bites():
+    """A sequence with a 3.5 s freeze must be rejected."""
+    from PIL import Image
+    import numpy as np
+    script = REPO / "scripts" / "verify_frames.py"
+    with tempfile.TemporaryDirectory() as td:
+        rng = np.random.default_rng(0)
+        base = rng.integers(0, 255, (96, 54, 3), dtype=np.uint8)
+        for i in range(120):
+            if i < 15:          # 0.5 s of motion
+                arr = np.roll(base, i, axis=1)
+            else:               # 3.5 s of frozen frame -> must fail
+                arr = base
+            Image.fromarray(arr).save(Path(td) / f"f_{i:04d}.png")
+        res = run([sys.executable, str(script), td, "--fps", "30"])
+        add("frame gate: static hold fails", res.returncode == 1,
+            "gate still bites" if res.returncode == 1 else "FRAME GATE IS NOT BITING")
+
+
 def run(cmd, cwd=REPO, timeout=300):
     return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
 
@@ -226,7 +277,10 @@ def main():
     check_glyphs()
     check_skills_indexed()
     check_tmp_free_imports()
+    check_version_consistency()
+    check_requirements_pinned()
     check_level_gate_bites()
+    check_frame_gate_bites()
     check_audio_gate_bites()
 
     failed = [r for r in results if not r["ok"]]
