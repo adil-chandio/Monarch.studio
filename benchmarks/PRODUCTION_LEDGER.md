@@ -112,6 +112,7 @@ Use this table when the user asks "how long will this take" — quote the phase,
 | Aspect honesty | `scripts/verify_multi_aspect_gate.py` | `16:9` / `1:1` exact within one even-pixel step; subject-aware crop retains `100%` of detail energy vs `0%` blind |
 | Trap-jaw latch | `projects/trapjaw-latch-pilot/trapjaw_physics.py` | stroke `0.1298 ms`, tip `55.87 m/s`, `85.0 µJ`, tip accel `2.84e5 g` (solved k = `1.723e-5` N·m/rad) |
 | Macro DOF trap | `blender_trapjaw_engine.py` | at a `2 mm` working distance the `0.48–0.65` mm-scene f-stop law is a `~0.1 mm` focal slice (everything is mush, `f/11` did not save it). Fix the framing, not the f-stop |
+| Bombardier engine optics | `blender_bombardier_engine.py` | at 1 BU = 1 mm this subject sits 150-220 mm from the lens, so `AREA` lights need six-figure watts — the first lookdev frame was pure black. `SUN` lamps carry no distance term and fixed it in one pass |
 | Trap-jaw render cost | `blender_trapjaw_engine.py` | `7 s/frame` at `540x960` `spp 6` + motion blur; **`25 s/frame` when 18 refractive dust motes were in shot** — emissive motes fixed it |
 | Trap-jaw pilot master | `media/trapjaw-latch-pilot.mp4` | `12.0 s`, `360` frames, `1080x1920`, `4.7 MiB`, `8.2 s/frame` render, frame gate clean |
 | Trap-jaw audio | `build_trapjaw_audio.py` | `-14.36 LUFS`, peak `-1.50 dBFS` with `BrickwallLimiter(ceiling_db=...)`; a tanh "limiter" measured `-20.9 LUFS` and was replaced |
