@@ -51,7 +51,7 @@ def chitin(name="Chitin", dark=(0.030, 0.018, 0.008), light=(0.42, 0.27, 0.070),
     bsdf = nodes["Principled BSDF"]
     bsdf.subsurface_method = "BURLEY"
     bsdf.inputs["IOR"].default_value = 1.55
-    bsdf.inputs["Subsurface Weight"].default_value = sss
+    bsdf.inputs["Subsurface Weight"].default_value = 0.0
     bsdf.inputs["Subsurface Radius"].default_value = (0.85, 0.42, 0.08)
     bsdf.inputs["Subsurface Scale"].default_value = 0.014
     bsdf.inputs["Coat Weight"].default_value = coat
@@ -148,7 +148,8 @@ def wet_leaf(name="WetLeaf", tint=(0.06, 0.10, 0.045)):
 
 
 # --------------------------------------------------------------------- world
-def hdri_world(strength=0.55, rot_z=1.85, name="hdr/spruit_sunrise_1k.hdr"):
+def hdri_world(strength=0.55, rot_z=1.85, name="hdr/spruit_sunrise_1k.hdr", visible=True,
+               bg_dark=(0.004, 0.005, 0.007)):
     """An HDRI is not a background — it is the only light that gives an object a
     believable range of reflections. The long film had no HDRI at all."""
     world = bpy.data.worlds.new("World")
@@ -172,7 +173,19 @@ def hdri_world(strength=0.55, rot_z=1.85, name="hdr/spruit_sunrise_1k.hdr"):
         nt.links.new(env.outputs["Color"], bg.inputs["Color"])
     else:
         raise FileNotFoundError(f"HDRI missing: {path}")
-    nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
+
+    if not visible and path.exists():
+        # the HDRI is the light, not the backdrop: camera rays see a dark void
+        lp = nt.nodes.new("ShaderNodeLightPath")
+        dark = nt.nodes.new("ShaderNodeBackground")
+        dark.inputs["Color"].default_value = (*bg_dark, 1.0)
+        mix = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(lp.outputs["Is Camera Ray"], mix.inputs["Fac"])
+        nt.links.new(bg.outputs["Background"], mix.inputs[1])
+        nt.links.new(dark.outputs["Background"], mix.inputs[2])
+        nt.links.new(mix.outputs["Shader"], out.inputs["Surface"])
+    else:
+        nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
     return world
 
 
@@ -209,11 +222,11 @@ def beetle_rig(scale=1.0, light=(0.16, 0.10, 0.035), dark=(0.010, 0.007, 0.004))
     psys = body.particle_systems[0]
     ps = psys.settings
     ps.type = "HAIR"
-    ps.count = 3000
+    ps.count = 900
     ps.hair_length = 0.16
     ps.hair_step = 3
     ps.child_type = "INTERPOLATED"
-    ps.child_percent = 1
+    ps.child_percent = 0
     ps.root_radius = 0.35
     ps.tip_radius = 0.0
     ps.material_slot = "BeetleCuticle"
