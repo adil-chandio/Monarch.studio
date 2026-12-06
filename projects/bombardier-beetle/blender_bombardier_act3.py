@@ -200,7 +200,7 @@ def build_card(m, cfg, look):
     bpy.ops.mesh.primitive_plane_add(size=1.0, location=(0.0, 0.62, 2.55), rotation=rot)
     panel = bpy.context.object
     panel.name = "Panel"
-    panel.scale = (5.6, 2.9, 1.0)
+    panel.scale = (7.4, 3.9, 1.0)
     panel.data.materials.append(m["paper"])
 
     objs = {}
@@ -219,6 +219,7 @@ def build_card(m, cfg, look):
 
     for ob in objs.values():
         ob.rotation_euler = trot
+        ob.visible_shadow = False
     return objs
 
 
