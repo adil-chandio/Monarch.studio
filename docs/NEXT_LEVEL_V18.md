@@ -19,6 +19,8 @@
 | **5. Numeric regression gate (audio)** | Automate what we measured by hand: `3–7 kHz` vs `42–1,150 Hz` ratio, LUFS, true peak, VO drift, mono fold-down, and a "no energy above `8.5 kHz`" check. | `scripts/verify_audio_gate.py` prints `passed: true` on the current master and fails on a deliberately brightened mix. |
 | **6. CI job** | GitHub Action: bootstrap, render a `12`-frame smoke test at `270x480`, run both gates, run SDK unit tests. | PR turns red if a commit breaks the pipeline, in under `6` minutes. |
 
+> **Already shipped ahead of schedule:** the *idea-level* gate — `docs/CREATIVE_ENGINE.md`, `docs/LEVEL_RUBRIC.md`, `scripts/verify_level_gate.py` — landed in V17.2. So "level for any topic" is now scored before render, not hoped for.
+
 **Why Tier 1 first:** items 4–6 convert "never regress" from a promise into a *build failure*. That is the single biggest quality insurance available.
 
 ---

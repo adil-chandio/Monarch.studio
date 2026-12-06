@@ -13,10 +13,14 @@ Read the repo FIRST, in this exact order, before you reply or plan anything:
 3. benchmarks/v17.1_full_film_golden/BENCHMARK_MANIFEST.json  (the bar + regression contract)
 4. skills/07, skills/08, skills/09  (the playbooks for this exact kind of work)
 5. Open benchmarks/v17.1_full_film_golden/*.jpg with read_file and LOOK at them.
+6. docs/CREATIVE_ENGINE.md + docs/LEVEL_RUBRIC.md  (the level engine, topic-agnostic)
 
-Then confirm in 5 lines: the engine lock, the spp/resolution you will render at,
-your batch size and ETA, the audio standard, and the typography rule.
-Only after that, start.
+Then: write the plan JSON (scripts/verify_level_gate.py --template) for my topic,
+and run scripts/verify_level_gate.py plan.json until it prints passed:true (>= 22/24,
+all killer criteria 2/2). Show me the plan table and the one image nobody has seen.
+
+Only after the plan passes, confirm in 5 lines: engine lock, spp/resolution,
+batch size and ETA, audio standard, typography rule. Then start.
 
 My brief: <describe your film here — subject, duration, tone, aspect, deadline>
 
@@ -28,6 +32,7 @@ Non-negotiable (from AGENTS.md):
 - Before presenting or uploading: scripts/verify_v16_gate.py must print passed:true,
   and my eyes must see 6+ frames via read_file.
 - Quote time/disk from benchmarks/PRODUCTION_LEDGER.md, not from intuition.
+- Level is a gate, not a vibe: scripts/verify_level_gate.py must pass before render.
 ```
 
 ## 2. Short Urdu/Roman version (same effect)

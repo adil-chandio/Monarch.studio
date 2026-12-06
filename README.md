@@ -29,6 +29,9 @@ All 3D documentary, macro biology, mechanical cutaway, and sci-fi cinema product
 - **Visual Golden Reference Frames:** [`benchmarks/v17.1_full_film_golden/`](./benchmarks/v17.1_full_film_golden/) (12 shots, `S05..S16`), [`benchmarks/v17_ultra_golden/`](./benchmarks/v17_ultra_golden/), [`benchmarks/v16_golden/`](./benchmarks/v16_golden/)
 - **Production Project (`76.60s` full film + `18.40s` pilot):** [`projects/planthopper-gears-v17-ultra-pilot/`](./projects/planthopper-gears-v17-ultra-pilot/)
 - **New-Chat Kickoff Prompt (how to start a session at this floor):** [`docs/KICKOFF_PROMPT.md`](./docs/KICKOFF_PROMPT.md)
+- **The Level Engine (any topic -> V17.1-level ideas):** [`docs/CREATIVE_ENGINE.md`](./docs/CREATIVE_ENGINE.md) + [`docs/LEVEL_RUBRIC.md`](./docs/LEVEL_RUBRIC.md)
+- **Creative OS / dramaturgy library (tracked):** [`tools/director-producer-os/`](./tools/director-producer-os/)
+- **Level Gate (plan must score `>= 22/24` before render):** `.venv/bin/python3 scripts/verify_level_gate.py plan.json`
 - **Automated Deliverable Gate (video):** `.venv/bin/python3 scripts/verify_v16_gate.py <video.mp4> --scripts <compositor.py>`
 - **Automated Audio Gate (Velvet ASMR):** `.venv/bin/python3 scripts/verify_audio_gate.py <master.wav> --profile master|sfx`
 - **Next Level Roadmap (`V18`):** [`docs/NEXT_LEVEL_V18.md`](./docs/NEXT_LEVEL_V18.md)

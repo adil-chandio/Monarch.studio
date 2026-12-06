@@ -12,6 +12,7 @@
 | # | Read | Why |
 | :--- | :--- | :--- |
 | 0 | `docs/KICKOFF_PROMPT.md` | The first-message prompt that makes a fresh session start at this floor (paste it, or accept it if the user pasted it) |
+| 0b | `docs/CREATIVE_ENGINE.md` + `docs/LEVEL_RUBRIC.md` | **The level itself, topic-agnostic** — six ladders, the 4-act skeleton, the 24-point rubric. This is what makes ANY topic come out at V17.1 level. |
 | 1 | `AGENTS.md` (this file) | Hard bans, gates, delivery protocol |
 | 2 | `benchmarks/PRODUCTION_LEDGER.md` | **Real measured `s/frame`, disk, and wall-clock budgets** — quote these, never guess |
 | 3 | `benchmarks/v17.1_full_film_golden/BENCHMARK_MANIFEST.json` | The actual bar: shot registry, delivered masters, regression contract |
@@ -20,6 +21,19 @@
 | 6 | `benchmarks/v17.1_full_film_golden/*.jpg` via `read_file` | Look at the floor with your own eyes before you plan anything |
 
 **Do not ask the user to re-explain the benchmark.** Everything needed to hit V17.1 quality is in those six steps.
+
+---
+
+## 0b. The Level Contract (applies to ANY topic — read before planning a single shot)
+
+The pipeline guarantees the *floor* of execution. **`docs/CREATIVE_ENGINE.md` + `docs/LEVEL_RUBRIC.md` guarantee the *level* of the idea**, for any subject the user brings.
+
+1. **Write a plan JSON first** (template: `scripts/verify_level_gate.py --template`; worked example on an unrelated topic: `docs/examples/example_plan_spider_web.json`).
+2. **Run the gate:** `.venv/bin/python3 scripts/verify_level_gate.py plan.json` must print `passed: true` (`>= 22/24`, all five killer criteria at `2/2`).
+3. **A failed plan is not fixed by better pixels.** Do not render, do not storyboard, do not call `add_voice` until the plan scores.
+4. **Five killers:** `physical_spine`, `stakes_anchor`, `one_image`, `truth_discipline`, `sound_identity`.
+5. **The one-sentence test:** the film's idea must survive with the subject's name deleted. If it only works because the subject is interesting, the level is not there.
+6. **Do not clone the last film.** `>= 65%` divergence from `tools/director-producer-os/catalog/production_fingerprints.json`; register the new fingerprint before rendering.
 
 ---
 

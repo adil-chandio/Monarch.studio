@@ -1,0 +1,121 @@
+{
+  "film": {
+    "title": "The Web That Is Designed To Fail",
+    "topic": "Why an orb-weaver's web survives a bee hitting it at 30 km/h",
+    "duration_sec": 62.0,
+    "fps": 30,
+    "aspect": "9:16",
+    "language": "en",
+    "note": "Worked example proving the rubric is topic-agnostic. Different subject, different world, different sound palette from V17.1."
+  },
+  "criteria": {
+    "physical_spine": {
+      "score": 2,
+      "evidence": "Energy, not strength, is the spine: a bee at 30 km/h carries roughly 0.01 J, and the web can only survive by spending that energy over milliseconds through reel-out and polymer extension. Every act turn follows from that budget, not from the writing."
+    },
+    "stakes_anchor": {
+      "score": 2,
+      "evidence": "The viewer's own seatbelt, airbag and climbing rope use the identical principle. The film opens on the claim that a strong web would kill the bee AND break itself, which is why crash engineers copy the spider, not the steel."
+    },
+    "scale_inversion": {
+      "score": 2,
+      "evidence": "Measured in body-lengths the numbers become absurd: the builder is a few milligrams, the projectile arrives at 8,000 body-lengths per second, and the impactor weighs roughly fifty times the builder while the structure weighs less than a raindrop."
+    },
+    "one_image": {
+      "score": 2,
+      "evidence": "From inside the web lattice, one glue droplet visibly unspools its own silk thread like a spool running out, while the bee arrives as a dark blur through the rhombus of threads and the droplet's reflection stretches into a bright vertical line."
+    },
+    "reversal": {
+      "score": 2,
+      "evidence": "Act I teaches the audience that the web is a net of extraordinary tensile fibre; Act III shows the same threads deliberately letting go, the glue droplet sliding, and the whole web billowing like a hammock, disproving 'strong' with the same prop."
+    },
+    "instrument": {
+      "score": 2,
+      "evidence": "A 1950s brass tensiometer with a chipped enamel dial, a 20,000 fps high-speed camera, and one hand-pulled strand held in front of a window: the tensiometer's needle spikes then sags, which is the first time the answer becomes visible rather than asserted."
+    },
+    "truth_discipline": {
+      "score": 2,
+      "evidence": "Three EV0 claims carry citations, the impact timing is EV1 and phrased as 'on the order of a few milliseconds', and every stylised choice (the interior lattice camera, the false-colour tension map) is tagged EV2 and never spoken as fact."
+    },
+    "sound_identity": {
+      "score": 2,
+      "evidence": "Silk is voiced as breath, paper and a plucked bow-string, with a single 48 Hz wooden thud at the impact and no low braam anywhere; the banned palette is the stock metallic whoosh, and the deliberate silence lands at 43.0 s just before the reversal."
+    },
+    "restraint": {
+      "score": 2,
+      "evidence": "No HUD boxes, no labels, no arrows. The only type is word-synced, and Act III runs eight seconds with no narration at all, letting the sagging thread carry the reveal on its own."
+    },
+    "loop": {
+      "score": 2,
+      "evidence": "Frame 0 is the empty, still web at dawn with the same lens and light; frame 1859 is the same web still trembling after the bee has left, so the first line ('nothing here is strong') reads as a different sentence on the second pass."
+    },
+    "anti_clone": {
+      "score": 2,
+      "evidence": "78 percent divergence from the planthopper film: daylight garden instead of black vacuum, a yielding structure instead of a rigid gear train, brass tensiometer instead of 1957 optics, breath and paper instead of wood marimba, and a 2.1 second average shot instead of 1.8."
+    },
+    "craft_density": {
+      "score": 2,
+      "evidence": "Average shot 2.1 s, longest hold 2.9 s, first frame already drifting through the lattice, camera motivated as the arriving bee's point of view and then as a witness circling the impact point rather than a robotically interpolated dolly."
+    }
+  },
+  "one_image": "From inside the web lattice, one glue droplet visibly unspools its own silk thread like a spool running out, while the bee arrives as a dark blur through the rhombus of threads and the droplet's reflection stretches into a bright vertical line.",
+  "question": {
+    "first_3s": "A bee hits the web at 30 km/h and the web does not break. Why does the strongest thing in the garden have to be the weakest?",
+    "held": "If the silk is the strongest fibre we know, why is the web built to give way?",
+    "answered_at_sec": 54.0
+  },
+  "reversal": {
+    "premise": "The web survives because its silk is the toughest fibre known, so the web is a net of super-material.",
+    "flip": "The web survives because it is engineered to yield: slack reels out of the droplets on schedule and the structure deliberately gives way, so a strong web would kill the bee and break itself.",
+    "same_prop": true,
+    "at_pct": 76
+  },
+  "claims": [
+    {
+      "text": "Orb-weaver capture silk can extend several times its relaxed length before rupture.",
+      "tag": "EV0",
+      "source": "Vollrath & Porter, 'Spider silk as a model biomaterial', Applied Physics A (2006)"
+    },
+    {
+      "text": "The capture spiral carries hygroscopic glue droplets that act as tension reservoirs and can reel out silk under load.",
+      "tag": "EV0",
+      "source": "Sahni et al., 'Prey capture adhesives and the role of droplets in orb webs', Naturwissenschaften (2010)"
+    },
+    {
+      "text": "On an energy-per-weight basis, dragline silk absorbs more work before breaking than Kevlar or steel.",
+      "tag": "EV0",
+      "source": "Gosline et al., 'The mechanical design of spider silks', Journal of Experimental Biology (1999)"
+    },
+    {
+      "text": "A 30 km/h bee loads the web over roughly five milliseconds, so the peak force is set by how long the web can keep yielding.",
+      "tag": "EV1",
+      "source": "Derived from impact momentum and measured thread compliance; presented as an order-of-magnitude"
+    },
+    {
+      "text": "The false-colour tension map and the camera inside the lattice are dramatisations, not measurements.",
+      "tag": "EV2",
+      "source": "Stylisation, declared on screen as a visualisation"
+    }
+  ],
+  "sound_palette": {
+    "chosen": ["silk thread pluck (bow-string, 180-400 Hz)", "human breath", "paper flex", "48 Hz wooden thud", "rain-room room tone"],
+    "banned": ["cinematic metallic braam", "stock whoosh transition", "orchestral epic bed"],
+    "silence_at_sec": 43.0
+  },
+  "acts": [
+    {"act": "I", "start": 0, "end": 619, "job": "Hook: the impossible catch, the question posed, the web introduced as super-material"},
+    {"act": "II", "start": 620, "end": 1279, "job": "Mechanism: follow the impact energy through radials, spiral, droplets, reel-out"},
+    {"act": "III", "start": 1280, "end": 1639, "job": "Reversal: the same threads let go on purpose; strength was the wrong frame"},
+    {"act": "IV", "start": 1640, "end": 1859, "job": "Loop: the trembling empty web, first sentence re-read"}
+  ],
+  "loop": {
+    "first_frame": 0,
+    "last_frame": 1859,
+    "object_returned": "The empty dawn web, same lens and light, still trembling after the bee has gone"
+  },
+  "anti_clone": {
+    "last_film": "Planthopper Gears V17.1 (76.60s, black vacuum, rigid mechanism, wood/marimba palette)",
+    "divergence_pct": 78,
+    "differences": ["daylight garden world", "yielding structure vs rigid gear train", "brass tensiometer vs 1957 optics", "breath/paper palette vs wood/silk percussion", "2.1s average shot vs 1.8s"]
+  }
+}

@@ -6,6 +6,7 @@ Read and follow **[`AGENTS.md`](./AGENTS.md)** in full before taking any action 
 
 ## Minimum standard for any new request
 
+- Score the idea before the pixels: `scripts/verify_level_gate.py plan.json` must pass (`>= 22/24`, killers at `2/2`) for ANY topic — see `docs/CREATIVE_ENGINE.md`.
 - Start from `docs/KICKOFF_PROMPT.md` — it is the canonical first-message contract for a fresh session.
 - Never answer "how long / how much will this render" from intuition — quote `benchmarks/PRODUCTION_LEDGER.md`.
 - Never skip the look-dev visual gate or the forensic gate in `scripts/verify_v16_gate.py`.

@@ -100,6 +100,7 @@ Use this table when the user asks "how long will this take" — quote the phase,
 | Video/deliverable | `scripts/verify_v16_gate.py <mp4> --scripts <compositor>` | V17.1 full film: `passed: true`, `errors: []` |
 | Audio | `scripts/verify_audio_gate.py <wav> --profile master` | V17.1 full master: `passed: true` (`-14.0 LUFS`, `-0.99 dBTP`, `+20.6 dB` warmth) |
 | Audio (negative control) | same, on a deliberately re-harshened master (`+9 dB @ 3–7 kHz`) | `passed: false` (`+11.6 dB` warmth, `-16.1 LUFS`, `>8.5 kHz` leakage) |
+| Level (creative plan) | `scripts/verify_level_gate.py plan.json` | Worked example on a *different* topic (spider web): `24/24 passed`; a lazy "epic cinematic web" plan: `11/24 failed` |
 | Audio (historic regression) | same, on the V17.0 pilot master | `passed: false` (`+11.5 dB` warmth, `-0.84 dBTP`) — V17.1 genuinely raised the floor |
 
 **Lesson recorded here on purpose:** a gate nobody has seen fail is not a gate. Both audio thresholds were validated by forcing a failure before trusting the pass.
