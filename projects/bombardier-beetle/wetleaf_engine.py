@@ -559,7 +559,7 @@ def render_frame(path):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["lookdev", "render"], default="lookdev")
-    ap.add_argument("--shots", default="S01")
+    ap.add_argument("--shots", default="", help="comma list; empty = every shot")
     ap.add_argument("--out", default="/tmp/wetleaf/lookdev")
     ap.add_argument("--frames-dir", default="/tmp/wetleaf/frames")
     ap.add_argument("--res", default="720x405")
@@ -573,7 +573,8 @@ def main() -> int:
     out = Path(a.out if a.mode == "lookdev" else a.frames_dir)
     out.mkdir(parents=True, exist_ok=True)
 
-    for token in [s.strip().upper() for s in a.shots.split(",") if s.strip()]:
+    tokens = [s.strip().upper() for s in a.shots.split(",") if s.strip()] or list(SHOT_PLAN)
+    for token in tokens:
         if token not in SHOT_PLAN:
             raise SystemExit(f"no shot {token}; have {', '.join(SHOT_PLAN)}")
         cfg = SHOT_PLAN[token]
