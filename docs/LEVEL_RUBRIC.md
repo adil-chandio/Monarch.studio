@@ -31,7 +31,7 @@ Killers marked **K** — a `0` or `1` on any killer is an automatic fail regardl
 
 | Field | Requirement |
 | :--- | :--- |
-| `acts` | Exactly `4`, contiguous from frame `0`, last frame == `round(duration_sec * fps) - 1` |
+| `acts` | `4` up to `120 s`, `5` beyond it, contiguous from frame `0`, last frame == `round(duration_sec * fps) - 1` |
 | `question.first_3s` | Must exist; the unanswered question posed before any explanation |
 | `question.answered_at_sec` | Must be inside the final `25%` of runtime |
 | `reversal.same_prop` | Must be `true` |
@@ -59,3 +59,11 @@ Killers marked **K** — a `0` or `1` on any killer is an automatic fail regardl
 Pixels are already gated (`scripts/verify_v16_gate.py`, `scripts/verify_audio_gate.py`, the golden set). Pixels cannot tell you whether the *idea* was at level. If the plan scores `24` and the render passes, the film is at level — for **any** topic, by construction rather than by luck.
 
 **That is the answer to "same level in a new chat":** the new chat is not asked to be as good as this session. It is required to *prove* it, with a plan, before it is allowed to spend four hours of render time.
+
+### Why the act count scales
+
+A 30-90 s short carries four acts: hook, mechanism, reversal, loop. Past two minutes the
+same spine forces every act past 30 s and the middle sags, so the law becomes five acts
+(`docs/SCRIPT_FORMAT.md` compiles both shapes, and `scripts/script_to_film.py` blocks a
+script whose act count does not match its runtime). The exception is bounded at
+`LONG_FORM_SEC = 120` and checked in `verify_level_gate.py`; it is not a free choice.

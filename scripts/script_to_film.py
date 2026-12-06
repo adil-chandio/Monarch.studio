@@ -39,8 +39,10 @@ PY = sys.executable
 
 # ---------------------------------------------------------------- law constants
 STATIC_HOLD_MAX_SEC = 3.0          # frame gate: identical frames beyond this fail
-CUTS_MIN_LAW = (24, 30)            # retention law for action-adjacent films
-WORDS_PER_MIN = 150                # narration pace the audio gate assumes
+CUTS_MIN_LAW = (24, 30)            # retention law for shorts (<= 120 s)
+CUTS_LONG_FORM = (6, 18)           # documentary long-form: shots must be readable
+LONG_FORM_SEC = 120
+WORDS_PER_MIN = 150                # default narration pace
 EVIDENCE_MIN = 40                  # level gate
 STRONG_EVIDENCE = 80
 GENERIC = ["epic", "amazing", "cool", "cinematic", "beautiful", "stunning",
@@ -63,7 +65,7 @@ SECTION_TO_CRITERION = {
 KILLERS = {"physical_spine", "stakes_anchor", "one_image",
            "truth_discipline", "sound_identity"}
 
-UNIT = r"(?:µs|us|ms|ns|[smhd]|km/s|m/s|mm|µm|um|nm|cm|km|kg|mg|µg|[gG]|N|µJ|uJ|mJ|kJ|J|W|mW|Hz|kHz|MHz|°C|deg|%|x)"
+UNIT = r"(?:\u00b5s|us|ms|ns|[smhd]|km/s|m/s|mm|\u00b5m|um|nm|cm|km|kg|mg|\u00b5g|[gG]|N|\u00b5J|uJ|mJ|kJ|J|W|mW|Hz|kHz|MHz|°C|deg|%|x)"
 NUMERIC = re.compile(r"(\d+(?:[.,]\d+)?)\s*" + UNIT + r"\b", re.IGNORECASE)
 BAREWORD_COMPARISON = re.compile(
     r"\b(\d+(?:[.,]\d+)?)\s*(?:times|fold|orders? of magnitude|body lengths?)\b",
@@ -165,7 +167,7 @@ class Script:
                     "LOGLINE", "WORLD", "PALETTE", "INSTRUMENTS", "MATERIALS", "ENGINE",
                     "RESOLUTION", "SILENCE_AT", "LANGUAGE", "ENGINE_PATH", "QUESTION",
                     "ANSWER_AT", "PREMISE", "SAME_PROP", "SOUND_CHOSEN", "SOUND_BANNED",
-                    "LOOP_OBJECT"):
+                    "LOOP_OBJECT", "PACE"):
                 if key in SECTION_TO_CRITERION:
                     self.sections[key] = (self.sections.get(key, "") + " " + value).strip()
                 else:
@@ -371,7 +373,8 @@ def build_film(s: Script, total_sec: float) -> dict:
                   "silence_at_sec": float(s.meta.get("SILENCE_AT", total_sec * 0.62))},
         "typography": {"mode": "karaoke-spring-clean-screen",
                        "cards": max(1, round(total_sec * 0.8)),
-                       "narrated_words": max(1, round(total_sec / 60 * WORDS_PER_MIN)),
+                       "narrated_words": max(1, round(total_sec / 60 *
+                                                      float(s.meta.get("PACE", WORDS_PER_MIN)))),
                        "max_words_per_card": 4},
         "gates": {"max_static_hold_sec": STATIC_HOLD_MAX_SEC,
                   "min_cuts_per_min": 12,
@@ -431,17 +434,21 @@ def lint(s: Script, film: dict, notes: dict, criteria: dict | None = None) -> tu
     total = sum(b["sec"] for b in s.beats)
     declared = film["duration_sec"]
 
+    if len(s.acts) != (5 if declared > LONG_FORM_SEC else 4):
+        problems.append(f"{len(s.acts)} acts — a {declared:.0f}s film needs "
+                        f"{5 if declared > LONG_FORM_SEC else 4}")
     if abs(total - declared) > 0.51:
         problems.append(f"beats total {total:.1f}s but DURATION says {declared:.0f}s "
                         f"({total - declared:+.1f}s)")
 
+    band = CUTS_LONG_FORM if declared > LONG_FORM_SEC else CUTS_MIN_LAW
     n = len(s.beats)
     cpm = (n - 1) / declared * 60 if declared else 0
-    if cpm < CUTS_MIN_LAW[0]:
-        advice.append(f"{cpm:.1f} cuts/min — under the {CUTS_MIN_LAW[0]}-{CUTS_MIN_LAW[1]} "
-                      f"retention band; the frame gate will pass but viewers will drift. "
+    if cpm < band[0]:
+        advice.append(f"{cpm:.1f} cuts/min — under the {band[0]}-{band[1]} band for a "
+                      f"{declared:.0f}s film; the frame gate will pass but viewers will drift. "
                       f"Either add beats or make long beats move (dolly/reveal).")
-    elif cpm > CUTS_MIN_LAW[1]:
+    elif cpm > band[1]:
         advice.append(f"{cpm:.1f} cuts/min — above the band; shots may be too short to read "
                       f"(under ~1.2 s a macro shot is a flash, not information).")
 
@@ -459,10 +466,11 @@ def lint(s: Script, film: dict, notes: dict, criteria: dict | None = None) -> tu
                       f"keyframed dolly or drift — a locked camera here is a static hold, and "
                       f"the frame gate measures frames, not intentions.")
 
+    pace = float(s.meta.get("PACE", WORDS_PER_MIN))
     words = film["typography"]["narrated_words"]
-    spoken = words / WORDS_PER_MIN * 60
+    spoken = words / pace * 60
     if abs(spoken - declared) > declared * 0.25:
-        advice.append(f"{words} words at {WORDS_PER_MIN} wpm is {spoken:.0f}s of speech in a "
+        advice.append(f"{words} words at {pace:.0f} wpm is {spoken:.0f}s of speech in a "
                       f"{declared:.0f}s film — either the narration is rushed or the cut is long")
 
     # truth rule: every quantity in the prose needs a sourced FACT

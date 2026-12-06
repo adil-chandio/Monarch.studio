@@ -24,6 +24,7 @@ PASS_TOTAL = 22
 # to the series bar; anything outside the season still has to clear the foreign bar.
 SIBLING_DIVERGENCE_MIN = 25
 FOREIGN_DIVERGENCE_MIN = 65
+LONG_FORM_SEC = 120
 KILLERS = {"physical_spine", "stakes_anchor", "one_image",
            "truth_discipline", "sound_identity"}
 CRITERIA = [
@@ -84,10 +85,16 @@ def check_structure(plan, errors):
         fps = 30
     last_expected = int(round(dur * fps)) - 1
 
-    # acts: exactly 4, contiguous, ending at the last frame
+    # acts: contiguous, ending at the last frame. The count is a law, not a taste:
+    # a 30-90s short carries 4 acts (hook, mechanism, reversal, loop); past two
+    # minutes a 4-act spine forces 30s acts and the middle sags, so long-form
+    # carries 5. The exception is bounded and stated here so it cannot creep.
     acts = plan.get("acts") or []
-    if len(acts) != 4:
-        fail(errors, f"acts must contain exactly 4 entries (got {len(acts)})")
+    dur = float(film.get("duration_sec") or 0)
+    want_acts = 5 if dur > LONG_FORM_SEC else 4
+    if len(acts) != want_acts:
+        fail(errors, f"acts must contain exactly {want_acts} entries for a {dur:.0f}s film "
+                     f"(got {len(acts)}) — 4 acts up to {LONG_FORM_SEC:.0f}s, 5 beyond it")
     prev_end = -1
     for i, act in enumerate(acts):
         s, e = act.get("start"), act.get("end")

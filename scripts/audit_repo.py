@@ -378,6 +378,35 @@ def check_script_compiler():
         add("example .mst compiles to a level plan", res.returncode == 0, verdict[:90])
 
 
+def check_long_form_plan():
+    plan = REPO / "films" / "plans" / "eaten-alive-then-it-fired-from-inside-plan.json"
+    film = REPO / "films" / "eaten-alive-then-it-fired-from-inside.json"
+    if not plan.exists() or not film.exists():
+        add("long-form plan clears the level gate", False, "bombedier plan/film missing")
+        return
+    res = run([sys.executable, "scripts/verify_level_gate.py", str(plan)])
+    line = next((l.strip() for l in (res.stdout or "").splitlines()
+                 if l.strip().startswith(("PASSED", "FAILED", "SCORE"))), "no verdict")
+    add("long-form plan clears the level gate", res.returncode == 0, line[:90])
+
+    # the act rule must bite in BOTH directions, or it is decoration
+    import json as _json
+    import subprocess as _sp
+    import tempfile as _tf
+    data = _json.loads(plan.read_text())
+    short = _json.loads(_json.dumps(data))
+    short["film"]["duration_sec"] = 60
+    short["acts"] = short["acts"][:4]
+    with _tf.TemporaryDirectory() as td:
+        p = Path(td) / "short.json"
+        p.write_text(_json.dumps(short))
+        r2 = _sp.run([sys.executable, "scripts/verify_level_gate.py", str(p)],
+                     cwd=REPO, capture_output=True, text=True)
+    add("act-count law bites both ways", r2.returncode != 0,
+        "a 5-act/620s plan relabelled as 60s is rejected" if r2.returncode != 0
+        else "a 60s plan with 5 acts was accepted")
+
+
 def check_pilot_master_frames():
     mp4 = REPO / "media" / "trapjaw-latch-pilot.mp4"
     if not mp4.exists():
@@ -438,7 +467,7 @@ def main():
         check_deliverables_exist, check_series_gate, check_season_valid,
         check_gpu_parity_gate, check_gpu_readiness,
         check_episode_plan, check_season_film_validates, check_trapjaw_latch_physics,
-        check_pilot_master_frames, check_script_compiler,
+        check_pilot_master_frames, check_script_compiler, check_long_form_plan,
         check_distribution_gate, check_distribution_package,
     ]
     for fn in checks:
