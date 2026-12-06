@@ -9,6 +9,7 @@ Monarch CLI — one entry point for a film described by `film.json`.
   .venv/bin/python3 scripts/monarch.py render   films/planthopper-gears-v17.json --execute
   .venv/bin/python3 scripts/monarch.py verify   media/film.mp4 --film films/planthopper-gears-v17.json
   .venv/bin/python3 scripts/monarch.py season   films/season.json          # series gate + build queue
+  .venv/bin/python3 scripts/monarch.py package  films/film.json --mp4 x.mp4  # upload package + platform gate
   .venv/bin/python3 scripts/monarch.py gates                              # all gate self-tests
 
 `render` is RESUMABLE: it scans `build.frames_3d` for what already exists, computes the
@@ -220,6 +221,13 @@ def cmd_season(args):
     return 0 if rep.ok else 1
 
 
+def cmd_package(args):
+    """Build the per-platform upload package and gate it, including thumbnail provenance."""
+    return subprocess.run([PY, "scripts/verify_distribution.py", "--film", args.film,
+                           "--out", args.out]
+                          + (["--mp4", args.mp4] if args.mp4 else []), cwd=REPO).returncode
+
+
 def cmd_gates(_args):
     steps = [
         ("repo audit", [PY, "scripts/audit_repo.py"]),
@@ -233,6 +241,7 @@ def cmd_gates(_args):
         ("anti-clone self-test", [PY, "scripts/verify_anti_clone.py", "--self-test"]),
         ("series gate self-test", [PY, "scripts/verify_series_gate.py", "--self-test"]),
         ("gpu parity self-test", [PY, "scripts/verify_gpu_parity.py", "--self-test"]),
+        ("distribution gate self-test", [PY, "scripts/verify_distribution.py", "--self-test"]),
     ]
     failed = []
     for label, cmd in steps:
@@ -271,6 +280,11 @@ def main():
     p.add_argument("--mp4", default=None)
     p.add_argument("--out", default="media/deliverables")
 
+    p = sub.add_parser("package", help="build the upload package and run the platform gate")
+    p.add_argument("film")
+    p.add_argument("--mp4", default=None)
+    p.add_argument("--out", default="dist")
+
     p = sub.add_parser("season", help="verify a season plan and print the build queue")
     p.add_argument("season", nargs="?", default="films/season.json")
 
@@ -287,6 +301,8 @@ def main():
         return cmd_render(args)
     if args.cmd == "verify":
         return cmd_verify(args)
+    if args.cmd == "package":
+        return cmd_package(args)
     if args.cmd == "season":
         return cmd_season(args)
     if args.cmd == "ship":

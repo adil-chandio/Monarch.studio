@@ -31,6 +31,13 @@ Reusable cinema-grade building blocks for National Geographic / IMAX / Viral 3D 
   - `render_backend` (V18.2): device probe, deterministic Cycles configuration, GPU
     readiness blockers/warnings, and SSIM + tone + speed parity so a fast frame that
     integrates light differently cannot pass as "the same frame"
+
+Distribution (18.3.0)
+---------------------
+- `distribution` — `build_package` (per-platform metadata, shorts cut commands,
+  16:9 thumbnail derive, checksums), `compliance` (published limits as data),
+  `verify_package`, and `provenance`: every thumbnail must be a frame of the shipped
+  master, proven by decoding the MP4 and matching at 96px inside a +-0.5 s window
 """
 
-__version__ = "18.2.0"
+__version__ = "18.3.0"

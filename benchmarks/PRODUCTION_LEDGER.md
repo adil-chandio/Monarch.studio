@@ -110,6 +110,7 @@ Use this table when the user asks "how long will this take" — quote the phase,
 | Audio (negative control) | same, on a deliberately re-harshened master (`+9 dB @ 3–7 kHz`) | `passed: false` (`+11.6 dB` warmth, `-16.1 LUFS`, `>8.5 kHz` leakage) |
 | Leg IK (contact) | `scripts/verify_ik_gate.py` | plant drift `0.000 mm`, `0` reach violations, `0` knee inversions; rig-locked control skates `1.193 mm` |
 | Aspect honesty | `scripts/verify_multi_aspect_gate.py` | `16:9` / `1:1` exact within one even-pixel step; subject-aware crop retains `100%` of detail energy vs `0%` blind |
+| Thumbnail provenance | `scripts/verify_distribution.py --self-test` | own frames `0.833–0.993` ssim / colour `~2`; another film `0.074–0.288` / colour `37–88` (bars `0.70` and `12`) |
 | GPU parity bars | `scripts/verify_gpu_parity.py --real-check` | same seed `1.0000`; re-seed `0.9962` (passes); light `80%` → SSIM `0.9955` passes structure but `mean_delta 0.0207` fails tone |
 | Season arc | `scripts/verify_series_gate.py` | 6 episodes, `+5.0` orders of consequence, siblings diverge `30–53%`, finale callback `33%`; 9/9 negative cases caught |
 | Originality | `scripts/verify_anti_clone.py` | identical film `0%`, unrelated film `81%` (threshold `65%`) |

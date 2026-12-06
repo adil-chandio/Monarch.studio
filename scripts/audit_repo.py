@@ -332,6 +332,20 @@ def check_gpu_readiness():
           ("--film", "films/planthopper-gears-v17.json"))
 
 
+def check_distribution_gate():
+    _gate("verify_distribution.py", "distribution: platform rules bite", ("--self-test",))
+
+
+def check_distribution_package():
+    film = "films/planthopper-gears-v17.json"
+    mp4 = "media/planthopper-gears-v17-ultra-full-film.mp4"
+    if not (REPO / mp4).exists():
+        add("distribution package valid", False, "master mp4 missing")
+        return
+    _gate("verify_distribution.py", "distribution package valid",
+          ("--film", film, "--mp4", mp4, "--out", "dist"))
+
+
 def check_deliverables_exist():
     out = REPO / "media" / "deliverables"
     thumbs = sorted((out / "thumbnails").glob("*.jpg")) if (out / "thumbnails").is_dir() else []
@@ -365,6 +379,7 @@ def main():
         check_ik_gate, check_multi_aspect_gate, check_anti_clone_gate,
         check_deliverables_exist, check_series_gate, check_season_valid,
         check_gpu_parity_gate, check_gpu_readiness,
+        check_distribution_gate, check_distribution_package,
     ]
     for fn in checks:
         try:

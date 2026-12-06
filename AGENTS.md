@@ -1,8 +1,8 @@
-# Monarch Studio — V18.2 "Autonomous Ultra Monarch" Cinema Constitution (`AGENTS.md`)
+# Monarch Studio — V18.3 "Autonomous Ultra Monarch" Cinema Constitution (`AGENTS.md`)
 
 > **MANDATORY ENTRY POINT FOR EVERY AGENT SESSION**
 > Whenever a new chat session connects to `adil-chandio/Monarch.studio`, read this file FIRST — before planning, coding, or rendering any video or 3D visual deliverable.
-> **The `V18.2` (`18.2.0`) Headless Blender `4.5 LTS` (`CYCLES` + `OpenImageDenoise` + 3D Shutter Motion Blur + Linear Optical Halation + Velvet ASMR Binaural Audio + Clean-Screen Karaoke-Spring Kinetic Typography) benchmark is the non-negotiable quality floor.**
+> **The `V18.3` (`18.3.0`) Headless Blender `4.5 LTS` (`CYCLES` + `OpenImageDenoise` + 3D Shutter Motion Blur + Linear Optical Halation + Velvet ASMR Binaural Audio + Clean-Screen Karaoke-Spring Kinetic Typography) benchmark is the non-negotiable quality floor.**
 > Never regress below `benchmarks/v17.1_full_film_golden/`, `benchmarks/v17_ultra_golden/`, or `benchmarks/v16_golden/`.
 
 ---
@@ -95,7 +95,7 @@ Then run the **repository self-audit** — `12` checks that catch a silently deg
 
 ## 3. Repository Architecture, V17.1 SDK & Modular Skillset
 
-Use the reusable V18.2 SDK (`18.2.0`) in `sdk/monarch_blender_v16/` and read the relevant playbook in `skills/` for each stage:
+Use the reusable V18.3 SDK (`18.3.0`) in `sdk/monarch_blender_v16/` and read the relevant playbook in `skills/` for each stage:
 
 **Every film is described by one file: `films/<film>.json`.** Shot registry, frame math, VO lines, gates and the deliverable hash all live there — never duplicated across scripts. Start with `scripts/validate_film.py --new`.
 
@@ -105,6 +105,7 @@ Use the reusable V18.2 SDK (`18.2.0`) in `sdk/monarch_blender_v16/` and read the
 | **0c. Delivery kit (thumbnails, metadata, shorts, manifest)** | `skills/06-compositing-forensic-qa-and-drive/SKILL.md` | `scripts/make_deliverables.py` · `monarch ship` |
 | **0d. Anti-clone** | `skills/10-series-arc-and-season-planning/SKILL.md` | `scripts/verify_anti_clone.py` + `films/fingerprints.json` |
 | **0f. GPU parity & readiness** | `skills/08-full-length-four-act-production/SKILL.md` | `render_backend.py` + `scripts/verify_gpu_parity.py` |
+| **0g. Upload package (per-platform)** | `skills/06-compositing-forensic-qa-and-drive/SKILL.md` | `distribution.py` + `scripts/verify_distribution.py` · `monarch package` |
 | **0e. Season arc (multi-film)** | `skills/10-series-arc-and-season-planning/SKILL.md` | `films/season.json` + `scripts/verify_series_gate.py` · `monarch season` |
 | **1. Script, Beats & Voice Lock** | `skills/01-director-plan-and-voice-lock/SKILL.md` | `add_voice` -> `generate_speech` -> `eargasm_sfx_engine.py` (`-14 LUFS`, `-1.0 dBTP`) |
 | **2. Organic SDF & glTF Prep** | `skills/02-organic-sdf-and-asset-prep/SKILL.md` | `sculpt_sdf.py` & `gltf_sanitizer.py` |
@@ -150,7 +151,12 @@ gate has a negative control that has been seen to fail.
    - **Measured at `8 spp`:** a render with the key light at `80%` scores SSIM `0.9955` — above the `0.985` bar. SSIM alone would ship it; the tone bars (`mean_delta <= 0.010`) catch it at `0.0207`. Never gate device parity on SSIM alone.
    - Re-seeded renders legitimately score `~0.996` and must pass. `--real-check` renders all three cases and asserts both directions.
 
-6. **Resumable by construction (`monarch`):**
+6. **The upload package is gated, and the thumbnails are proven (`distribution.py`, `18.3.0`):**
+   - `monarch package <film> --mp4 <master>` writes `dist/<film-id>/` with per-platform metadata, shorts cut commands, a derived 16:9 thumbnail, and checksums — then fails that package on any published limit (duration, aspect, title `<= 100`, chapters `>= 3` starting `00:00` with `>= 10 s` each, thumbnail size).
+   - **Provenance is the point:** every thumbnail is decoded back out of the shipped master and matched (`ssim >= 0.70`, colour delta `<= 12` at `96 px`, ±0.5 s window). Measured: own frames `0.833–0.993`; a frame from another film `0.074–0.288`. A stale `/tmp` frame dir can no longer ship a beautiful thumbnail for the wrong film.
+   - Warnings (thumbnail below YouTube's recommended `1280x720`, missing transcript) do not fail the build — advice that fails gates gets ignored.
+
+7. **Resumable by construction (`monarch`):**
    - `monarch render <film>` scans every build dir, computes contiguous gaps per shot, and renders only those (dry-run unless `--execute`). `monarch status` reports `rendered/total` and ETA from the measured `s/frame`.
 
 ---

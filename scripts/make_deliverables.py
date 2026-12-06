@@ -84,6 +84,19 @@ def mmss(t):
     return f"{int(t // 60):02d}:{int(round(t % 60)):02d}"
 
 
+def short_windows(film, cap_sec=35.0):
+    """One short per act after the first, capped by the FILM, never by the act end."""
+    acts = act_times(film)
+    dur = film.get("duration_sec", 0)
+    rows = []
+    for a in acts[1:]:
+        start = max(a["start_sec"] + 2.0, 0.0)
+        end = min(start + cap_sec, dur)
+        rows.append({"act": a["id"], "title": a.get("title"), "start": round(start, 2),
+                     "end": round(end, 2), "duration": round(end - start, 2)})
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--film", required=True)
@@ -110,6 +123,22 @@ def main():
                            "time": mmss(idx / film.get("fps", 30)), "score": round(score, 4)})
         arts.append(dst)
 
+    # 1b. thumbnail provenance: which frame, which second, which act
+    acts_for_thumbs = act_times(film)
+    def _act(t):
+        cur = acts_for_thumbs[0]["id"] if acts_for_thumbs else "?"
+        for a in acts_for_thumbs:
+            if t >= a["start_sec"]:
+                cur = a["id"]
+        return cur
+    thumbs_json = [{"file": str(Path(t["file"])), "source_frame": t["source_frame"],
+                    "time_sec": round(t["source_frame"] / film.get("fps", 30), 2),
+                    "time": t["time"], "act": _act(t["source_frame"] / film.get("fps", 30)),
+                    "score": t["score"]} for t in thumb_rows]
+    tj = out / "thumbs.json"
+    tj.write_text(json.dumps(thumbs_json, indent=2) + "\n")
+    arts.append(tj)
+
     # 2. metadata
     acts = act_times(film)
     dur = film.get("duration_sec", 0)
@@ -132,12 +161,9 @@ def main():
 
     # 3. shorts specs: one 35 s window inside each of the three most recent acts
     shorts = ["# Shorts cutdown specs", ""]
-    for a in acts[1:]:
-        start = max(a["start_sec"] + 2.0, 0.0)
-        # a short may cross an act boundary; it is capped by the film, not by the act
-        end = min(start + 35.0, dur)
-        shorts.append(f"- Act {a['id']} — `{mmss(start)}` → `{mmss(end)}` "
-                      f"({end - start:.1f}s): hook on the first frame, cut on the act's beat.")
+    for w in short_windows(film):
+        shorts.append(f"- Act {w['act']} — `{mmss(w['start'])}` → `{mmss(w['end'])}` "
+                      f"({w['duration']}s): hook on the first frame, cut on the act's beat.")
     shorts += ["", "Rule: each short must open on motion and close inside 45 s; keep the "
                    "word-synced cards, drop nothing from the sound design."]
     shorts_path = out / "shorts.md"

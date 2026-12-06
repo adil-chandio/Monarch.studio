@@ -1,0 +1,26 @@
+[
+  {
+    "file": "media/deliverables/thumbnails/thumb_1.jpg",
+    "source_frame": 435,
+    "time_sec": 14.5,
+    "time": "00:14",
+    "act": "I",
+    "score": 0.0872
+  },
+  {
+    "file": "media/deliverables/thumbnails/thumb_2.jpg",
+    "source_frame": 1620,
+    "time_sec": 54.0,
+    "time": "00:54",
+    "act": "III",
+    "score": 0.0774
+  },
+  {
+    "file": "media/deliverables/thumbnails/thumb_3.jpg",
+    "source_frame": 2040,
+    "time_sec": 68.0,
+    "time": "01:08",
+    "act": "IV",
+    "score": 0.0799
+  }
+]

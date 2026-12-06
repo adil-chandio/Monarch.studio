@@ -16,15 +16,15 @@ Open <http://localhost:8000/>. The page also works when opened directly as a loc
 
 Edit `index.html` to change the copy, colors, sections, and links. When replacing a video, update its file in `media/`, its `<source>`, and its poster. The contact section intentionally says “Contact details coming soon” until a real contact method is supplied. The YouTube workflow ends with delivery to Google Drive; the client uploads the finished video to YouTube.
 
-## V18.2 "Autonomous Ultra Monarch" Blender 4.5 LTS Cinema Pipeline
+## V18.3 "Autonomous Ultra Monarch" Blender 4.5 LTS Cinema Pipeline
 
-All 3D documentary, macro biology, mechanical cutaway, and sci-fi cinema productions in this repository run on the **V18.2 (`18.2.0`) Headless Blender 4.5 (`CYCLES` + `OpenImageDenoise` + 3D Shutter Motion Blur + Linear Optical Halation + Velvet ASMR `pedalboard` Binaural Audio + Clean-Screen Karaoke-Spring Kinetic Typography) Benchmark**:
+All 3D documentary, macro biology, mechanical cutaway, and sci-fi cinema productions in this repository run on the **V18.3 (`18.3.0`) Headless Blender 4.5 (`CYCLES` + `OpenImageDenoise` + 3D Shutter Motion Blur + Linear Optical Halation + Velvet ASMR `pedalboard` Binaural Audio + Clean-Screen Karaoke-Spring Kinetic Typography) Benchmark**:
 
 - **Agent Production Constitution:** [`AGENTS.md`](./AGENTS.md) — read order, hard bans, delivery protocol, definition of done
 - **Agent Entry Stub:** [`CLAUDE.md`](./CLAUDE.md)
 - **Measured Production Ledger (real `s/frame`, disk, wall-clock):** [`benchmarks/PRODUCTION_LEDGER.md`](./benchmarks/PRODUCTION_LEDGER.md)
 - **1-Command Headless Bootstrap (`< 45s`):** `bash scripts/bootstrap_v16_blender.sh`
-- **Reusable Python Cinema SDK (`18.2.0`):** [`sdk/monarch_blender_v16/`](./sdk/monarch_blender_v16/) (`cinema_camera_rig`, `biomech_physics`, `eargasm_sfx_engine`, `retention_compositor`, `sculpt_sdf`, `cycles_materials`, `scene_and_optics`, `imax_compositor`)
+- **Reusable Python Cinema SDK (`18.3.0`):** [`sdk/monarch_blender_v16/`](./sdk/monarch_blender_v16/) (`cinema_camera_rig`, `biomech_physics`, `eargasm_sfx_engine`, `retention_compositor`, `sculpt_sdf`, `cycles_materials`, `scene_and_optics`, `imax_compositor`)
 - **Stage-by-Stage Skill Playbooks (`01`–`09`):** [`skills/`](./skills/) — including [`07` autonomous ultra monarch](./skills/07-autonomous-ultra-monarch/SKILL.md), [`08` full-length 4-act production](./skills/08-full-length-four-act-production/SKILL.md), and [`09` Velvet ASMR + clean-screen typography](./skills/09-velvet-asmr-and-clean-screen-typography/SKILL.md)
 - **Visual Golden Reference Frames:** [`benchmarks/v17.1_full_film_golden/`](./benchmarks/v17.1_full_film_golden/) (12 shots, `S05..S16`), [`benchmarks/v17_ultra_golden/`](./benchmarks/v17_ultra_golden/), [`benchmarks/v16_golden/`](./benchmarks/v16_golden/)
 - **Production Project (`76.60s` full film + `18.40s` pilot):** [`projects/planthopper-gears-v17-ultra-pilot/`](./projects/planthopper-gears-v17-ultra-pilot/)
@@ -41,6 +41,7 @@ All 3D documentary, macro biology, mechanical cutaway, and sci-fi cinema product
 - **Leg IK & Plant Contact:** [`sdk/monarch_blender_v16/leg_ik.py`](./sdk/monarch_blender_v16/leg_ik.py) · `scripts/verify_ik_gate.py --self-test`
 - **Multi-Aspect Masters:** [`sdk/monarch_blender_v16/multi_aspect.py`](./sdk/monarch_blender_v16/multi_aspect.py) · `scripts/verify_multi_aspect_gate.py`
 - **Anti-Clone Gate + Fingerprint Registry:** `scripts/verify_anti_clone.py` · [`films/fingerprints.json`](./films/fingerprints.json)
+- **Upload Package (per-platform, gated):** [`sdk/monarch_blender_v16/distribution.py`](./sdk/monarch_blender_v16/distribution.py) · `scripts/verify_distribution.py` · `monarch package`
 - **GPU Parity (honest, not assumed):** [`sdk/monarch_blender_v16/render_backend.py`](./sdk/monarch_blender_v16/render_backend.py) · `scripts/verify_gpu_parity.py --probe | --film | --real-check`
 - **Season Engine (multi-film series):** [`films/season.json`](./films/season.json) · [`sdk/monarch_blender_v16/series.py`](./sdk/monarch_blender_v16/series.py) · `scripts/verify_series_gate.py` · `monarch season`
 - **Delivery Kit (thumbnails, metadata, shorts, manifest):** [`media/deliverables/`](./media/deliverables/) · `monarch ship`

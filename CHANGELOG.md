@@ -3,6 +3,24 @@
 All versions are the `sdk/monarch_blender_v16.__version__` value. Every entry below
 changed how a *future session* behaves, not just what a video looked like.
 
+## `18.3.0` — P7: distribution package
+
+**Added**
+- `sdk/monarch_blender_v16/distribution.py` — platform limits as **data** (`youtube_long`, `youtube_shorts`, `instagram_reels`, `tiktok`), `build_metadata`, `compliance`, `build_package`, `verify_package`, and `provenance`.
+- `scripts/verify_distribution.py` — builds `dist/<film-id>/` (per-platform JSON, shorts cut commands, derived 16:9 thumbnail, CHECKSUMS) and fails on any published limit. `--self-test` has 11 negative/positive cases.
+- `monarch package <film> --mp4 <master>`.
+- `media/deliverables/thumbs.json` — thumbnail provenance record (frame, second, act).
+- Audit grew to **`28` checks**.
+
+**Measured — thumbnail provenance (the silent failure this closes)**
+- own frames: `0.986 / 0.833 / 0.993` SSIM, colour delta `~2`
+- a frame from `gecko.mp4` at the same timestamps: `0.074 / 0.288`, colour `88 / 37`
+- 16:9 derive is a native crop contained on black (`scale 0.94`, no invented pixels)
+
+**Honest limits**
+- `film.json` carries no transcript, so **no SRT is generated**; the package warns every platform until captions are authored by hand.
+- `dist/` is gitignored: the package is rebuilt and re-gated, never committed stale.
+
 ## `18.2.0` — P6: GPU readiness & parity
 
 **Added**
