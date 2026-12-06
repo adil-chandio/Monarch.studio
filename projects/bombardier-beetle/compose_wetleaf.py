@@ -17,27 +17,21 @@ import imageio_ffmpeg
 import numpy as np
 from PIL import Image, ImageFilter
 
+sys.path.insert(0, str(Path(__file__).parent / "craft"))
+from film_finish import finish as film_finish  # noqa: E402
+
 W, H = 1920, 1080
 
 
-def finish(im: Image.Image, vignette=0.34, grain=3.2, seed=0) -> Image.Image:
+def finish(im: Image.Image, frame: int = 0) -> Image.Image:
+    """Upscale, then run the optical/emulsion chain at delivery resolution.
+
+    Grain is applied after the resize on purpose: grain belongs to the final
+    medium, so scaling it up after the fact would make it softer than the image.
+    """
     up = im.convert("RGB").resize((W, H), Image.LANCZOS)
-    up = up.filter(ImageFilter.UnsharpMask(radius=0.6, percent=52, threshold=2))
-    arr = np.asarray(up, dtype=np.float32)
-
-    # vignette: cos falloff from the centre, squared for a soft corner
-    yy, xx = np.mgrid[0:H, 0:W]
-    cx, cy = W / 2.0, H / 2.0
-    r = np.sqrt(((xx - cx) / cx) ** 2 + ((yy - cy) / cy) ** 2) / np.sqrt(2.0)
-    mask = 1.0 - vignette * (r ** 2.2)
-    arr *= mask[..., None]
-
-    # grain: luminance noise, monochrome, so it reads as film not as chroma noise
-    rng = np.random.default_rng(seed)
-    noise = rng.normal(0.0, grain, (H, W, 1)).astype(np.float32)
-    arr += noise * (0.35 + 0.65 * (arr.mean(axis=2, keepdims=True) / 255.0))
-
-    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+    up = up.filter(ImageFilter.UnsharpMask(radius=0.6, percent=42, threshold=2))
+    return Image.fromarray(film_finish(np.asarray(up), frame))
 
 
 def main() -> int:
@@ -74,7 +68,7 @@ def main() -> int:
             out.write_bytes(last_img.read_bytes())
             continue
         im = Image.open(p)
-        finish(im, seed=f).save(out, quality=95)
+        finish(im, f - first).save(out, quality=95)
         last_img = out
         if (f - first) % 60 == 0:
             print(f"finish {f - first}/{last - first}", flush=True)
