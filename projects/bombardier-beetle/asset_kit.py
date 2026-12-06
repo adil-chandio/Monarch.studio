@@ -65,7 +65,7 @@ def chitin(name="Chitin", dark=(0.030, 0.018, 0.008), light=(0.42, 0.27, 0.070),
     geom = nodes.new("ShaderNodeNewGeometry")
 
     noise = nodes.new("ShaderNodeTexNoise")
-    noise.inputs["Scale"].default_value = 3.8
+    noise.inputs["Scale"].default_value = 9.0
     noise.inputs["Detail"].default_value = 5.0
     noise.inputs["Roughness"].default_value = 0.65
     noise.inputs["Distortion"].default_value = 0.45
@@ -103,7 +103,7 @@ def chitin(name="Chitin", dark=(0.030, 0.018, 0.008), light=(0.42, 0.27, 0.070),
     links.new(rp.outputs["Color"], bsdf.inputs["Roughness"])
 
     bump = nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.16
+    bump.inputs["Strength"].default_value = 0.34
     bump.inputs["Distance"].default_value = 0.004
     links.new(noise.outputs["Fac"], bump.inputs["Height"])
     links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])

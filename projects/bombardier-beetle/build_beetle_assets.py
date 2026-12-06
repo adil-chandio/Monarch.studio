@@ -119,10 +119,10 @@ def build_body():
         ely = sd_ellipsoid(P, (sx * 1.02, -1.35, 0.62), (2.05, 4.35, 1.22))
         sdf = smin(sdf, ely, k=0.28)
     # median suture: a groove down the middle of the elytra
-    suture = 0.075 * np.exp(-((X / 0.10) ** 2)) * np.clip((-Y + 2.4) / 1.2, 0.0, 1.0)
+    suture = 0.105 * np.exp(-((X / 0.10) ** 2)) * np.clip((-Y + 2.4) / 1.2, 0.0, 1.0)
     sdf = sdf + suture
     # longitudinal striae: nine-ish ridges per elytron, the texture macro loves
-    stria = 0.030 * np.cos(X * math.pi / 0.42) * np.clip((-Y + 2.6) / 1.5, 0.0, 1.0)
+    stria = 0.055 * np.cos(X * math.pi / 0.42) * np.clip((-Y + 2.6) / 1.5, 0.0, 1.0)
     stria *= np.clip((Y + 5.4) / 1.2, 0.0, 1.0)
     sdf = sdf - stria
     # lateral elytral margin lip

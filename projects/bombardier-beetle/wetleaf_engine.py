@@ -140,21 +140,30 @@ def leaf_world(seed=3):
     pool.name = "Puddle"
     pool.data.materials.append(water)
 
-    # rain: thin emissive streaks, motion-blurred into lines by the shutter
+    # rain as falling drops: with the shutter they smear into streaks, and the
+    # near ones go to bokeh. Static rods read as chopsticks.
     rain_mat = A.chitin("Rain", dark=(0.55, 0.62, 0.70), light=(0.85, 0.92, 1.0),
                         sss=0.0, coat=1.0)
     rnd = random.Random(9)
-    for i in range(16):
-        bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=0.012, depth=rnd.uniform(2.4, 4.5),
-                                            location=(rnd.uniform(-9, 9), rnd.uniform(-9, 9),
-                                                      rnd.uniform(1.0, 7.0)))
+    drops = []
+    for i in range(14):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=10, ring_count=6, radius=rnd.uniform(0.03, 0.07),
+                                             location=(rnd.uniform(-10, 10), rnd.uniform(-10, 10),
+                                                       rnd.uniform(1.5, 9.0)))
         drop = bpy.context.object
         drop.name = f"Rain{i}"
-        drop.rotation_euler = (math.radians(rnd.uniform(6, 16)), 0, 0)
+        drop.scale = (1.0, 1.0, 3.4)     # elongated along the fall axis
         drop.data.materials.append(rain_mat)
+        drops.append((drop, rnd.uniform(5.0, 9.0)))
+    for drop, speed in drops:
+        base_z = drop.location.z
+        for f in range(0, 240, 2):
+            drop.location = (drop.location.x, drop.location.y,
+                             base_z - (speed * (f / 24.0)) % 9.0)
+            drop.keyframe_insert("location", frame=f)
 
     rig = A.beetle_rig(scale=0.55, light=(0.075, 0.045, 0.015), dark=(0.008, 0.005, 0.003))
-    rig["rig"].location = (0.0, 0.0, 0.85)
+    rig["rig"].location = (0.0, 0.0, 0.52)
     rig["rig"].rotation_euler = (0.0, 0.0, math.radians(-24))
     return dict(kind="creature", rig=rig)
 
