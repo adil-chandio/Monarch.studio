@@ -320,5 +320,31 @@
       "yaw_geared_deg": 3.577,
       "yaw_gearless_deg": 35.774
     }
+  },
+  "loop": {
+    "first_frame": 0,
+    "last_frame": 2297,
+    "object_returned": "the slumbering nymph on the same leaf, one idea heavier"
+  },
+  "fingerprint": {
+    "world": "macro_garden__black_vacuum__museum_optics",
+    "palette": [
+      "obsidian_black",
+      "brass_gold",
+      "cyan_resilin",
+      "coral_alert"
+    ],
+    "instruments": [
+      "cambridge_micro_forceps",
+      "1957_brass_magnifier",
+      "2020s_high_speed_camera"
+    ],
+    "sound_materials": [
+      "rosewood_marimba",
+      "walnut_ratchet",
+      "silk_leather",
+      "water_bloop",
+      "sub_heartbeat"
+    ]
   }
 }

@@ -17,9 +17,13 @@ Reusable cinema-grade building blocks for National Geographic / IMAX / Viral 3D 
     (warm 42-1,150 Hz rosewood/water/silk/sub-heartbeat resonances, zero 3-7 kHz harshness),
     binaural Haas ITD panning, hypnotic D-Dorian warm pad, sidechain ducking, and Spotify
     `pedalboard` + `pyloudnorm` (-14.0 LUFS / -1.0 dBTP) studio mastering
+  - `leg_ik` (V18): analytic two-bone IK, world-locked plant contact (0.000 mm slide),
+    swing arcs, knee-pole inversion guard, and F-curve baking for walk cycles
+  - `multi_aspect` (V18): subject-aware reframing to 9:16 / 16:9 / 1:1 / 4:5 with an
+    energy-retention score, a no-upscale rule, and a "render it wider instead" verdict
   - `retention_compositor` (V17.1): Blender 4.5 linear `CompositorNodeGlare` + `Lensdist` halation,
     kinetic whip-zoom/flash transitions, and Clean-Screen Word-Synced Karaoke-Spring Kinetic
     Typography (`build_viral_kinetic_cards` + `composite_viral_kinetic_captions`, zero HUD clutter)
 """
 
-__version__ = "17.5.0"
+__version__ = "18.0.0"

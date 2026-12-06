@@ -3,6 +3,16 @@
 All versions are the `sdk/monarch_blender_v16.__version__` value. Every entry below
 changed how a *future session* behaves, not just what a video looked like.
 
+## `18.0.0` — P1–P4: contact, aspect, originality, delivery
+
+**Added**
+- `sdk/monarch_blender_v16/leg_ik.py` — analytic two-bone IK + world-locked plant contact. Gate: `0.000 mm` plant drift, `0` reach violations, `0` knee inversions, while the rig-locked bug produces a visible `1.193 mm` skate (so the metric is proven, not assumed).
+- `sdk/monarch_blender_v16/multi_aspect.py` + `scripts/reframe_masters.py` — subject-aware reframing to `16:9` / `1:1` / `4:5` with an energy-retention score; refuses to upscale; tells you when a shot must be re-rendered wider. Control: aware crop retains `100%` of energy, blind crop `0%`.
+- `scripts/verify_anti_clone.py` + `films/fingerprints.json` — derived fingerprint (world, palette, instruments, sound, rhythm, optics, delivery), `>= 65%` divergence to ship. Self-test: identical `0%`, unrelated `81%`.
+- `scripts/make_deliverables.py` — thumbnails from the three highest-detail frames, metadata with act chapters, three `35 s` shorts specs, and a sha256 manifest.
+- `monarch ship` — delivery kit + verify chain in one command.
+- Audit grew to **`22` checks**.
+
 ## `17.5.0` — Simulated Biomechanics
 
 **Added**

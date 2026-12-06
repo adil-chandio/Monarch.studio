@@ -1,8 +1,8 @@
-# Monarch Studio — V17.5 "Autonomous Ultra Monarch" Cinema Constitution (`AGENTS.md`)
+# Monarch Studio — V18.0 "Autonomous Ultra Monarch" Cinema Constitution (`AGENTS.md`)
 
 > **MANDATORY ENTRY POINT FOR EVERY AGENT SESSION**
 > Whenever a new chat session connects to `adil-chandio/Monarch.studio`, read this file FIRST — before planning, coding, or rendering any video or 3D visual deliverable.
-> **The `V17.5` (`17.5.0`) Headless Blender `4.5 LTS` (`CYCLES` + `OpenImageDenoise` + 3D Shutter Motion Blur + Linear Optical Halation + Velvet ASMR Binaural Audio + Clean-Screen Karaoke-Spring Kinetic Typography) benchmark is the non-negotiable quality floor.**
+> **The `V18.0` (`18.0.0`) Headless Blender `4.5 LTS` (`CYCLES` + `OpenImageDenoise` + 3D Shutter Motion Blur + Linear Optical Halation + Velvet ASMR Binaural Audio + Clean-Screen Karaoke-Spring Kinetic Typography) benchmark is the non-negotiable quality floor.**
 > Never regress below `benchmarks/v17.1_full_film_golden/`, `benchmarks/v17_ultra_golden/`, or `benchmarks/v16_golden/`.
 
 ---
@@ -95,13 +95,15 @@ Then run the **repository self-audit** — `12` checks that catch a silently deg
 
 ## 3. Repository Architecture, V17.1 SDK & Modular Skillset
 
-Use the reusable V17.5 SDK (`17.5.0`) in `sdk/monarch_blender_v16/` and read the relevant playbook in `skills/` for each stage:
+Use the reusable V18.0 SDK (`18.0.0`) in `sdk/monarch_blender_v16/` and read the relevant playbook in `skills/` for each stage:
 
 **Every film is described by one file: `films/<film>.json`.** Shot registry, frame math, VO lines, gates and the deliverable hash all live there — never duplicated across scripts. Start with `scripts/validate_film.py --new`.
 
 | Stage | Skill Playbook | Reusable SDK Module / Tool |
 | :--- | :--- | :--- |
 | **0. V17 Ultra Choreography, Physics & Binaural SFX** | `skills/07-autonomous-ultra-monarch/SKILL.md` | `cinema_camera_rig.py`, `biomech_physics.py`, `eargasm_sfx_engine.py`, `retention_compositor.py` |
+| **0c. Delivery kit (thumbnails, metadata, shorts, manifest)** | `skills/06` | `scripts/make_deliverables.py` · `monarch ship` |
+| **0d. Anti-clone & series hygiene** | `skills/07` | `scripts/verify_anti_clone.py` + `films/fingerprints.json` |
 | **1. Script, Beats & Voice Lock** | `skills/01-director-plan-and-voice-lock/SKILL.md` | `add_voice` -> `generate_speech` -> `eargasm_sfx_engine.py` (`-14 LUFS`, `-1.0 dBTP`) |
 | **2. Organic SDF & glTF Prep** | `skills/02-organic-sdf-and-asset-prep/SKILL.md` | `sculpt_sdf.py` & `gltf_sanitizer.py` |
 | **3. Cycles Shaders & Macro Optics** | `skills/03-cycles-shading-and-macro-optics/SKILL.md` | `cycles_materials.py` & `scene_and_optics.py` |
@@ -143,7 +145,7 @@ Working end-to-end reference projects:
    - Keep intermediate frame sequences in `/tmp/` and always run `.venv/bin/python3 scripts/verify_v16_gate.py <output.mp4> --scripts <compositor.py>` AND inspect decoded MP4 frames via `read_file` before calling `present_file` or uploading to Google Drive.
 7. **Batch Sizing (never get killed by the bash timeout):**
    - Size each render call so `frames x avg_s_per_frame <= ~1,500 s`, keep the BVH alive across shots with `--shots S10,S11`, and verify the PNG count after every batch. Full numbers: `benchmarks/PRODUCTION_LEDGER.md`.
-9. **Assets live in the repository, never in `/tmp` (`assets/`, `asset_paths.py`):**
+12. **Assets live in the repository, never in `/tmp` (`assets/`, `asset_paths.py`):**
    - HDRIs, tiling textures, and locked narration stems are vendored in `assets/` (Poly Haven **CC0** + session VO). `ASSET_DIR` resolves through `monarch_blender_v16.asset_paths` (`$MONARCH_ASSETS` -> `<repo>/assets` -> legacy `/tmp/v16_assets`).
    - `setup_hdri_ibl` now **raises** on a missing HDRI (`allow_missing=False`). A silent fallback renders a flat grey world — the most expensive bug in this repo, because the frames look merely "cheap" and nothing reports an error.
    - Never commit code that points at `/tmp` for an **asset** (build/frame caches in `/tmp` are correct and expected). `scripts/audit_repo.py` fails the build if you do.
@@ -162,6 +164,7 @@ Working end-to-end reference projects:
 2d. **Ceiling headroom:** master the WAV to `-1.5 dBTP` so AAC/streaming encoding lands at `<= -1.0 dBTP` (V17.1 measured `-0.99` WAV -> `-1.00` AAC, i.e. exactly on the limit).
 3. **Vision audit:** `read_file` at least `6` decoded frames spanning every act, plus the loop boundary pair (`frame_2297` vs `frame_0000`). Numeric companion: `verify_visual_gate.py --reference <golden> --candidate <new>` must score SSIM `>= 0.85` (self-test proves the gate separates good from broken: identical `1.000`, degraded `0.574`).
 4. **Google Drive:** `list_connector_tools("google_drive")` -> `upload_file` into the master folder -> `make_public` with `role: reader`, `type: anyone`. Report the file id **and** the view URL.
+4b. **Delivery kit:** `monarch ship <film> --mp4 <mp4>` builds thumbnails + metadata + shorts + manifest (with sha256 of every artifact) and then runs the full verify chain.
 5. **Present in-chat:** `present_file` on the local MP4 so the user can watch inline, then give the Drive link in the reply.
 6. **Git:** work only on the current session branch, `git push origin <current branch>`, and update the open PR body via `gh api -X PATCH repos/adil-chandio/Monarch.studio/pulls/<n>` (not `gh pr edit`).
 7. **Ledger discipline:** if you measured a new `s/frame`, a new library behavior, or a new trap, update `benchmarks/PRODUCTION_LEDGER.md` (or this file) in the same turn. **A lesson that is not written down will be lost in the next chat.**

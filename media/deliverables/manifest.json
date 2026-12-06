@@ -1,0 +1,36 @@
+{
+  "film": "planthopper-gears-v17",
+  "generated": true,
+  "artifacts": [
+    {
+      "file": "media/deliverables/thumbnails/thumb_1.jpg",
+      "sha256": "2840d604136785e77039b6bcadc47391e5b071a55159554144c8b4c058ff8de5",
+      "bytes": 533875
+    },
+    {
+      "file": "media/deliverables/thumbnails/thumb_2.jpg",
+      "sha256": "633c6838cb2885b7c712ef5e181e2b2220c80062e7c55c1c0d4b58c7e7b6f5e2",
+      "bytes": 374793
+    },
+    {
+      "file": "media/deliverables/thumbnails/thumb_3.jpg",
+      "sha256": "7efa14e9659f932291ccefa9739d2995b93e738892f8f6e5c4f33f8581381eec",
+      "bytes": 366346
+    },
+    {
+      "file": "media/deliverables/metadata.md",
+      "sha256": "52f8235932eb1e89e83b7d0b6959fd61a8e1ffa0849ac839c89f39ff1b4915f3",
+      "bytes": 714
+    },
+    {
+      "file": "media/deliverables/shorts.md",
+      "sha256": "34a0bf260d4953d1388e325aa4ef1d64f87ea4e293b7f666f83642a29d735e46",
+      "bytes": 420
+    },
+    {
+      "file": "media/planthopper-gears-v17-ultra-full-film.mp4",
+      "sha256": "230887e311b6b753e4b21660e878c48ba2d1631042439018c63e5fd4d81f7f1e",
+      "bytes": 62579921
+    }
+  ]
+}

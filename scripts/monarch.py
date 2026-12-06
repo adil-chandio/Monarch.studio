@@ -176,6 +176,25 @@ def cmd_verify(args):
     return 0
 
 
+def cmd_ship(args):
+    """One command: build the delivery kit, then verify what will be uploaded."""
+    film = load(args.film)
+    kit = [PY, "scripts/make_deliverables.py", "--film", args.film,
+           "--frames", str((film.get("build") or {}).get("frames_1080p", "")),
+           "--out", args.out]
+    if args.mp4:
+        kit += ["--mp4", args.mp4]
+    print("=== delivery kit ===")
+    if subprocess.run(kit, cwd=REPO).returncode != 0:
+        print("delivery kit failed")
+        return 1
+    if not args.mp4:
+        print("no --mp4 given: skipped the verify chain")
+        return 0
+    args_class = argparse.Namespace(mp4=args.mp4, film=args.film)
+    return cmd_verify(args_class)
+
+
 def cmd_gates(_args):
     steps = [
         ("repo audit", [PY, "scripts/audit_repo.py"]),
@@ -183,6 +202,10 @@ def cmd_gates(_args):
                                          "docs/examples/example_plan_spider_web.json"]),
         ("film validates", [PY, "scripts/validate_film.py", "films/planthopper-gears-v17.json"]),
         ("visual gate self-test", [PY, "scripts/verify_visual_gate.py", "--self-test"]),
+        ("physics gate self-test", [PY, "scripts/verify_physics_gate.py", "--self-test"]),
+        ("ik gate self-test", [PY, "scripts/verify_ik_gate.py", "--self-test"]),
+        ("aspect gate", [PY, "scripts/verify_multi_aspect_gate.py"]),
+        ("anti-clone self-test", [PY, "scripts/verify_anti_clone.py", "--self-test"]),
     ]
     failed = []
     for label, cmd in steps:
@@ -216,6 +239,11 @@ def main():
     p.add_argument("mp4")
     p.add_argument("--film", default=None)
 
+    p = sub.add_parser("ship", help="delivery kit + verify chain in one call")
+    p.add_argument("film")
+    p.add_argument("--mp4", default=None)
+    p.add_argument("--out", default="media/deliverables")
+
     sub.add_parser("gates", help="run every gate self-test")
 
     args = ap.parse_args()
@@ -229,6 +257,8 @@ def main():
         return cmd_render(args)
     if args.cmd == "verify":
         return cmd_verify(args)
+    if args.cmd == "ship":
+        return cmd_ship(args)
     if args.cmd == "gates":
         return cmd_gates(args)
     return 1
