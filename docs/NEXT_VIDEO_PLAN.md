@@ -171,3 +171,69 @@ plates through the film finish).
 Still wrong, next pass: the pronotum reads as a sack (needs a real sculpt pass on
 the body SDF), legs are too thin at the joints, the eyes are not reading, and the
 ground is muddy-flat — it needs a moisture/detritus layer.
+
+## Sprint 2 — final pass: the 90 s film exists
+
+Everything from the first pass that was listed as "still wrong" was attacked in one
+batch, and then the whole film was rendered end to end — 2,160 frames, 23 shots,
+24 fps, 90.00 s — and gated.
+
+### What was fixed
+
+| Flaw from the first pass | Fix |
+|---|---|
+| pronotum read as a sack | shield re-sculpted (tighter blend, flared lateral corners) plus a real transverse groove at the shield/elytra seam; body flattened to 0.86 Z so the silhouette is a wedge, not a loaf |
+| eyes not reading | eye sockets moved forward and tightened, and the compound eyes are now **their own objects** with a mirror-black material instead of being implied by the body SDF |
+| legs too thin at joints | antennae shortened 0.72× and drooped 16° so they read as jointed whips; limb radii unchanged (still the weakest area) |
+| ground muddy-flat | 12 water skims on the litter, 34 detritus blades, puddle roughness 0.13 — the floor is now a wet mat of fragments |
+| the orange margin was a painted stripe | mask rewritten to require near-lateral normals (`laterality > 0.72`) so the rim only lands on the silhouette edge |
+| still frames | per-shot acting (anticipation → rise → overshoot → settle for the abdomen raise; moving holds for idle; 12 Hz leg cycling for the walk-out), plus layered incommensurate camera jitter — 1–2 px of operator pulse |
+| instrument was three glowing spheres | glass shells with a separate fluid volume inside, machined hoops, metal at metallic 1.0 / rough 0.24, a hard side light and a kicker, a backdrop; four weak shots got real camera travel (motion 0.78 % → 1.28 % film-wide) |
+
+### Sound
+
+`craft/sound_bed.py` synthesises the whole track from noise and tones: rain bed,
+droplet ticks, chitin creak under the load, pump throb on a 0.62 s grid, valve
+ticks, a **0.5 s hole before ignition**, a three-layer ignition (transient + noise
+body + sub), a kettle-and-noise jet, and a low pad that only enters for the thesis
+card. Measured, not guessed: −14.5 LUFS integrated, −2.3 dBTP true peak.
+
+### Gate — 8/8 on the delivered plates
+
+| Gate | Value | |
+|---|---|---|
+| motion | 1.28 % mean | PASS |
+| static run | 0 pairs | PASS |
+| black floor | 6.0/255 | PASS |
+| grain | 29.48 luma σ | PASS |
+| rhythm | 3.91 s ASL, 20 distinct lengths, 15.3 cuts/min | PASS |
+| loudness | −14.5 LUFS | PASS |
+| true peak | −2.3 dBTP | PASS |
+| silence | 0.50 s | PASS |
+
+The print toe had to be raised from 0.012 to 0.030 because 8-bit delivery rounds
+anything under three levels to zero — a toe you cannot measure in the file is a
+toe that does not exist.
+
+### Deliverables
+
+| File | |
+|---|---|
+| `media_tmp/wet-leaf-90s-share.mp4` | 1920×1080, 24 fps, 29.6 MB, AAC 192k — the share copy |
+| `media_tmp/wet-leaf-90s-web.mp4` | 97 MB, crf 19 |
+| `media_tmp/wet-leaf-90s.mp4` | 154 MB master (crf 18) |
+| `projects/bombardier-beetle/run_wetleaf.sh` | gate → sound → compose → master → web, one command |
+
+Stills: `media_tmp/wetleaf_s01_wide.jpg`, `_s02_load`, `_s08_ignite`, `_s20_hero`,
+`_s22_wide`.
+
+### Honest gaps, next pass
+
+1. **Act 2 is the weak act.** The instrument now has surfaces, but it is still two
+   spheres and a cone on a bench — it needs a real machined rig (flanges, brackets,
+   a stand, a bundle of pipes) before it can sit next to the leaf act.
+2. **The creature is soft.** Silhouette is right, detail is not: no surface
+   micro-structure, legs still thin, and the elytra have no scutellum or epipleura.
+3. **Leaf act needs a second light.** Everything is lit by one warm rim; a cold
+   bounce from the wet ground would separate the animal from the leaves.
+4. Sets are still built from primitives — no sculpted leaf geometry.
