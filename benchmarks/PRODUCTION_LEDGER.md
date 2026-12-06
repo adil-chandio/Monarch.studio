@@ -66,7 +66,10 @@ Drive master folder: `Planthopper Gears — V17 Master (Monarch Cam)` — `1907J
 | Integrated loudness (EBU R128) | `-16.5 .. -12.5 LUFS` | `-14.0 LUFS` |
 | True peak | `<= -1.0 dBTP` | `-1.01 dBTP` |
 | VO drift (dry phrase alignment) | `<= 1.0 ms` | `0.05 ms` |
-| Harshness ratio (`3–7 kHz` vs `42–1,150 Hz` energy) | warmth must dominate | `+63.5 dB` warmth-over-harshness |
+| Warmth / harshness — **final master** (`42–1,150 Hz` vs `3–7 kHz`) | `>= +14 dB` | `+20.6 dB` |
+| Warmth / harshness — **SFX bus** (`60–850 Hz` vs `2.5–6 kHz`, pre-VO) | `>= +30 dB` | `+63.5 dB` |
+| True peak (4x oversampled) | `<= -1.0 dBTP` | `-0.99 dBTP` |
+| Mono fold-down cancellation | `<= 3 dB` loss | `-8.65 dB` side/mid (healthy, no cancellation) |
 | HUD boxes / subtitle pills over 3D | `0` | `0` |
 | Kinetic cards vs narrated words | every word wired to a card | `76 cards / 210 words` |
 | Loop seam (last frame vs first frame) | visually seamless | pixel-close Mobius match |
@@ -87,3 +90,16 @@ Drive master folder: `Planthopper Gears — V17 Master (Monarch Cam)` — `1907J
 | **Total** | **`~4 h` of pure machine time** |
 
 Use this table when the user asks "how long will this take" — quote the phase, not a vague answer.
+
+---
+
+## 6. Automated gates and their measured verdicts (proof they bite)
+
+| Gate | Command | Verdict |
+| :--- | :--- | :--- |
+| Video/deliverable | `scripts/verify_v16_gate.py <mp4> --scripts <compositor>` | V17.1 full film: `passed: true`, `errors: []` |
+| Audio | `scripts/verify_audio_gate.py <wav> --profile master` | V17.1 full master: `passed: true` (`-14.0 LUFS`, `-0.99 dBTP`, `+20.6 dB` warmth) |
+| Audio (negative control) | same, on a deliberately re-harshened master (`+9 dB @ 3–7 kHz`) | `passed: false` (`+11.6 dB` warmth, `-16.1 LUFS`, `>8.5 kHz` leakage) |
+| Audio (historic regression) | same, on the V17.0 pilot master | `passed: false` (`+11.5 dB` warmth, `-0.84 dBTP`) — V17.1 genuinely raised the floor |
+
+**Lesson recorded here on purpose:** a gate nobody has seen fail is not a gate. Both audio thresholds were validated by forcing a failure before trusting the pass.

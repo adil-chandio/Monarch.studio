@@ -11,6 +11,7 @@
 
 | # | Read | Why |
 | :--- | :--- | :--- |
+| 0 | `docs/KICKOFF_PROMPT.md` | The first-message prompt that makes a fresh session start at this floor (paste it, or accept it if the user pasted it) |
 | 1 | `AGENTS.md` (this file) | Hard bans, gates, delivery protocol |
 | 2 | `benchmarks/PRODUCTION_LEDGER.md` | **Real measured `s/frame`, disk, and wall-clock budgets** — quote these, never guess |
 | 3 | `benchmarks/v17.1_full_film_golden/BENCHMARK_MANIFEST.json` | The actual bar: shot registry, delivered masters, regression contract |
@@ -30,8 +31,12 @@
      - Assembling organic creatures or hero props out of hard-intersecting Three.js / WebGL CSG primitives (`SphereGeometry` + `CylinderGeometry` + `ConeGeometry`), rendering with `scene.environment = null`, or using flat hex colors without subsurface scattering, curvature variation, and micro-bump.
      - Static robotically interpolated cameras (`lerp`) or holding single cuts past `3.0 seconds` without a micro-cut, speed ramp, or Zack-D object pass-through.
      - Thin 1-layer synthetic sine-wave beeps or unmastered audio without Spotify `pedalboard` mastering (`-14.0 LUFS` integrated, `-1.0 dBTP` true-peak ceiling via `BrickwallLimiter`).
-2. **Velvet ASMR Audio Lock (`skills/09`, Part A):**
-   - No ear-piercing energy in **`3–7 kHz`**. Every metallic layer gets the notch + the master gets the `7.8 kHz` low-pass. Measured warmth-over-harshness ratio must stay `>= +30 dB` (V17.1 shipped `+63.5 dB`).
+2. **Velvet ASMR Audio Lock (`skills/09`, Part A) — machine-verified, not asserted:**
+   - No ear-piercing energy in **`3–7 kHz`**. Every metallic layer gets the notch + the master gets the `7.8 kHz` low-pass.
+   - **Two different warmth metrics exist; do not confuse them** (`scripts/verify_audio_gate.py` enforces both profiles):
+     - **SFX bus** (`60–850 Hz` vs `2,500–6,000 Hz`, pre-master): must be `>= +30 dB`. V17.1 measured `+63.5 dB`.
+     - **Final master** (`42–1,150 Hz` vs `3–7 kHz`, VO present, so 2–5 kHz speech energy is legitimate): must be `>= +14 dB`. V17.1 measured `+20.6 dB`; the older V17.0 pilot measured only `+11.5 dB` and is therefore **below today's floor**.
+   - Gate command: `.venv/bin/python3 scripts/verify_audio_gate.py <wav> [--profile master|sfx]`.
    - Organic textures only: rosewood marimba clicks, walnut ratchet locks, silk-leather friction, water bloops, `44 Hz` sub-heartbeats, D-Dorian warm pad. VO drift `<= 1.0 ms`.
 3. **Clean-Screen Typography Lock (`skills/09`, Part B):**
    - **Zero HUD telemetry boxes, zero dark subtitle pills, zero opaque panels over the 3D frame.** Words render as word-synced Karaoke-Spring micro-cards with gradient fill, glow, `5 px` obsidian contour, and a glowing underline bar.

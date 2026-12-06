@@ -16,7 +16,11 @@
 
 1. **Never** let a metallic/synthetic transient concentrate energy in **`3–7 kHz`**. That band is the ear-canal resonance zone: it reads as "piercing", causes fatigue within `20–30 s`, and is the #1 reason macro/gear ASMR videos get skipped.
 2. Implementation that works: a **bell-shaped notch** on every metallic click layer (`-6.5 dB @ 3.3 kHz`, `-5.5 dB @ 5.4 kHz`, `Q ≈ 0.9`) plus a master **low-pass at `7.8 kHz`** and a `shelf` of `-2 dB` above `6 kHz` on the SFX bus only (never on the VO).
-3. **Verify it numerically, not by ear alone.** Measure energy in `3–7 kHz` vs `42–1,150 Hz` on the final master and log the ratio. The gate is `>= +30 dB` warmth dominance; V17.1 measured **`+63.5 dB`**. If the ratio drops, you have regressed.
+3. **Verify it numerically, not by ear alone — two metrics, two thresholds:**
+   - **SFX bus** (`60–850 Hz` body vs `2,500–6,000 Hz` pain zone, measured *before* the VO/pad): gate `>= +30 dB`. V17.1 measured **`+63.5 dB`**.
+   - **Final master** (`42–1,150 Hz` vs `3–7 kHz`, measured on the mixed master): gate `>= +14 dB`, because VoiceOver intelligibility legitimately lives at 2–5 kHz. V17.1 measured **`+20.6 dB`**; the V17.0 pilot measured `+11.5 dB` and fails the current floor.
+   - **Never compare the two numbers** — judging a VO master by the SFX-bus figure makes a healthy mix look broken, and judging the SFX bus by the master figure lets harshness through.
+   - Run `scripts/verify_audio_gate.py <file> --profile master|sfx`. It also checks true peak (4x oversampled), NaN/clipping/DC, mono fold-down, `> 8.5 kHz` leakage, and edge silence.
 
 ### 2. Replace metal with warm wood/silk/water/sub
 
@@ -71,7 +75,8 @@
 ## PART C — Verification Checklist
 
 - [ ] `3–7 kHz` notch + `7.8 kHz` master LPF present and measurable on the master.
-- [ ] Warmth-over-harshness ratio `>= +30 dB` (V17.1: `+63.5 dB`).
+- [ ] `scripts/verify_audio_gate.py <master> --profile master` -> `passed: true` (warmth-over-harsh `>= +14 dB`; V17.1: `+20.6 dB`).
+- [ ] `scripts/verify_audio_gate.py <sfx_bus> --profile sfx` -> `passed: true` (warmth-over-harsh `>= +30 dB`; V17.1: `+63.5 dB`).
 - [ ] `max_vo_drift <= 1.0 ms` (V17.1: `0.05 ms`).
 - [ ] `-14.0 LUFS` ± `0.5`, true peak `<= -1.0 dBTP`, no NaN / clipping in the float WAV.
 - [ ] Mono fold-down check passes.

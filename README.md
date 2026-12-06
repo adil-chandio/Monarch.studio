@@ -28,7 +28,9 @@ All 3D documentary, macro biology, mechanical cutaway, and sci-fi cinema product
 - **Stage-by-Stage Skill Playbooks (`01`–`09`):** [`skills/`](./skills/) — including [`07` autonomous ultra monarch](./skills/07-autonomous-ultra-monarch/SKILL.md), [`08` full-length 4-act production](./skills/08-full-length-four-act-production/SKILL.md), and [`09` Velvet ASMR + clean-screen typography](./skills/09-velvet-asmr-and-clean-screen-typography/SKILL.md)
 - **Visual Golden Reference Frames:** [`benchmarks/v17.1_full_film_golden/`](./benchmarks/v17.1_full_film_golden/) (12 shots, `S05..S16`), [`benchmarks/v17_ultra_golden/`](./benchmarks/v17_ultra_golden/), [`benchmarks/v16_golden/`](./benchmarks/v16_golden/)
 - **Production Project (`76.60s` full film + `18.40s` pilot):** [`projects/planthopper-gears-v17-ultra-pilot/`](./projects/planthopper-gears-v17-ultra-pilot/)
-- **Automated Forensic Deliverable Gate:** `.venv/bin/python3 scripts/verify_v16_gate.py <video.mp4> --scripts <compositor.py>`
+- **New-Chat Kickoff Prompt (how to start a session at this floor):** [`docs/KICKOFF_PROMPT.md`](./docs/KICKOFF_PROMPT.md)
+- **Automated Deliverable Gate (video):** `.venv/bin/python3 scripts/verify_v16_gate.py <video.mp4> --scripts <compositor.py>`
+- **Automated Audio Gate (Velvet ASMR):** `.venv/bin/python3 scripts/verify_audio_gate.py <master.wav> --profile master|sfx`
 - **Next Level Roadmap (`V18`):** [`docs/NEXT_LEVEL_V18.md`](./docs/NEXT_LEVEL_V18.md)
 
 ### Delivered V17.1 masters

@@ -6,7 +6,9 @@ Read and follow **[`AGENTS.md`](./AGENTS.md)** in full before taking any action 
 
 ## Minimum standard for any new request
 
+- Start from `docs/KICKOFF_PROMPT.md` — it is the canonical first-message contract for a fresh session.
 - Never answer "how long / how much will this render" from intuition — quote `benchmarks/PRODUCTION_LEDGER.md`.
 - Never skip the look-dev visual gate or the forensic gate in `scripts/verify_v16_gate.py`.
 - Never ship `3–7 kHz` harshness, HUD boxes, or subtitle pills over the 3D frame.
+- Prove audio with `scripts/verify_audio_gate.py` (master and SFX-bus profiles), never by assertion.
 - Never end a turn with a lesson learned but unwritten — record it in `benchmarks/PRODUCTION_LEDGER.md` or `AGENTS.md`.
