@@ -10,11 +10,13 @@ Reusable cinema-grade building blocks for National Geographic / IMAX / Viral 3D 
     velocity-coupled wide-lens warp, and native Cycles 3D shutter motion blur F-curve baker
   - `biomech_physics` (V17): Newton-3rd-law damped spring leaf recoil, ballistic dewdrop scatter,
     3D macro bokeh pollen motes, and C1-continuous bullet-time speed-ramp curves
-  - `eargasm_sfx_engine` (V17): Sub-ms dry VO phrase aligner, 3-layer physical modal Foley synth,
-    binaural Doppler STFT/SOS panning, pre-launch sub-vacuum, sidechain ducking, and Spotify
+  - `eargasm_sfx_engine` (V17.1): Sub-ms dry VO phrase aligner, Velvet ASMR organic Foley suite
+    (warm 42-1,150 Hz rosewood/water/silk/sub-heartbeat resonances, zero 3-7 kHz harshness),
+    binaural Haas ITD panning, hypnotic D-Dorian warm pad, sidechain ducking, and Spotify
     `pedalboard` + `pyloudnorm` (-14.0 LUFS / -1.0 dBTP) studio mastering
-  - `retention_compositor` (V17): Blender 4.5 linear `CompositorNodeGlare` + `Lensdist` halation,
-    kinetic whip-zoom/flash transitions, and power-word highlighted documentary typography
+  - `retention_compositor` (V17.1): Blender 4.5 linear `CompositorNodeGlare` + `Lensdist` halation,
+    kinetic whip-zoom/flash transitions, and Clean-Screen Word-Synced Karaoke-Spring Kinetic
+    Typography (`build_viral_kinetic_cards` + `composite_viral_kinetic_captions`, zero HUD clutter)
 """
 
-__version__ = "17.0.0"
+__version__ = "17.1.0"
