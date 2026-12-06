@@ -20,10 +20,21 @@ Edit `index.html` to change the copy, colors, sections, and links. When replacin
 
 All 3D documentary, macro biology, mechanical cutaway, and sci-fi cinema productions in this repository run on the **V17.1 Headless Blender 4.5 (`CYCLES` + `OpenImageDenoise` + 3D Shutter Motion Blur + Linear Optical Halation + Velvet ASMR `pedalboard` Binaural Audio + Clean-Screen Karaoke-Spring Kinetic Typography) Benchmark**:
 
-- **Agent Production Constitution:** [`AGENTS.md`](./AGENTS.md)
+- **Agent Production Constitution:** [`AGENTS.md`](./AGENTS.md) — read order, hard bans, delivery protocol, definition of done
+- **Agent Entry Stub:** [`CLAUDE.md`](./CLAUDE.md)
+- **Measured Production Ledger (real `s/frame`, disk, wall-clock):** [`benchmarks/PRODUCTION_LEDGER.md`](./benchmarks/PRODUCTION_LEDGER.md)
 - **1-Command Headless Bootstrap (`< 45s`):** `bash scripts/bootstrap_v16_blender.sh`
 - **Reusable Python Cinema SDK (`17.1.0`):** [`sdk/monarch_blender_v16/`](./sdk/monarch_blender_v16/) (`cinema_camera_rig`, `biomech_physics`, `eargasm_sfx_engine`, `retention_compositor`, `sculpt_sdf`, `cycles_materials`, `scene_and_optics`, `imax_compositor`)
-- **Stage-by-Stage Skill Playbooks (`01`–`07`):** [`skills/`](./skills/) (including [`skills/07-autonomous-ultra-monarch/SKILL.md`](./skills/07-autonomous-ultra-monarch/SKILL.md))
-- **Visual Golden Reference Frames:** [`benchmarks/v17_ultra_golden/`](./benchmarks/v17_ultra_golden/) & [`benchmarks/v16_golden/`](./benchmarks/v16_golden/)
-- **Full-Length `76.60s` (`2,298` Frames) Production & Pilot Projects:** [`projects/planthopper-gears-v17-ultra-pilot/`](./projects/planthopper-gears-v17-ultra-pilot/) & [`projects/planthopper-gears-v16-pilot/`](./projects/planthopper-gears-v16-pilot/)
-- **Automated Forensic Deliverable Gate:** `.venv/bin/python3 scripts/verify_v16_gate.py <video.mp4>`
+- **Stage-by-Stage Skill Playbooks (`01`–`09`):** [`skills/`](./skills/) — including [`07` autonomous ultra monarch](./skills/07-autonomous-ultra-monarch/SKILL.md), [`08` full-length 4-act production](./skills/08-full-length-four-act-production/SKILL.md), and [`09` Velvet ASMR + clean-screen typography](./skills/09-velvet-asmr-and-clean-screen-typography/SKILL.md)
+- **Visual Golden Reference Frames:** [`benchmarks/v17.1_full_film_golden/`](./benchmarks/v17.1_full_film_golden/) (12 shots, `S05..S16`), [`benchmarks/v17_ultra_golden/`](./benchmarks/v17_ultra_golden/), [`benchmarks/v16_golden/`](./benchmarks/v16_golden/)
+- **Production Project (`76.60s` full film + `18.40s` pilot):** [`projects/planthopper-gears-v17-ultra-pilot/`](./projects/planthopper-gears-v17-ultra-pilot/)
+- **Automated Forensic Deliverable Gate:** `.venv/bin/python3 scripts/verify_v16_gate.py <video.mp4> --scripts <compositor.py>`
+- **Next Level Roadmap (`V18`):** [`docs/NEXT_LEVEL_V18.md`](./docs/NEXT_LEVEL_V18.md)
+
+### Delivered V17.1 masters
+
+| Master | Duration | Frames | Size | Loudness | Link |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Planthopper Gears — Full Film (4 acts, Mobius loop) | `76.60s` | `2,298` | `59.68 MiB` | `-14.0 LUFS / -1.01 dBTP` | [Google Drive](https://drive.google.com/file/d/1HO8db6oOkBA9PtM249_d1PAbFAD98C1M/view?usp=sharing) |
+| Planthopper Gears — Director's Cut Pilot | `18.40s` | `552` | `19.13 MiB` | `-14.1 LUFS / -1.00 dBTP` | [Google Drive](https://drive.google.com/file/d/1nyRnk--3BJaqY03nf4Mo3Rdb8cC87HS8/view?usp=sharing) |
+| V16 Baseline Pilot | `18.40s` | `552` | `19.9 MiB` | `-14.0 LUFS / -1.02 dBTP` | [Google Drive](https://drive.google.com/file/d/1TJNxXKKw8f7y5ybNMj6Rgm32YZzxoGy2/view?usp=sharing) |
