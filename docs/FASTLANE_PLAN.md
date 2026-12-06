@@ -103,3 +103,38 @@ watching progress instead of waiting for a promise.
 The build stops and asks only if: a look gate fails twice on the same shot, a render drops
 more than 2 % of frames, or the render bill exceeds the tier by more than 20 %. Otherwise it
 runs chunk after chunk, and each chunk ends with a committed, gated cut.
+
+---
+
+## Execution status (live)
+
+| act | frames | engine | state |
+|---|---|---|---|
+| II (50–230 s) | 1200–5519 | `blender_bombardier_act2.py` | **rendering** |
+| I (0–50 s) | 0–1199 | `blender_bombardier_engine.py` | queued, look gate now passes (crush 33.5 %) |
+| III (230–430 s) | 5520–10319 | `blender_bombardier_act3.py` | queued |
+| IV–V (430–620 s) | 10320–14879 | `blender_bombardier_act4.py` | queued |
+
+All four run inside one chained process, so the CPU never idles between acts and
+a restart resumes from the last written plate (`frame_%05d.png` skip-existing).
+
+**Measured on the real engines:** 2.3 s/frame clean, 3.3 s/frame under load, at
+`720x405 / spp 4`. Full film ≈ 13.6 h of single-core time; the first complete
+cut is earlier because acts finish in order.
+
+**Compose** is ready: `compose_bombardier_master.py` upscales every plate with
+Lanczos, adds a 0.6-radius unsharp at 55 %, encodes x264 CRF 16 and muxes the
+48 kHz master. It refuses to compose a master with missing plates unless told to
+hold frames.
+
+### Honest state of the art
+
+- Act II (section + jet) is the strongest act: real glass, fluids, valve motion,
+  plume. It is the act that can carry the film.
+- Cards are now typographic and legible; the first version rendered as a blank
+  white sheet (text behind the panel, then mirrored) and that is fixed.
+- Act IV's toad and stomach shots are silhouettes with a glow behind them. They
+  read as atmosphere, not as an animal. That is the weakest part of the film and
+  it is a model problem, not a lighting problem.
+- Act I still opens on a beetle that is a silhouette with rim light. Beautiful
+  frame, thin storytelling.
