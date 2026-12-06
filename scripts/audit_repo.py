@@ -311,6 +311,18 @@ def check_anti_clone_gate():
     _gate("verify_anti_clone.py", "anti-clone gate: metric works", ("--self-test",))
 
 
+def check_series_gate():
+    _gate("verify_series_gate.py", "series gate: season not a playlist", ("--self-test",))
+
+
+def check_season_valid():
+    season = REPO / "films" / "season.json"
+    if not season.exists():
+        add("season plan valid", False, "films/season.json missing")
+        return
+    _gate("verify_series_gate.py", "season plan valid", (str(season),))
+
+
 def check_deliverables_exist():
     out = REPO / "media" / "deliverables"
     thumbs = sorted((out / "thumbnails").glob("*.jpg")) if (out / "thumbnails").is_dir() else []
@@ -342,7 +354,7 @@ def main():
         check_level_gate_bites, check_frame_gate_bites, check_audio_gate_bites,
         check_film_validates, check_visual_gate_bites, check_physics_gate_bites,
         check_ik_gate, check_multi_aspect_gate, check_anti_clone_gate,
-        check_deliverables_exist,
+        check_deliverables_exist, check_series_gate, check_season_valid,
     ]
     for fn in checks:
         try:

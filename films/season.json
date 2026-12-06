@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "series": {
+    "id": "small-machines",
+    "title": "Small Machines",
+    "logline": "Six machines that fit under a fingernail, each one a hundred times more violent than the last, ending in a human hand that rebuilt one of them out of brass and plastic.",
+    "identity": {
+      "world": "macro_garden__black_vacuum__museum_optics",
+      "palette": ["obsidian_black", "brass_gold", "cyan_resilin", "coral_alert"],
+      "instruments": ["cambridge_micro_forceps", "1957_brass_magnifier", "2020s_high_speed_camera"],
+      "sound_materials": ["rosewood_marimba", "walnut_ratchet", "silk_leather", "water_bloop", "sub_heartbeat"],
+      "aspect": "9:16",
+      "motif": "the museum bench: every machine is laid on black velvet and measured with brass"
+    }
+  },
+  "escalation": {
+    "name": "consequence_log10_j",
+    "unit": "log10 joules delivered by one firing",
+    "min_step": 1.0,
+    "why": "Same bench, same lens, same marimba. The only thing allowed to grow is what the machine does to the world, and every step must be paid for by the animal."
+  },
+  "budget_sec": 480,
+  "episodes": [
+    {
+      "n": 1,
+      "id": "planthopper-gears-v17",
+      "title": "The Gear That Was Already There",
+      "one_image": "A nymph's hind leg on black velvet, two brass-toothed gears meshing in 30 microseconds, filmed so close that the teeth look like clockwork from a lost civilization.",
+      "motif": "gear teeth as a clock face, measured with a brass ruler",
+      "stakes": { "consequence_log10_j": -6.0, "new_cost": "the gears are single-use scaffolding, shed before adulthood; the insect cannot steer the jump it just bought" },
+      "runtime_sec": 76.6,
+      "film": "films/planthopper-gears-v17.json",
+      "realised": true,
+      "palette_add": [],
+      "instruments_add": [],
+      "sound_add": []
+    },
+    {
+      "n": 2,
+      "id": "trapjaw-latch",
+      "title": "The Mandible That Is a Held Breath",
+      "one_image": "An ant's jaw held open by a latch no thicker than a hair, then released into a fly, with the strike visible only as a smear of brass light across a red leaf.",
+      "motif": "a latch as a held breath, released by a single trigger hair",
+      "stakes": { "consequence_log10_j": -5.0, "new_cost": "the jaw cannot be re-cocked quickly; a miss costs the colony a whole hunting cycle" },
+      "runtime_sec": 62.0,
+      "rhythm": { "mean_shot_s": 4.6, "shot_sd_s": 2.1, "mean_shutter": 0.28, "spp": 3, "cards_per_word": 0.9, "vo_lines": 14 },
+      "palette_add": ["venom_amber", "chitin_brown"],
+      "instruments_add": ["field_ant_lens", "strike_strobe"],
+      "sound_add": ["bamboo_clack", "dry_leaf_crackle"]
+    },
+    {
+      "n": 3,
+      "id": "flea-resilin-spring",
+      "title": "The Spring With No Metal In It",
+      "one_image": "A flea's hind leg folded into a pad of elastic protein, the pad lit from inside like stained glass, and a slow-motion release that fires the whole body out of frame.",
+      "motif": "a wound spring of protein glowing like stained glass",
+      "stakes": { "consequence_log10_j": -4.0, "new_cost": "the spring is loaded once per jump and the muscle pays for it in heat; a second jump is weaker" },
+      "runtime_sec": 68.0,
+      "rhythm": { "mean_shot_s": 3.1, "shot_sd_s": 1.4, "mean_shutter": 0.14, "spp": 2, "cards_per_word": 0.55, "vo_lines": 9 },
+      "palette_add": ["stained_glass_violet"],
+      "instruments_add": ["polarised_light_stage"],
+      "sound_add": ["glass_harmonica_note"]
+    },
+    {
+      "n": 4,
+      "id": "mantis-shrimp-club",
+      "title": "The Punch That Boils Water",
+      "one_image": "A shrimp's club, filmed underwater at forty thousand frames a second, striking a snail shell and vanishing inside a bubble of its own making that glows white for a moment.",
+      "motif": "a cavitation bubble that thinks before it collapses",
+      "stakes": { "consequence_log10_j": -3.0, "new_cost": "the club cracks with use and only a molt repairs it; striking during the molt would kill the shrimp" },
+      "runtime_sec": 84.0,
+      "rhythm": { "mean_shot_s": 5.4, "shot_sd_s": 2.6, "mean_shutter": 0.36, "spp": 4, "cards_per_word": 1.15, "vo_lines": 17 },
+      "palette_add": ["reef_turquoise", "shell_chalk"],
+      "instruments_add": ["underwater_rig", "hydrophone"],
+      "sound_add": ["pressure_pop", "reef_hum"]
+    },
+    {
+      "n": 5,
+      "id": "bombardier-chamber",
+      "title": "The Beetle With a Gun in Its Abdomen",
+      "one_image": "A bombardier beetle's abdomen cut away in cross-section, two glands dripping into one chamber, and a jet of hot spray leaving the tip in a pulse you can count.",
+      "motif": "combustion as a heartbeat inside a chamber",
+      "stakes": { "consequence_log10_j": -2.0, "new_cost": "the chamber can detonate early and kill the beetle; every firing is a controlled explosion it survives by a tenth of a second" },
+      "runtime_sec": 71.0,
+      "rhythm": { "mean_shot_s": 2.4, "shot_sd_s": 1.1, "mean_shutter": 0.10, "spp": 2, "cards_per_word": 0.40, "vo_lines": 8 },
+      "palette_add": ["ember_orange", "soot_grey"],
+      "instruments_add": ["thermal_probe", "sectioned_abdomen_rig"],
+      "sound_add": ["chamber_thump", "steam_hiss"]
+    },
+    {
+      "n": 6,
+      "id": "hand-cranked-gear",
+      "title": "The Same Tooth, the Size of a Dinner Plate",
+      "one_image": "The scanned gear from episode one printed in plastic and brass at two hundred times its size, turning under a human hand on a black bench, the clock face finally readable.",
+      "motif": "gear teeth as a clock face, now the size of a dinner plate and turned by a hand",
+      "stakes": { "consequence_log10_j": -1.0, "new_cost": "the printed gear is slow and loud; the machine only works because a person is willing to keep turning it" },
+      "runtime_sec": 95.0,
+      "rhythm": { "mean_shot_s": 6.8, "shot_sd_s": 3.0, "mean_shutter": 0.42, "spp": 5, "cards_per_word": 1.40, "vo_lines": 20 },
+      "palette_add": ["printed_plastic_white", "workshop_warm_grey"],
+      "instruments_add": ["hand_crank_rig", "macro_probe_lens"],
+      "sound_add": ["brass_tick_tock", "human_breath"]
+    }
+  ],
+  "gates": {
+    "min_episodes": 3,
+    "max_one_image_overlap": 0.45,
+    "min_motif_gap": 0.40,
+    "min_callback_overlap": 0.30,
+    "min_sibling_divergence": 0.25
+  }
+}

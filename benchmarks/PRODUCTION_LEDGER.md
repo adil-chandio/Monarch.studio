@@ -110,6 +110,7 @@ Use this table when the user asks "how long will this take" — quote the phase,
 | Audio (negative control) | same, on a deliberately re-harshened master (`+9 dB @ 3–7 kHz`) | `passed: false` (`+11.6 dB` warmth, `-16.1 LUFS`, `>8.5 kHz` leakage) |
 | Leg IK (contact) | `scripts/verify_ik_gate.py` | plant drift `0.000 mm`, `0` reach violations, `0` knee inversions; rig-locked control skates `1.193 mm` |
 | Aspect honesty | `scripts/verify_multi_aspect_gate.py` | `16:9` / `1:1` exact within one even-pixel step; subject-aware crop retains `100%` of detail energy vs `0%` blind |
+| Season arc | `scripts/verify_series_gate.py` | 6 episodes, `+5.0` orders of consequence, siblings diverge `30–53%`, finale callback `33%`; 9/9 negative cases caught |
 | Originality | `scripts/verify_anti_clone.py` | identical film `0%`, unrelated film `81%` (threshold `65%`) |
 | Biomechanics (catapult) | `scripts/verify_physics_gate.py` | `418.08 G` peak, `0.556 ms` stroke, `1.458 m/s`, `25.3%` energy transfer, `0` latch leak; yaw `3.58 deg` geared vs `35.77 deg` gearless (`10x`) |
 | Frame sequence | `scripts/verify_frames.py <frames>` | V17.1 master: `2,298` frames, longest hold **`0.00 s`**, `0` duplicate pairs, `53.3` cut/motion spikes per min, first-frame motion `3.14` |

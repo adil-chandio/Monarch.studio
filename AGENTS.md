@@ -1,8 +1,8 @@
-# Monarch Studio — V18.0 "Autonomous Ultra Monarch" Cinema Constitution (`AGENTS.md`)
+# Monarch Studio — V18.1 "Autonomous Ultra Monarch" Cinema Constitution (`AGENTS.md`)
 
 > **MANDATORY ENTRY POINT FOR EVERY AGENT SESSION**
 > Whenever a new chat session connects to `adil-chandio/Monarch.studio`, read this file FIRST — before planning, coding, or rendering any video or 3D visual deliverable.
-> **The `V18.0` (`18.0.0`) Headless Blender `4.5 LTS` (`CYCLES` + `OpenImageDenoise` + 3D Shutter Motion Blur + Linear Optical Halation + Velvet ASMR Binaural Audio + Clean-Screen Karaoke-Spring Kinetic Typography) benchmark is the non-negotiable quality floor.**
+> **The `V18.1` (`18.1.0`) Headless Blender `4.5 LTS` (`CYCLES` + `OpenImageDenoise` + 3D Shutter Motion Blur + Linear Optical Halation + Velvet ASMR Binaural Audio + Clean-Screen Karaoke-Spring Kinetic Typography) benchmark is the non-negotiable quality floor.**
 > Never regress below `benchmarks/v17.1_full_film_golden/`, `benchmarks/v17_ultra_golden/`, or `benchmarks/v16_golden/`.
 
 ---
@@ -16,7 +16,7 @@
 | 1 | `AGENTS.md` (this file) | Hard bans, gates, delivery protocol |
 | 2 | `benchmarks/PRODUCTION_LEDGER.md` | **Real measured `s/frame`, disk, and wall-clock budgets** — quote these, never guess |
 | 3 | `benchmarks/v17.1_full_film_golden/BENCHMARK_MANIFEST.json` | The actual bar: shot registry, delivered masters, regression contract |
-| 4 | `skills/07-autonomous-ultra-monarch/SKILL.md` -> `skills/08-full-length-four-act-production/SKILL.md` -> `skills/09-velvet-asmr-and-clean-screen-typography/SKILL.md` | The playbooks for the exact work requested |
+| 4 | `skills/07-autonomous-ultra-monarch/SKILL.md` -> `skills/08-full-length-four-act-production/SKILL.md` -> `skills/09-velvet-asmr-and-clean-screen-typography/SKILL.md` -> `skills/10-series-arc-and-season-planning/SKILL.md` | The playbooks for the exact work requested |
 | 5 | `projects/planthopper-gears-v17-ultra-pilot/*.py` | Working end-to-end reference code (copy patterns, do not rewrite from zero) |
 | 6 | `benchmarks/v17.1_full_film_golden/*.jpg` via `read_file` | Look at the floor with your own eyes before you plan anything |
 
@@ -95,15 +95,16 @@ Then run the **repository self-audit** — `12` checks that catch a silently deg
 
 ## 3. Repository Architecture, V17.1 SDK & Modular Skillset
 
-Use the reusable V18.0 SDK (`18.0.0`) in `sdk/monarch_blender_v16/` and read the relevant playbook in `skills/` for each stage:
+Use the reusable V18.1 SDK (`18.1.0`) in `sdk/monarch_blender_v16/` and read the relevant playbook in `skills/` for each stage:
 
 **Every film is described by one file: `films/<film>.json`.** Shot registry, frame math, VO lines, gates and the deliverable hash all live there — never duplicated across scripts. Start with `scripts/validate_film.py --new`.
 
 | Stage | Skill Playbook | Reusable SDK Module / Tool |
 | :--- | :--- | :--- |
 | **0. V17 Ultra Choreography, Physics & Binaural SFX** | `skills/07-autonomous-ultra-monarch/SKILL.md` | `cinema_camera_rig.py`, `biomech_physics.py`, `eargasm_sfx_engine.py`, `retention_compositor.py` |
-| **0c. Delivery kit (thumbnails, metadata, shorts, manifest)** | `skills/06` | `scripts/make_deliverables.py` · `monarch ship` |
-| **0d. Anti-clone & series hygiene** | `skills/07` | `scripts/verify_anti_clone.py` + `films/fingerprints.json` |
+| **0c. Delivery kit (thumbnails, metadata, shorts, manifest)** | `skills/06-compositing-forensic-qa-and-drive/SKILL.md` | `scripts/make_deliverables.py` · `monarch ship` |
+| **0d. Anti-clone** | `skills/10-series-arc-and-season-planning/SKILL.md` | `scripts/verify_anti_clone.py` + `films/fingerprints.json` |
+| **0e. Season arc (multi-film)** | `skills/10-series-arc-and-season-planning/SKILL.md` | `films/season.json` + `scripts/verify_series_gate.py` · `monarch season` |
 | **1. Script, Beats & Voice Lock** | `skills/01-director-plan-and-voice-lock/SKILL.md` | `add_voice` -> `generate_speech` -> `eargasm_sfx_engine.py` (`-14 LUFS`, `-1.0 dBTP`) |
 | **2. Organic SDF & glTF Prep** | `skills/02-organic-sdf-and-asset-prep/SKILL.md` | `sculpt_sdf.py` & `gltf_sanitizer.py` |
 | **3. Cycles Shaders & Macro Optics** | `skills/03-cycles-shading-and-macro-optics/SKILL.md` | `cycles_materials.py` & `scene_and_optics.py` |
@@ -145,7 +146,7 @@ Working end-to-end reference projects:
    - Keep intermediate frame sequences in `/tmp/` and always run `.venv/bin/python3 scripts/verify_v16_gate.py <output.mp4> --scripts <compositor.py>` AND inspect decoded MP4 frames via `read_file` before calling `present_file` or uploading to Google Drive.
 7. **Batch Sizing (never get killed by the bash timeout):**
    - Size each render call so `frames x avg_s_per_frame <= ~1,500 s`, keep the BVH alive across shots with `--shots S10,S11`, and verify the PNG count after every batch. Full numbers: `benchmarks/PRODUCTION_LEDGER.md`.
-12. **Assets live in the repository, never in `/tmp` (`assets/`, `asset_paths.py`):**
+13. **Assets live in the repository, never in `/tmp` (`assets/`, `asset_paths.py`):**
    - HDRIs, tiling textures, and locked narration stems are vendored in `assets/` (Poly Haven **CC0** + session VO). `ASSET_DIR` resolves through `monarch_blender_v16.asset_paths` (`$MONARCH_ASSETS` -> `<repo>/assets` -> legacy `/tmp/v16_assets`).
    - `setup_hdri_ibl` now **raises** on a missing HDRI (`allow_missing=False`). A silent fallback renders a flat grey world — the most expensive bug in this repo, because the frames look merely "cheap" and nothing reports an error.
    - Never commit code that points at `/tmp` for an **asset** (build/frame caches in `/tmp` are correct and expected). `scripts/audit_repo.py` fails the build if you do.

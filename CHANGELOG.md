@@ -3,6 +3,19 @@
 All versions are the `sdk/monarch_blender_v16.__version__` value. Every entry below
 changed how a *future session* behaves, not just what a video looked like.
 
+## `18.1.0` — P5: series engine
+
+**Added**
+- `sdk/monarch_blender_v16/series.py` — season model: shared identity + one escalating quantity, per-episode `one_image` / `motif` / `new_cost` / `rhythm`.
+- `films/season.json` — first real season, **Small Machines**, 6 episodes, escalation `5.0` orders of magnitude (`1 µJ → 100 mJ`), `457 s`, finale is the ep1 gear printed `200x` and turned by a human hand.
+- `scripts/verify_series_gate.py` — 5 rule families, 9 negative self-tests (duplicate image, flat escalation, free escalation, no callback, re-skin, alien world, budget drift, too short) all caught.
+- `monarch season films/season.json` — gate + production queue + `next to build`.
+- `skills/10-series-arc-and-season-planning/SKILL.md`.
+- Audit grew to **`24` checks**.
+
+**Measured**
+- Sibling divergence ep1→ep6: `30% / 41% / 47% / 52% / 53%` (bar `25%`); finale motif rhymes `33%` with ep1 (bar `30%`).
+
 ## `18.0.0` — P1–P4: contact, aspect, originality, delivery
 
 **Added**

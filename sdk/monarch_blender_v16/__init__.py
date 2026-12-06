@@ -24,6 +24,10 @@ Reusable cinema-grade building blocks for National Geographic / IMAX / Viral 3D 
   - `retention_compositor` (V17.1): Blender 4.5 linear `CompositorNodeGlare` + `Lensdist` halation,
     kinetic whip-zoom/flash transitions, and Clean-Screen Word-Synced Karaoke-Spring Kinetic
     Typography (`build_viral_kinetic_cards` + `composite_viral_kinetic_captions`, zero HUD clutter)
+  - `series` (V18.1): season model — one shared identity plus one escalating quantity, with
+    per-episode one_image / motif / new_cost / rhythm; every episode must pay a new price
+    for the new scale. Gate: `scripts/verify_series_gate.py` (9 negative cases),
+    production queue: `monarch season films/season.json`
 """
 
-__version__ = "18.0.0"
+__version__ = "18.1.0"
