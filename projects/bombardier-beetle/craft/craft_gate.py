@@ -141,7 +141,8 @@ def main() -> int:
     ap.add_argument("--audio", default=None)
     a = ap.parse_args()
 
-    frames = sorted(Path(a.frames).glob("frame_*.png"))
+    frames = sorted(list(Path(a.frames).glob("frame_*.png")) +
+                    list(Path(a.frames).glob("frame_*.jpg")))
     if not frames:
         raise SystemExit(f"no frames in {a.frames}")
 
