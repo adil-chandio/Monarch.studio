@@ -133,7 +133,7 @@ def haze(density=0.004, color=(0.55, 0.68, 0.85), scene=None):
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, 40))
     box = bpy.context.object
     box.name = "Haze"
-    box.scale = (120, 120, 70)     # a bench-sized volume; 400 m of it was pure cost
+    box.scale = (260, 260, 130)    # wide enough that its edge never enters frame
     box.data.materials.append(mat)
     box.visible_shadow = False
     return box
@@ -245,3 +245,98 @@ def night_world(strength=0.02, color=(0.02, 0.03, 0.05)):
     bg.inputs["Strength"].default_value = strength
     bpy.context.scene.world = world
     return world
+
+def xray(name="XRay", base=(0.02, 0.02, 0.025), rim=(0.55, 0.80, 1.0),
+         rim_power=2.2, rim_strength=7.0, rough=0.55):
+    """Silhouette with a lit edge — the instrument's own imaging language.
+
+    Photoreal glass on a black bench kept reading as coloured plastic balls: the
+    only cue was a specular highlight. This gives every part a dark body and a
+    bright Fresnel edge, which is what an X-ray plate of the same parts looks
+    like, and it costs no refraction at all.
+    """
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nodes, links = nt.nodes, nt.links
+    bsdf = nodes["Principled BSDF"]
+    bsdf.inputs["Base Color"].default_value = srgb(*base)
+    bsdf.inputs["Roughness"].default_value = rough
+    bsdf.inputs["Metallic"].default_value = 0.0
+    bsdf.inputs["Emission Color"].default_value = srgb(*rim)
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = 0.35
+
+    fres = nodes.new("ShaderNodeFresnel")
+    fres.inputs["IOR"].default_value = 1.45
+    power = nodes.new("ShaderNodeMath")
+    power.operation = "POWER"
+    power.inputs[1].default_value = rim_power
+    mul = nodes.new("ShaderNodeMath")
+    mul.operation = "MULTIPLY"
+    mul.inputs[1].default_value = rim_strength
+    links.new(fres.outputs["Fac"], power.inputs[0])
+    links.new(power.outputs["Value"], mul.inputs[0])
+    links.new(mul.outputs["Value"], bsdf.inputs["Emission Strength"])
+    return mat
+
+def fluid_vessel(name="Vessel", fluid=(0.2, 0.9, 0.65), level=0.55,
+                 rim=(0.62, 0.86, 1.0), rim_strength=6.0, glow=1.25):
+    """A tank whose fill line is visible and animatable.
+
+    Returns (material, level_socket). Keyframe level_socket.default_value to show
+    the vessel emptying into the chamber — that number is the beat, not decoration.
+    """
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nodes, links = nt.nodes, nt.links
+    bsdf = nodes["Principled BSDF"]
+    bsdf.inputs["Base Color"].default_value = srgb(0.012, 0.014, 0.018)
+    bsdf.inputs["Roughness"].default_value = 0.45
+    bsdf.inputs["Emission Color"].default_value = srgb(*fluid)
+
+    coord = nodes.new("ShaderNodeTexCoord")
+    sep = nodes.new("ShaderNodeSeparateXYZ")
+    links.new(coord.outputs["Generated"], sep.inputs["Vector"])
+
+    less = nodes.new("ShaderNodeMath")
+    less.operation = "LESS_THAN"
+    less.inputs[1].default_value = level
+    links.new(sep.outputs["Z"], less.inputs[0])
+
+    fill = nodes.new("ShaderNodeMath")
+    fill.operation = "MULTIPLY"
+    fill.inputs[1].default_value = glow
+    links.new(less.outputs["Value"], fill.inputs[0])
+
+    fres = nodes.new("ShaderNodeFresnel")
+    fres.inputs["IOR"].default_value = 1.45
+    rim_pow = nodes.new("ShaderNodeMath")
+    rim_pow.operation = "POWER"
+    rim_pow.inputs[1].default_value = 2.2
+    rim_mul = nodes.new("ShaderNodeMath")
+    rim_mul.operation = "MULTIPLY"
+    rim_mul.inputs[1].default_value = rim_strength
+    links.new(fres.outputs["Fac"], rim_pow.inputs[0])
+    links.new(rim_pow.outputs["Value"], rim_mul.inputs[0])
+
+    total = nodes.new("ShaderNodeMath")
+    total.operation = "ADD"
+    links.new(fill.outputs["Value"], total.inputs[0])
+    links.new(rim_mul.outputs["Value"], total.inputs[1])
+    links.new(total.outputs["Value"], bsdf.inputs["Emission Strength"])
+
+    # the rim keeps its own colour by tinting the emission through a ramp
+    ramp = nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position = 0.0
+    ramp.color_ramp.elements[0].color = srgb(*fluid)
+    ramp.color_ramp.elements[1].position = 1.0
+    ramp.color_ramp.elements[1].color = srgb(*rim)
+    mix_fac = nodes.new("ShaderNodeMath")
+    mix_fac.operation = "DIVIDE"
+    mix_fac.inputs[1].default_value = max(rim_strength + glow, 1.0)
+    links.new(total.outputs["Value"], mix_fac.inputs[0])
+    links.new(mix_fac.outputs["Value"], ramp.inputs["Fac"])
+    links.new(ramp.outputs["Color"], bsdf.inputs["Emission Color"])
+    return mat, less.inputs[1]

@@ -37,7 +37,8 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
 import bombardier_scene as S  # noqa: E402
-from monarch_blender_v16.render_backend import configure  # noqa: E402
+from monarch_blender_v16.render_backend import configure
+from monarch_blender_v16 import motion_kit as MK  # noqa: E402
 
 FPS = 24
 
@@ -98,22 +99,31 @@ def place_beetle(beetle, loc):
 
 
 def animate_camera(cam, cfg):
-    """Dolly + drift on every shot — a locked camera is a static hold."""
+    """Three setups per shot, each with its own orbit — same grammar as Act II."""
     start, end = cfg["start"], cfg["end"]
-    n = end - start + 1
-    base = Vector(cfg["cam"])
-    look = Vector(cfg["look"])
-    view = look - base
-    dist = view.length
-    fwd = view.normalized()
-    right = fwd.cross(Vector((0, 0, 1)))
-    right = right.normalized() if right.length > 1e-6 else Vector((1, 0, 0))
-    for i, f in enumerate(range(start, end + 1)):
-        t = i / max(n - 1, 1)
-        ease = t * t * (3 - 2 * t)
-        cam.location = (base + fwd * (cfg["push"] * ease * dist)
-                        + right * (cfg["drift"] * (ease - 0.5) * dist))
-        cam.keyframe_insert("location", frame=f)
+    frames = list(range(start, end + 1))
+    target, az, el, r = MK.tracks_from_cam(cfg["cam"], cfg["look"])
+    rnd = __import__("random").Random(sum(ord(c) for c in str(cfg.get("scene", ""))) % 13)
+    library = [(0.0, 0.0, 1.0, 1.0), (30.0, 8.0, 0.70, 1.30), (-24.0, -6.0, 0.86, 0.85)]
+    rnd.shuffle(library)
+    edges = [0, len(frames) // 3, 2 * len(frames) // 3, len(frames)]
+    for i in range(3):
+        seg = frames[edges[i]:edges[i + 1]]
+        if not seg:
+            continue
+        daz, del_, dr, dl = library[i]
+        sign = 1.0 if (i + len(seg)) % 2 else -1.0
+        MK.kinetic_camera(
+            cam, target, seg,
+            az=(az + daz, az + daz + rnd.uniform(12.1, 19.0) * sign),
+            el=(el + del_, el + del_ + rnd.uniform(-3.0, 5.0)),
+            radius=(r * dr, r * dr * rnd.uniform(0.80, 0.90)),
+            roll=(0.0, rnd.uniform(0.8, 2.0) * sign),
+            shake=0.0020,
+            focus=(r * dr, r * dr * 0.85) if cam.data.dof.use_dof else None,
+            lens=(cfg["lens"] * dl, cfg["lens"] * dl * rnd.uniform(0.97, 1.04)),
+            seed=float(i * 4.3 + 1.0),
+        )
 
 
 def animate_toad(toad, cfg):

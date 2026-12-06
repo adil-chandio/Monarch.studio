@@ -35,6 +35,7 @@ from mathutils import Vector  # noqa: E402
 
 import bombardier_scene as S  # noqa: E402
 from monarch_blender_v16 import macro_kit as K  # noqa: E402
+from monarch_blender_v16 import motion_kit as M  # noqa: E402
 from monarch_blender_v16.render_backend import configure  # noqa: E402
 
 FPS = 24
@@ -44,7 +45,7 @@ DENOISE = True
 
 # scene slug -> what the camera does and which organs move
 SCENE_PLAN = {
-    "beetle_turntable": dict(mode="beetle", cam=(26, 40, 19), look=(0, -1, 3.2), lens=92.0,
+    "beetle_turntable": dict(mode="beetle", cam=(40, 62, 28), look=(0, -1, 3.6), lens=78.0,
                              fstop=9.0, beat="idle", spin=True),
     "cycle_repeat": dict(mode="section", cam=(7.0, 15.0, 8.0), look=(0.0, -3.4, 2.6),
                          lens=62.0, fstop=8.5, beat="reopen"),
@@ -70,7 +71,7 @@ SCENE_PLAN = {
                        lens=110.0, fstop=8.0, beat="slam"),
     "jet_exit": dict(mode="jet", cam=(5.6, -1.2, 5.2), look=(0.0, -8.2, 2.5),
                      lens=68.0, fstop=8.0, beat="jet"),
-    "synchrotron_bench": dict(mode="beetle", cam=(24, 36, 17), look=(0, -1.5, 3.0),
+    "synchrotron_bench": dict(mode="beetle", cam=(34, 52, 24), look=(0, -1.5, 3.2),
                               lens=90.0, fstop=12.0, xray=True),
     "xray_pulses": dict(mode="section", cam=(5.0, 13.0, 7.2), look=(0.0, -4.4, 2.6),
                         lens=72.0, fstop=8.0, beat="pulses"),
@@ -108,9 +109,16 @@ SHOTS = shot_table()
 # ------------------------------------------------------------------ materials
 def mats():
     m = S.materials()
-    m["bench"] = K.principled("Bench", (0.022, 0.020, 0.018), rough=0.35, coat=0.6)
-    m["tank"] = K.principled("TankGlass2", (0.85, 0.90, 0.92), rough=0.03,
-                             transmission=0.98, ior=1.45, coat=0.6)
+    m["bench"] = K.principled("Bench", (0.004, 0.004, 0.005), rough=0.92)
+    # the cutaway is an instrument image, not a glass product shot
+    m["tank"] = K.xray("TankShell", base=(0.02, 0.022, 0.028), rim=(0.62, 0.86, 1.0),
+                       rim_power=2.0, rim_strength=9.0)
+    m["steel"] = K.xray("SteelEdge", base=(0.015, 0.015, 0.018), rim=(1.0, 0.72, 0.32),
+                        rim_power=2.4, rim_strength=6.0)
+    m["peroxide"], m["_level_a"] = K.fluid_vessel("TankPeroxide", fluid=(0.20, 0.95, 0.70),
+                                                 level=0.62)
+    m["enzyme"], m["_level_b"] = K.fluid_vessel("TankEnzyme", fluid=(1.0, 0.48, 0.10),
+                                               level=0.58, rim=(1.0, 0.72, 0.32))
     m["steam"] = K.principled("Steam", (0.9, 0.93, 0.95), rough=0.6,
                               emit=(0.75, 0.82, 0.90), emit_strength=0.8)
     m["hot"] = K.principled("Hot", (1.0, 0.6, 0.2), rough=0.4,
@@ -124,7 +132,7 @@ def build_section(m, cfg=None):
     cfg = cfg or {}
     """The cutaway: two tanks, a valve, a chamber, a nozzle — floating over a bench."""
     objs = {}
-    bpy.ops.mesh.primitive_plane_add(size=120, location=(0, 0, -0.15))
+    bpy.ops.mesh.primitive_plane_add(size=34, location=(0, 0, -0.15))
     bench = bpy.context.object
     bench.name = "Bench"
     bench.data.materials.append(m["bench"])
@@ -138,15 +146,9 @@ def build_section(m, cfg=None):
         shell.data.materials.append(m["tank"])
         bpy.ops.object.shade_smooth()
 
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=20, radius=1.0,
-                                             location=(x, 0.4, 2.6))
-        fluid = bpy.context.object
-        fluid.name = name + "_fluid"
-        fluid.scale = (0.9, 1.38, 0.9)
-        fluid.data.materials.append(m["peroxide"] if name == "tank_a" else m["enzyme"])
-        bpy.ops.object.shade_smooth()
+        shell.data.materials.clear()
+        shell.data.materials.append(m["peroxide"] if name == "tank_a" else m["enzyme"])
         objs[name] = shell
-        objs[name + "_fluid"] = fluid
 
         # feed tube from each tank down to the valve
         p0 = Vector((x * 0.62, -0.9, 2.2))
@@ -249,6 +251,10 @@ def build_beetle_scene(m, cfg):
 
 
 # ------------------------------------------------------------------ animation
+def ease_local(t: float) -> float:
+    return t * t * (3.0 - 2.0 * t)
+
+
 def animate_section(objs, cfg):
     """Per-beat organ motion. Nothing here is decorative: each beat moves the part it explains."""
     start, end = cfg["start"], cfg["end"]
@@ -306,6 +312,18 @@ def animate_section(objs, cfg):
         valve.rotation_euler = (math.radians(90), valve_angle, 0)
         valve.keyframe_insert("rotation_euler", frame=f)
 
+        for idx, key in enumerate(("tank_a_fluid", "tank_b_fluid")):
+            fl = objs.get(key)
+            if fl is None:
+                continue
+            fill = 0.62 + 0.30 * ease_local(t)              # the tank empties into the chamber
+            slosh = 0.012 * math.sin(2 * math.pi * 1.6 * t + idx)
+            fl.scale = (0.84, 1.30, fill)
+            fl.location = (fl.location.x + slosh * 0.0, 0.4,
+                           2.6 - 0.24 * (fill / 0.92))
+            fl.keyframe_insert("scale", frame=f)
+            fl.keyframe_insert("location", frame=f)
+
         sc = max(0.001, jet_scale)
         jet.scale = (sc, sc, sc)
         jet.keyframe_insert("scale", frame=f)
@@ -329,22 +347,53 @@ def animate_beetle(beetle, cfg, platform=None):
 
 
 def animate_camera(cam, cfg):
+    """Cut *inside* the shot.
+
+    A ten-second shot with one slow dolly is a still with a shelf life. The film
+    json gives each beat ten seconds and the voice-over needs them, so the cut is
+    made here instead: every shot is split into two or three setups with
+    different lenses and angles, and each setup carries its own orbit. The
+    subject is continuous; the camera cuts. That is the planthopper pilot's
+    grammar and it does not touch the edit list.
+    """
     start, end = cfg["start"], cfg["end"]
-    n = end - start + 1
-    base = Vector(cfg["cam"])
-    look = Vector(cfg["look"])
-    view = look - base
-    dist = view.length
-    fwd = view.normalized()
-    right = fwd.cross(Vector((0, 0, 1)))
-    right = right.normalized() if right.length > 1e-6 else Vector((1, 0, 0))
-    push = 0.11 if cfg.get("dive") else 0.06
-    for i, f in enumerate(range(start, end + 1)):
-        t = i / max(n - 1, 1)
-        ease = t * t * (3 - 2 * t)
-        cam.location = (base + fwd * (push * ease * dist)
-                        + right * (0.02 * (ease - 0.5) * dist))
-        cam.keyframe_insert("location", frame=f)
+    frames = list(range(start, end + 1))
+    target, az, el, r = M.tracks_from_cam(cfg["cam"], cfg["look"])
+    seed = sum(ord(c) for c in cfg.get("scene", "x")) % 17
+    rnd = __import__("random").Random(seed)
+
+    n_setups = 3 if len(frames) >= 190 else 2
+    # each setup: (az offset, el offset, radius mult, lens mult)
+    library = [(0.0, 0.0, 1.0, 1.0),
+               (34.0, 9.0, 0.66, 1.35),
+               (-26.0, -6.0, 0.84, 0.82)]
+    rnd.shuffle(library)
+    setups = library[:n_setups]
+
+    trauma_windows = {}
+    if cfg.get("beat") in ("heat", "burn", "slam", "jet", "pulses", "vapour", "catalase"):
+        trauma_windows = {0: (0.42, 0.70), 1: (0.30, 0.55), 2: (0.45, 0.80)}
+
+    edges = [round(len(frames) * i / n_setups) for i in range(n_setups)] + [len(frames)]
+    for s_i in range(n_setups):
+        seg = frames[edges[s_i]:edges[s_i + 1]]
+        if not seg:
+            continue
+        daz, del_, dr, dl = setups[s_i]
+        sign = 1.0 if (s_i + seed) % 2 else -1.0
+        sweep = rnd.uniform(13.0, 22.0) * sign
+        M.kinetic_camera(
+            cam, target, seg,
+            az=(az + daz, az + daz + sweep),
+            el=(el + del_, el + del_ + rnd.uniform(-3.0, 5.0)),
+            radius=(r * dr, r * dr * rnd.uniform(0.80, 0.90)),
+            roll=(0.0, rnd.uniform(0.9, 2.2) * sign),
+            shake=0.0022,
+            trauma=trauma_windows.get(s_i),
+            focus=(r * dr, r * dr * 0.85) if cam.data.dof.use_dof else None,
+            lens=(cfg["lens"] * dl, cfg["lens"] * dl * rnd.uniform(0.97, 1.04)),
+            seed=float(seed + s_i * 3.7),
+        )
 
 
 def setup_render(scene, cfg, spp, blur=True):
@@ -362,7 +411,7 @@ def setup_render(scene, cfg, spp, blur=True):
     scene.render.motion_blur_shutter = 0.28
     scene.view_settings.view_transform = "AgX"
     scene.view_settings.look = "AgX - Medium High Contrast"
-    scene.view_settings.exposure = 0.20
+    scene.view_settings.exposure = 0.10
     configure(scene, device="CPU", seed=11)
     # the volume is atmosphere, not a fog machine: coarse steps buy ~35 % of the frame time
     scene.cycles.volume_step_rate = 4.0
@@ -382,8 +431,8 @@ def build(name, cfg):
     m = mats()
     if cfg["mode"] in ("section", "jet"):
         objs = build_section(m, cfg)
-        K.night_rig(key=2.6, rim=2.2, fill=0.05, focus=(0, -3, 2.6))
-        K.haze(density=0.0007, color=(0.16, 0.22, 0.34))
+        K.night_rig(key=1.7, rim=2.4, fill=0.03, focus=(0, -3, 2.6))
+        K.haze(density=0.00022, color=(0.10, 0.16, 0.28))
         # a close softbox: glass only reads if something bright is reflected in it
         bpy.ops.object.light_add(type="AREA", location=(0.0, 3.0, 13.0))
         box = bpy.context.object
@@ -395,7 +444,20 @@ def build(name, cfg):
         animate_section(objs, cfg)
     else:
         beetle, _ = build_beetle_scene(m, cfg)
-        K.night_rig(key=1.6, rim=4.2, fill=0.03, focus=(0, 0, 3))
+        K.night_rig(key=1.1, rim=4.6, fill=0.02, focus=(0, 0, 3))
+        # motes give the orbit something to parallax against on a dark subject
+        m["mote"] = K.principled("Mote", (0.9, 0.9, 0.85), rough=0.9,
+                                 emit=(0.95, 0.88, 0.72), emit_strength=6.0)
+        motes = K.emissive_motes(m["mote"], count=26, seed=11, spread=26.0, z=(2, 22))
+        for i, mo in enumerate(motes):
+            mo.scale = (0.05 + 0.03 * (i % 3),) * 3
+            base = Vector(mo.location)
+            for f in range(cfg["start"], cfg["end"] + 1, 6):
+                tt = (f - cfg["start"]) / 24.0
+                mo.location = base + Vector((0.6 * math.sin(0.3 * tt + i),
+                                             0.5 * math.cos(0.24 * tt + i * 0.7),
+                                             0.22 * tt))
+                mo.keyframe_insert("location", frame=f)
         K.haze(density=0.0011, color=(0.10, 0.16, 0.26))
         animate_beetle(beetle, cfg)
     cam = K.camera(cfg["cam"], cfg["look"], cfg["lens"], cfg["fstop"])

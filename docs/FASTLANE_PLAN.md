@@ -138,3 +138,29 @@ hold frames.
   it is a model problem, not a lighting problem.
 - Act I still opens on a beetle that is a silhouette with rim light. Beautiful
   frame, thin storytelling.
+
+### The failure this pass fixes: plates that did not move
+
+The first Act II preview was called out, correctly, as still visuals. The cause
+was measurable, not a matter of taste: every shot keyframed a 6 % dolly over ten
+seconds on a subject that did not move, so consecutive frames differed by
+**0.0-0.1 %**. Two changes:
+
+1. `sdk/monarch_blender_v16/motion_kit.py` — orbit + crane + settle + fbm shake +
+   roll + focus pull, baked per frame. The V17 planthopper pilot had this; the
+   fast-lane rewrite had dropped it.
+2. **Cuts inside the shot.** A ten-second beat becomes two or three setups with
+   different lenses and angles, each carrying its own orbit, with a hard cut
+   between them. The edit list and the voice-over stay untouched.
+
+Measured after the fix (same shots, 200 frames): mean frame delta **0.91 %**,
+p90 1.38 %, three hard cuts inside the sampled window. Act I on its own: 0.53 %.
+
+### Second failure: the section looked like coloured plastic balls
+
+Photoreal glass on a black bench gave two specular balls, no vessel, no interior.
+The cutaway is now an **instrument plate**: `macro_kit.xray()` gives every part a
+dark body and a bright Fresnel edge, and `macro_kit.fluid_vessel()` puts an
+animatable fill line inside each tank (keyframe the level socket and the tank
+empties into the chamber on the beat). It costs no refraction, so it also
+renders faster, and it matches the film's own instrument: the synchrotron.
