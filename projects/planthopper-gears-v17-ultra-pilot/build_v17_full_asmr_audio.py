@@ -39,7 +39,13 @@ from monarch_blender_v16.eargasm_sfx_engine import (
 )
 
 BUILD_DIR = "/tmp/v17_full_build"
-VO_DIR = os.path.join(REPO_ROOT, ".cache", "planthopper_v15", "vo")
+# Voice stems are vendored in assets/vo/v17 (the .cache copy is not tracked and not
+# snapshot-safe, which used to make the reference master unrebuildable in a new chat).
+sys.path.insert(0, os.path.join(REPO_ROOT, "sdk"))
+from monarch_blender_v16.asset_paths import assets_root, find_asset  # noqa: E402
+VO_DIR = str(find_asset("vo/v17") or os.path.join(assets_root(), "vo", "v17"))
+if not os.path.isdir(VO_DIR):
+    VO_DIR = os.path.join(REPO_ROOT, ".cache", "planthopper_v15", "vo")
 VOICE_LOCK_JSON = os.path.join(REPO_ROOT, "projects", "planthopper-gears-v15", "voice-lock-planthopper-v15.json")
 
 LINES_FILES = [

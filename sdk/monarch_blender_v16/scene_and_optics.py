@@ -52,8 +52,30 @@ def configure_cycles_v16(scene, res_x=540, res_y=960, samples=4, exposure=0.15):
     scene.view_settings.exposure = exposure
 
 
-def setup_hdri_ibl(scene, hdr_path, strength=1.0, rot_z=0.0, bg_override_color=None):
-    """Wires 32-bit `.hdr` environment lighting with optional clean camera backdrop."""
+def setup_hdri_ibl(scene, hdr_path, strength=1.0, rot_z=0.0, bg_override_color=None,
+                   allow_missing=False):
+    """Wires 32-bit `.hdr` environment lighting with optional clean camera backdrop.
+
+    Fails loudly when the HDRI is missing: a silent fallback produces a flat grey
+    world, which is exactly the "lighting looks cheap and nobody knows why" bug that
+    a wiped `/tmp` used to cause. Assets are vendored in `<repo>/assets` (see
+    `asset_paths.py`); pass `allow_missing=True` only for a deliberate flat-light test.
+    """
+    if not os.path.exists(hdr_path) and not allow_missing:
+        searched = "  (run scripts/audit_repo.py)"
+        try:
+            from monarch_blender_v16.asset_paths import asset_roots, repo_root
+            searched = "\n".join(f"  - {r}" for r in asset_roots())
+            home = repo_root() / "assets"
+        except Exception:
+            home = "assets/"
+        raise FileNotFoundError(
+            f"HDRI not found: {hdr_path}\n"
+            f"Asset roots searched:\n{searched}\n"
+            f"Vendored HDRIs live in {home}/hdr — commit new ones there. Never depend on "
+            f"/tmp for lighting: a wiped /tmp silently renders a flat grey world."
+        )
+
     world = bpy.data.worlds.new("WorldV16")
     scene.world = world
     world.use_nodes = True

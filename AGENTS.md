@@ -85,6 +85,12 @@ Sanity check before planning any render (must print a version string, not an imp
 LD_LIBRARY_PATH="/tmp/bpy_shims" .venv/bin/python3 -c "import bpy; print(bpy.app.version_string)"
 ```
 
+Then run the **repository self-audit** — `12` checks that catch a silently degraded pipeline (missing assets, dead doc links, a gate that stopped biting). If this is not `12/12` green, **stop and fix it** before rendering anything:
+
+```bash
+.venv/bin/python3 scripts/audit_repo.py
+```
+
 ---
 
 ## 3. Repository Architecture, V17.1 SDK & Modular Skillset
@@ -134,7 +140,12 @@ Working end-to-end reference projects:
    - Keep intermediate frame sequences in `/tmp/` and always run `.venv/bin/python3 scripts/verify_v16_gate.py <output.mp4> --scripts <compositor.py>` AND inspect decoded MP4 frames via `read_file` before calling `present_file` or uploading to Google Drive.
 7. **Batch Sizing (never get killed by the bash timeout):**
    - Size each render call so `frames x avg_s_per_frame <= ~1,500 s`, keep the BVH alive across shots with `--shots S10,S11`, and verify the PNG count after every batch. Full numbers: `benchmarks/PRODUCTION_LEDGER.md`.
-8. **Shot-Registry Contiguity:**
+8. **Assets live in the repository, never in `/tmp` (`assets/`, `asset_paths.py`):**
+   - HDRIs, tiling textures, and locked narration stems are vendored in `assets/` (Poly Haven **CC0** + session VO). `ASSET_DIR` resolves through `monarch_blender_v16.asset_paths` (`$MONARCH_ASSETS` -> `<repo>/assets` -> legacy `/tmp/v16_assets`).
+   - `setup_hdri_ibl` now **raises** on a missing HDRI (`allow_missing=False`). A silent fallback renders a flat grey world — the most expensive bug in this repo, because the frames look merely "cheap" and nothing reports an error.
+   - Never commit code that points at `/tmp` for an **asset** (build/frame caches in `/tmp` are correct and expected). `scripts/audit_repo.py` fails the build if you do.
+
+9. **Shot-Registry Contiguity:**
    - `ACTS2TO4_SPECS` frame ranges must be exactly contiguous (`start == prev_end + 1`). One gap = one dropped frame = a visible stutter in the master.
 
 ---
@@ -162,5 +173,6 @@ Working end-to-end reference projects:
 - [ ] `scripts/verify_v16_gate.py` -> `passed: true`, `errors: []`.
 - [ ] `6+` master frames vision-audited across acts.
 - [ ] Uploaded to Drive, made public, `present_file` called, link in the reply.
+- [ ] `scripts/audit_repo.py` is `12/12` green in the same session that rendered.
 - [ ] Commit pushed to the current branch + PR description updated.
 - [ ] `benchmarks/PRODUCTION_LEDGER.md` updated with any new measurement.

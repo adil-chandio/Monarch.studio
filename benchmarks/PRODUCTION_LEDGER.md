@@ -100,7 +100,26 @@ Use this table when the user asks "how long will this take" — quote the phase,
 | Video/deliverable | `scripts/verify_v16_gate.py <mp4> --scripts <compositor>` | V17.1 full film: `passed: true`, `errors: []` |
 | Audio | `scripts/verify_audio_gate.py <wav> --profile master` | V17.1 full master: `passed: true` (`-14.0 LUFS`, `-0.99 dBTP`, `+20.6 dB` warmth) |
 | Audio (negative control) | same, on a deliberately re-harshened master (`+9 dB @ 3–7 kHz`) | `passed: false` (`+11.6 dB` warmth, `-16.1 LUFS`, `>8.5 kHz` leakage) |
+| Repo self-audit | `scripts/audit_repo.py` | `12/12` green (assets, doc links, compiles, both gates forced to fail) |
 | Level (creative plan) | `scripts/verify_level_gate.py plan.json` | Worked example on a *different* topic (spider web): `24/24 passed`; a lazy "epic cinematic web" plan: `11/24 failed` |
 | Audio (historic regression) | same, on the V17.0 pilot master | `passed: false` (`+11.5 dB` warmth, `-0.84 dBTP`) — V17.1 genuinely raised the floor |
 
 **Lesson recorded here on purpose:** a gate nobody has seen fail is not a gate. Both audio thresholds were validated by forcing a failure before trusting the pass.
+
+---
+
+## 7. Reproducibility Matrix (what a fresh clone can and cannot rebuild)
+
+| Artifact | Rebuildable from the repo alone? | Notes |
+| :--- | :--- | :--- |
+| Pipeline code, shot registries, compositors | **Yes** | All tracked |
+| Lighting & materials (HDRI + tiling textures) | **Yes** | Vendored in `assets/` (`7.3 MB`, Poly Haven CC0) |
+| Reference narration stems + ASMR master | **Yes** | `assets/vo/v17/`; rebuild measured at **`7 s`**, identical `-14.0 LUFS / -1.01 dBTP / +63.5 dB / 76.6 s` |
+| Hero meshes (`*_v17.ply`) | **Yes** | Deterministic `build_full_film_meshes_v17.py` |
+| Reference film GLB props (`20 MB`, Act I) | **No** | Deliberately not vendored; Poly Haven CC0, download on demand |
+| Rendered PNG/JPG frames | **No — re-render** | `~3.5 h` for `2,298` frames; masters live on Drive |
+| Mid-render resume | **No** | No `production_state.json` yet (V18 Tier 1); batches bounded to `~20–25 min` |
+| Voice timbre for a **new** script | **No** | `add_voice` is per-session; register once, reuse the `voice_id` within the session |
+| Bit-identical pixels | **No** | OIDN/bpy micro-variance; equality is perceptual. Pins: `bpy==4.5.17`, `numpy==1.26.4`, `scipy==1.17.1` |
+
+**Rule:** if a future artifact becomes essential to hitting the benchmark, vendor it in `assets/` and add it to the audit — or delete the dependency.

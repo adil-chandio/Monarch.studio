@@ -32,6 +32,10 @@ All 3D documentary, macro biology, mechanical cutaway, and sci-fi cinema product
 - **The Level Engine (any topic -> V17.1-level ideas):** [`docs/CREATIVE_ENGINE.md`](./docs/CREATIVE_ENGINE.md) + [`docs/LEVEL_RUBRIC.md`](./docs/LEVEL_RUBRIC.md)
 - **Creative OS / dramaturgy library (tracked):** [`tools/director-producer-os/`](./tools/director-producer-os/)
 - **Level Gate (plan must score `>= 22/24` before render):** `.venv/bin/python3 scripts/verify_level_gate.py plan.json`
+- **Repository Self-Audit (fresh-clone sanity):** `.venv/bin/python3 scripts/audit_repo.py` (`12` checks)
+- **Vendored Render Assets (CC0 HDRIs, textures, locked VO stems):** [`assets/`](./assets/)
+- **CI Quality Gates:** [`.github/workflows/quality-gates.yml`](./.github/workflows/quality-gates.yml)
+- **Reproducibility Audit Report:** [`docs/AUDIT_V17.2.md`](./docs/AUDIT_V17.2.md)
 - **Automated Deliverable Gate (video):** `.venv/bin/python3 scripts/verify_v16_gate.py <video.mp4> --scripts <compositor.py>`
 - **Automated Audio Gate (Velvet ASMR):** `.venv/bin/python3 scripts/verify_audio_gate.py <master.wav> --profile master|sfx`
 - **Next Level Roadmap (`V18`):** [`docs/NEXT_LEVEL_V18.md`](./docs/NEXT_LEVEL_V18.md)

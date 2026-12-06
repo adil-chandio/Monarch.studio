@@ -48,7 +48,8 @@ from monarch_blender_v16.cinema_camera_rig import (
 from monarch_blender_v16.retention_compositor import setup_blender45_optical_compositor
 
 MESH_DIR = "/tmp/v16_pilot_build/meshes"
-ASSET_DIR = "/tmp/v16_assets"
+from monarch_blender_v16.asset_paths import assets_root
+ASSET_DIR = str(assets_root())   # repo assets/ first, /tmp legacy fallback
 FRAME_OUT_DIR = "/tmp/v17_pilot_build/frames_3d"
 LOOKDEV_DIR = "/tmp/v17_pilot_build/lookdev"
 
