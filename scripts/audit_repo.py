@@ -323,6 +323,15 @@ def check_season_valid():
     _gate("verify_series_gate.py", "season plan valid", (str(season),))
 
 
+def check_gpu_parity_gate():
+    _gate("verify_gpu_parity.py", "gpu parity: metric works", ("--self-test",))
+
+
+def check_gpu_readiness():
+    _gate("verify_gpu_parity.py", "gpu readiness for reference film",
+          ("--film", "films/planthopper-gears-v17.json"))
+
+
 def check_deliverables_exist():
     out = REPO / "media" / "deliverables"
     thumbs = sorted((out / "thumbnails").glob("*.jpg")) if (out / "thumbnails").is_dir() else []
@@ -355,6 +364,7 @@ def main():
         check_film_validates, check_visual_gate_bites, check_physics_gate_bites,
         check_ik_gate, check_multi_aspect_gate, check_anti_clone_gate,
         check_deliverables_exist, check_series_gate, check_season_valid,
+        check_gpu_parity_gate, check_gpu_readiness,
     ]
     for fn in checks:
         try:

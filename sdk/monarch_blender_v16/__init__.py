@@ -28,6 +28,9 @@ Reusable cinema-grade building blocks for National Geographic / IMAX / Viral 3D 
     per-episode one_image / motif / new_cost / rhythm; every episode must pay a new price
     for the new scale. Gate: `scripts/verify_series_gate.py` (9 negative cases),
     production queue: `monarch season films/season.json`
+  - `render_backend` (V18.2): device probe, deterministic Cycles configuration, GPU
+    readiness blockers/warnings, and SSIM + tone + speed parity so a fast frame that
+    integrates light differently cannot pass as "the same frame"
 """
 
-__version__ = "18.1.0"
+__version__ = "18.2.0"

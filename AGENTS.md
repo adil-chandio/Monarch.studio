@@ -1,8 +1,8 @@
-# Monarch Studio — V18.1 "Autonomous Ultra Monarch" Cinema Constitution (`AGENTS.md`)
+# Monarch Studio — V18.2 "Autonomous Ultra Monarch" Cinema Constitution (`AGENTS.md`)
 
 > **MANDATORY ENTRY POINT FOR EVERY AGENT SESSION**
 > Whenever a new chat session connects to `adil-chandio/Monarch.studio`, read this file FIRST — before planning, coding, or rendering any video or 3D visual deliverable.
-> **The `V18.1` (`18.1.0`) Headless Blender `4.5 LTS` (`CYCLES` + `OpenImageDenoise` + 3D Shutter Motion Blur + Linear Optical Halation + Velvet ASMR Binaural Audio + Clean-Screen Karaoke-Spring Kinetic Typography) benchmark is the non-negotiable quality floor.**
+> **The `V18.2` (`18.2.0`) Headless Blender `4.5 LTS` (`CYCLES` + `OpenImageDenoise` + 3D Shutter Motion Blur + Linear Optical Halation + Velvet ASMR Binaural Audio + Clean-Screen Karaoke-Spring Kinetic Typography) benchmark is the non-negotiable quality floor.**
 > Never regress below `benchmarks/v17.1_full_film_golden/`, `benchmarks/v17_ultra_golden/`, or `benchmarks/v16_golden/`.
 
 ---
@@ -95,7 +95,7 @@ Then run the **repository self-audit** — `12` checks that catch a silently deg
 
 ## 3. Repository Architecture, V17.1 SDK & Modular Skillset
 
-Use the reusable V18.1 SDK (`18.1.0`) in `sdk/monarch_blender_v16/` and read the relevant playbook in `skills/` for each stage:
+Use the reusable V18.2 SDK (`18.2.0`) in `sdk/monarch_blender_v16/` and read the relevant playbook in `skills/` for each stage:
 
 **Every film is described by one file: `films/<film>.json`.** Shot registry, frame math, VO lines, gates and the deliverable hash all live there — never duplicated across scripts. Start with `scripts/validate_film.py --new`.
 
@@ -104,6 +104,7 @@ Use the reusable V18.1 SDK (`18.1.0`) in `sdk/monarch_blender_v16/` and read the
 | **0. V17 Ultra Choreography, Physics & Binaural SFX** | `skills/07-autonomous-ultra-monarch/SKILL.md` | `cinema_camera_rig.py`, `biomech_physics.py`, `eargasm_sfx_engine.py`, `retention_compositor.py` |
 | **0c. Delivery kit (thumbnails, metadata, shorts, manifest)** | `skills/06-compositing-forensic-qa-and-drive/SKILL.md` | `scripts/make_deliverables.py` · `monarch ship` |
 | **0d. Anti-clone** | `skills/10-series-arc-and-season-planning/SKILL.md` | `scripts/verify_anti_clone.py` + `films/fingerprints.json` |
+| **0f. GPU parity & readiness** | `skills/08-full-length-four-act-production/SKILL.md` | `render_backend.py` + `scripts/verify_gpu_parity.py` |
 | **0e. Season arc (multi-film)** | `skills/10-series-arc-and-season-planning/SKILL.md` | `films/season.json` + `scripts/verify_series_gate.py` · `monarch season` |
 | **1. Script, Beats & Voice Lock** | `skills/01-director-plan-and-voice-lock/SKILL.md` | `add_voice` -> `generate_speech` -> `eargasm_sfx_engine.py` (`-14 LUFS`, `-1.0 dBTP`) |
 | **2. Organic SDF & glTF Prep** | `skills/02-organic-sdf-and-asset-prep/SKILL.md` | `sculpt_sdf.py` & `gltf_sanitizer.py` |
@@ -119,6 +120,38 @@ Working end-to-end reference projects:
 - **V17.1 Full Film (`76.60s`, `2,298` frames, 4 acts):** `projects/planthopper-gears-v17-ultra-pilot/` (Drive master: `1HO8db6oOkBA9PtM249_d1PAbFAD98C1M`)
 - **V17 Ultra Director's Cut Pilot (`552` frames):** same project folder (Drive master: `1nyRnk--3BJaqY03nf4Mo3Rdb8cC87HS8`)
 - **V16 Baseline Cinema Pilot:** `projects/planthopper-gears-v16-pilot/` (Drive master: `1TJNxXKKw8f7y5ybNMj6Rgm32YZzxoGy2`)
+
+---
+
+## 3b. V18 Production Laws (contact, aspect, originality, series, GPU)
+
+These are the rules that turned "looks great" into "provable". Each one has a gate; every
+gate has a negative control that has been seen to fail.
+
+1. **Feet are planted in the world (`leg_ik.py`, `18.0.0`):**
+   - Any weight-bearing shot is solved with `bake_leg_curves(mode="world_locked")`: the plant is frozen in **world** space and the body moves over it.
+   - `scripts/verify_ik_gate.py` enforces plant drift `< 0.05 mm`, zero reach violations, zero knee inversions — and asserts the classic bug (`mode="rig_locked"`) still skates a **visible** `1.193 mm`. Measured: `0.000 mm` drift, `0` violations, `0` inversions.
+   - A knee that bends backwards is a hard fail; the pole vector rules it out by construction.
+
+2. **One render, every platform (`multi_aspect.py`, `18.0.0`):**
+   - Derived masters come from `reframe_image()` with the subject found by detail energy — never a blind centre crop. Gate: exact aspect (one even-pixel step), subject inside the safe area, **zero upscaling**.
+   - `grade_aspect_fit()` says "render this shot wider instead" when retention is `< 50%`. Control: subject-aware crop keeps `100%` of energy, blind crop `0%`.
+
+3. **Films must not clone each other (`verify_anti_clone.py`, `18.0.0`):**
+   - Fingerprint from `film.json` (world, palette, instruments, sound, rhythm, optics, delivery) vs `films/fingerprints.json`; ship at `>= 65%` divergence. Self-test: identical `0%` (must fail), unrelated `81%` (must pass).
+
+4. **A season is an argument, not a franchise (`series.py`, `18.1.0`):**
+   - Multi-film work is planned in `films/season.json`: one shared identity and **one** escalating quantity, `>= min_step` per episode, every episode paying a **new** cost.
+   - `scripts/verify_series_gate.py` also enforces distinct `one_image`s (`> 45%` word overlap fails), a motif that mutates every episode **and returns in the finale**, and `>= 25%` sibling divergence. `9/9` negative cases must be caught.
+   - `monarch season films/season.json` prints the queue and the next episode to build. Build that one, in order.
+
+5. **A GPU must prove it renders the same picture (`render_backend.py`, `18.2.0`):**
+   - `gpu readiness` (runs anywhere) and `gpu parity` (needs a GPU) are different questions. No GPU in the room → the tool prints `UNVERIFIED` and exits `0`; it never claims a pass.
+   - **Measured at `8 spp`:** a render with the key light at `80%` scores SSIM `0.9955` — above the `0.985` bar. SSIM alone would ship it; the tone bars (`mean_delta <= 0.010`) catch it at `0.0207`. Never gate device parity on SSIM alone.
+   - Re-seeded renders legitimately score `~0.996` and must pass. `--real-check` renders all three cases and asserts both directions.
+
+6. **Resumable by construction (`monarch`):**
+   - `monarch render <film>` scans every build dir, computes contiguous gaps per shot, and renders only those (dry-run unless `--execute`). `monarch status` reports `rendered/total` and ETA from the measured `s/frame`.
 
 ---
 
@@ -146,12 +179,12 @@ Working end-to-end reference projects:
    - Keep intermediate frame sequences in `/tmp/` and always run `.venv/bin/python3 scripts/verify_v16_gate.py <output.mp4> --scripts <compositor.py>` AND inspect decoded MP4 frames via `read_file` before calling `present_file` or uploading to Google Drive.
 7. **Batch Sizing (never get killed by the bash timeout):**
    - Size each render call so `frames x avg_s_per_frame <= ~1,500 s`, keep the BVH alive across shots with `--shots S10,S11`, and verify the PNG count after every batch. Full numbers: `benchmarks/PRODUCTION_LEDGER.md`.
-13. **Assets live in the repository, never in `/tmp` (`assets/`, `asset_paths.py`):**
+8. **Assets live in the repository, never in `/tmp` (`assets/`, `asset_paths.py`):**
    - HDRIs, tiling textures, and locked narration stems are vendored in `assets/` (Poly Haven **CC0** + session VO). `ASSET_DIR` resolves through `monarch_blender_v16.asset_paths` (`$MONARCH_ASSETS` -> `<repo>/assets` -> legacy `/tmp/v16_assets`).
    - `setup_hdri_ibl` now **raises** on a missing HDRI (`allow_missing=False`). A silent fallback renders a flat grey world — the most expensive bug in this repo, because the frames look merely "cheap" and nothing reports an error.
    - Never commit code that points at `/tmp` for an **asset** (build/frame caches in `/tmp` are correct and expected). `scripts/audit_repo.py` fails the build if you do.
 
-9b. **Shot-Registry Contiguity:**
+9. **Shot-Registry Contiguity:**
    - `ACTS2TO4_SPECS` frame ranges must be exactly contiguous (`start == prev_end + 1`). One gap = one dropped frame = a visible stutter in the master.
 
 ---

@@ -33,7 +33,7 @@
 | **P3** Anti-clone enforcement | `verify_anti_clone.py` + `films/fingerprints.json` | identical film `0%` (fails), unrelated `81%` (passes); `65%` threshold ✅ | ✅ `18.0.0` |
 | **P4** Delivery automation | `make_deliverables.py` + `monarch ship` | 3 thumbnails (frames `435`, `1620`, `2040`), 4 chapters, 3 shorts specs, 6 hashed artifacts ✅ | ✅ `18.0.0` |
 | **P5** Series engine | `series.py` + `films/season.json` — shared identity, one escalating axis, motif that mutates and returns | `verify_series_gate.py`: `9/9` negative cases caught; 6-episode season escalates `5.0` orders, siblings diverge `30–53%` ✅ | ✅ `18.1.0` |
-| **P6** GPU acceleration | optional CUDA/Cycles path keeping deterministic scenes | identical output within SSIM `0.99`, `>= 5x` faster | ⏳ next |
+| **P6** GPU parity | `render_backend.py` — readiness blockers + SSIM **+ tone + speed** parity | readiness blocked on non-OIDN denoiser; `--real-check` proves 20% light error fails on tone while SSIM passes ✅ · GPU parity itself **unverified** (no GPU here) | ✅ `18.2.0` (harness) |
 | **P7** Distribution | YouTube/Shorts metadata + thumbnail A/B kit + Drive package | one command produces the upload package | ⏳ next |
 
 ---

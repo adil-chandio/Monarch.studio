@@ -3,6 +3,22 @@
 All versions are the `sdk/monarch_blender_v16.__version__` value. Every entry below
 changed how a *future session* behaves, not just what a video looked like.
 
+## `18.2.0` — P6: GPU readiness & parity
+
+**Added**
+- `sdk/monarch_blender_v16/render_backend.py` — `probe()` (what devices this build actually sees), `configure()` (deterministic Cycles: fixed seed, adaptive sampling off, persistent data), `readiness()` (blockers vs warnings), `parity()` (SSIM **+ tone + speed**), `tone_delta()`.
+- `scripts/verify_gpu_parity.py` — `--probe` (honest `UNVERIFIED` without a GPU), `--film` (readiness), `--pair` (SSIM/tone/speed), `--real-check` (four real Cycles renders), `--self-test`.
+- Audit grew to **`26` checks**.
+
+**Measured (real Cycles+OIDN renders, CPU, `8 spp`, `320x568`)**
+- same seed → SSIM `1.0000`, `mean_delta 0.00000`
+- re-seeded → SSIM `0.9962`, `mean_delta 0.00130` → **passes** (legitimate noise floor)
+- key light at `80%` → SSIM `0.9955` (**above** the `0.985` bar), `mean_delta 0.02068` → **fails on tone only**
+
+The third row is the reason parity is not SSIM-only: a device that integrates light `20%` off would have passed a structure-only gate.
+
+**Honest status:** this sandbox has **no GPU** (`devices: OPTIX [] / CUDA [] / HIP [] / ONEAPI [] / METAL []`). Readiness is verified; GPU parity is **unproven** until `--pair` is run on hardware.
+
 ## `18.1.0` — P5: series engine
 
 **Added**

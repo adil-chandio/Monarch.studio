@@ -232,6 +232,7 @@ def cmd_gates(_args):
         ("aspect gate", [PY, "scripts/verify_multi_aspect_gate.py"]),
         ("anti-clone self-test", [PY, "scripts/verify_anti_clone.py", "--self-test"]),
         ("series gate self-test", [PY, "scripts/verify_series_gate.py", "--self-test"]),
+        ("gpu parity self-test", [PY, "scripts/verify_gpu_parity.py", "--self-test"]),
     ]
     failed = []
     for label, cmd in steps:
