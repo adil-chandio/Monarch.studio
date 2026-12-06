@@ -177,7 +177,7 @@
       "stock_whoosh_transitions",
       "ambient_pad_bed"
     ],
-    "silence_at_sec": 470.0
+    "silence_at_sec": 520.0
   },
   "acts": [
     {
@@ -195,18 +195,18 @@
     {
       "act": "III",
       "start": 5520,
-      "end": 10799,
+      "end": 10319,
       "job": "Act 3"
     },
     {
       "act": "IV",
-      "start": 10800,
-      "end": 13439,
+      "start": 10320,
+      "end": 12959,
       "job": "Act 4"
     },
     {
       "act": "V",
-      "start": 13440,
+      "start": 12960,
       "end": 14879,
       "job": "Act 5"
     }

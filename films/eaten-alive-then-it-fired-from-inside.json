@@ -31,7 +31,9 @@
   "build": {
     "frames_3d": "/tmp/eaten-alive-then-it-fired-from-inside/frames_3d",
     "frames_1080p": "/tmp/eaten-alive-then-it-fired-from-inside/frames_1080p",
-    "lookdev": "/tmp/eaten-alive-then-it-fired-from-inside/lookdev"
+    "lookdev": "/tmp/eaten-alive-then-it-fired-from-inside/lookdev",
+    "master_wav": "/tmp/bombardier_build/master.wav",
+    "audio_builder": "projects/bombardier-beetle/build_bombardier_audio.py"
   },
   "acts": [
     {
@@ -85,43 +87,43 @@
         "S33_METRIUS",
         "S34_FOAMCLOSE",
         "S35_SELECTION",
-        "S36_PATHWAY",
-        "S37_RUNGONE",
-        "S38_RUNGTWO",
-        "S39_RUNGTHREE",
-        "S40_RUNGFOUR",
-        "S41_SEQUENCEUNKNOWN",
-        "S42_LADDER",
-        "S43_GENOMICS",
-        "S44_HONESTLABEL",
-        "S45_DEADCLAIM"
+        "S36_RUNGONE",
+        "S37_RUNGTWO",
+        "S38_RUNGTHREE",
+        "S39_RUNGFOUR",
+        "S40_SEQUENCEUNKNOWN",
+        "S41_GENOMICS",
+        "S42_HONESTLABEL",
+        "S43_DEADCLAIM"
       ]
     },
     {
       "id": "IV",
       "title": "Act 4",
       "shots": [
-        "S46_KOBE",
-        "S47_EXPERIMENT",
-        "S48_POPHEARD",
-        "S49_CLOCK",
-        "S50_VOMIT",
-        "S51_ALIVE",
-        "S52_WEEKS",
-        "S53_RECORD",
-        "S54_CONTROL",
-        "S55_PLAN"
+        "S44_KOBE",
+        "S45_EXPERIMENT",
+        "S46_POPHEARD",
+        "S47_CLOCK",
+        "S48_VOMIT",
+        "S49_ALIVE",
+        "S50_WEEKS",
+        "S51_RECORD",
+        "S52_CONTROL",
+        "S53_PLAN"
       ]
     },
     {
       "id": "V",
       "title": "Act 5",
       "shots": [
-        "S56_WHYPULSE",
-        "S57_COOLING",
-        "S58_RHYTHMSAFETY",
-        "S59_ENGINEERS",
-        "S60_ARMORY",
+        "S54_WHYPULSE",
+        "S55_COOLING",
+        "S56_RHYTHMSAFETY",
+        "S57_ENGINEERS",
+        "S58_ARMORY",
+        "S59_ENGINEERINGTWO",
+        "S60_BLUEPRINTCLOSE",
         "S61_NEXTHOOK"
       ]
     }
@@ -407,203 +409,203 @@
       "shutter": 0.22,
       "spp": 6
     },
-    "S36_PATHWAY": {
+    "S36_RUNGONE": {
       "start": 8400,
       "end": 8639,
-      "engine": "bombardier",
-      "scene": "pathway-diagram",
-      "shutter": 0.22,
-      "spp": 6
-    },
-    "S37_RUNGONE": {
-      "start": 8640,
-      "end": 8879,
       "engine": "bombardier",
       "scene": "gland-wall",
       "shutter": 0.22,
       "spp": 6
     },
-    "S38_RUNGTWO": {
-      "start": 8880,
-      "end": 9119,
+    "S37_RUNGTWO": {
+      "start": 8640,
+      "end": 8879,
       "engine": "bombardier",
       "scene": "hotter-mix",
       "shutter": 0.22,
       "spp": 6
     },
-    "S39_RUNGTHREE": {
-      "start": 9120,
-      "end": 9359,
+    "S38_RUNGTHREE": {
+      "start": 8880,
+      "end": 9119,
       "engine": "bombardier",
       "scene": "chamber-cuticle",
       "shutter": 0.22,
       "spp": 6
     },
-    "S40_RUNGFOUR": {
-      "start": 9360,
-      "end": 9599,
+    "S39_RUNGFOUR": {
+      "start": 9120,
+      "end": 9359,
       "engine": "bombardier",
       "scene": "valve-and-aim",
       "shutter": 0.22,
       "spp": 6
     },
-    "S41_SEQUENCEUNKNOWN": {
-      "start": 9600,
-      "end": 9839,
+    "S40_SEQUENCEUNKNOWN": {
+      "start": 9360,
+      "end": 9599,
       "engine": "bombardier",
       "scene": "missing-rungs",
       "shutter": 0.22,
       "spp": 6
     },
-    "S42_LADDER": {
-      "start": 9840,
-      "end": 10079,
-      "engine": "bombardier",
-      "scene": "ladder-graphic",
-      "shutter": 0.22,
-      "spp": 6
-    },
-    "S43_GENOMICS": {
-      "start": 10080,
-      "end": 10319,
+    "S41_GENOMICS": {
+      "start": 9600,
+      "end": 9839,
       "engine": "bombardier",
       "scene": "gene-map",
       "shutter": 0.22,
       "spp": 6
     },
-    "S44_HONESTLABEL": {
-      "start": 10320,
-      "end": 10559,
+    "S42_HONESTLABEL": {
+      "start": 9840,
+      "end": 10079,
       "engine": "bombardier",
       "scene": "label-card",
       "shutter": 0.22,
       "spp": 6
     },
-    "S45_DEADCLAIM": {
-      "start": 10560,
-      "end": 10799,
+    "S43_DEADCLAIM": {
+      "start": 10080,
+      "end": 10319,
       "engine": "bombardier",
       "scene": "claim-card-broken",
       "shutter": 0.22,
       "spp": 6
     },
-    "S46_KOBE": {
-      "start": 10800,
-      "end": 11063,
+    "S44_KOBE": {
+      "start": 10320,
+      "end": 10583,
       "engine": "bombardier",
       "scene": "kobe-lab",
       "shutter": 0.22,
       "spp": 6
     },
-    "S47_EXPERIMENT": {
-      "start": 11064,
-      "end": 11327,
+    "S45_EXPERIMENT": {
+      "start": 10584,
+      "end": 10847,
       "engine": "bombardier",
       "scene": "feeding-tray",
       "shutter": 0.22,
       "spp": 6
     },
-    "S48_POPHEARD": {
-      "start": 11328,
-      "end": 11591,
+    "S46_POPHEARD": {
+      "start": 10848,
+      "end": 11111,
       "engine": "bombardier",
       "scene": "toad-recoil",
       "shutter": 0.22,
       "spp": 6
     },
-    "S49_CLOCK": {
-      "start": 11592,
-      "end": 11855,
+    "S47_CLOCK": {
+      "start": 11112,
+      "end": 11375,
       "engine": "bombardier",
       "scene": "clock-timelapse",
       "shutter": 0.22,
       "spp": 6
     },
-    "S50_VOMIT": {
-      "start": 11856,
-      "end": 12119,
+    "S48_VOMIT": {
+      "start": 11376,
+      "end": 11639,
       "engine": "bombardier",
       "scene": "stomach-evert",
       "shutter": 0.22,
       "spp": 6
     },
-    "S51_ALIVE": {
-      "start": 12120,
-      "end": 12383,
+    "S49_ALIVE": {
+      "start": 11640,
+      "end": 11903,
       "engine": "bombardier",
       "scene": "beetle-mucus",
       "shutter": 0.22,
       "spp": 6
     },
-    "S52_WEEKS": {
-      "start": 12384,
-      "end": 12647,
+    "S50_WEEKS": {
+      "start": 11904,
+      "end": 12167,
       "engine": "bombardier",
       "scene": "counter-two-weeks",
       "shutter": 0.22,
       "spp": 6
     },
-    "S53_RECORD": {
-      "start": 12648,
-      "end": 12911,
+    "S51_RECORD": {
+      "start": 12168,
+      "end": 12431,
       "engine": "bombardier",
       "scene": "counter-562",
       "shutter": 0.22,
       "spp": 6
     },
-    "S54_CONTROL": {
-      "start": 12912,
-      "end": 13175,
+    "S52_CONTROL": {
+      "start": 12432,
+      "end": 12695,
       "engine": "bombardier",
       "scene": "empty-beetle",
       "shutter": 0.22,
       "spp": 6
     },
-    "S55_PLAN": {
-      "start": 13176,
-      "end": 13439,
+    "S53_PLAN": {
+      "start": 12696,
+      "end": 12959,
       "engine": "bombardier",
       "scene": "beetle-walk-away",
       "shutter": 0.22,
       "spp": 6
     },
-    "S56_WHYPULSE": {
-      "start": 13440,
-      "end": 13679,
+    "S54_WHYPULSE": {
+      "start": 12960,
+      "end": 13199,
       "engine": "bombardier",
       "scene": "single-bang-vs-train",
       "shutter": 0.22,
       "spp": 6
     },
-    "S57_COOLING": {
-      "start": 13680,
-      "end": 13919,
+    "S55_COOLING": {
+      "start": 13200,
+      "end": 13439,
       "engine": "bombardier",
       "scene": "cooling-between-pulses",
       "shutter": 0.22,
       "spp": 6
     },
-    "S58_RHYTHMSAFETY": {
-      "start": 13920,
-      "end": 14159,
+    "S56_RHYTHMSAFETY": {
+      "start": 13440,
+      "end": 13679,
       "engine": "bombardier",
       "scene": "rhythm-diagram",
       "shutter": 0.22,
       "spp": 6
     },
-    "S59_ENGINEERS": {
-      "start": 14160,
-      "end": 14399,
+    "S57_ENGINEERS": {
+      "start": 13680,
+      "end": 13919,
       "engine": "bombardier",
       "scene": "injector-blueprint",
       "shutter": 0.22,
       "spp": 6
     },
-    "S60_ARMORY": {
+    "S58_ARMORY": {
+      "start": 13920,
+      "end": 14159,
+      "engine": "bombardier",
+      "scene": "blueprints-wall",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S59_ENGINEERINGTWO": {
+      "start": 14160,
+      "end": 14399,
+      "engine": "bombardier",
+      "scene": "drug-capsule",
+      "shutter": 0.22,
+      "spp": 6
+    },
+    "S60_BLUEPRINTCLOSE": {
       "start": 14400,
       "end": 14639,
       "engine": "bombardier",
-      "scene": "blueprints-wall",
+      "scene": "blueprint-to-beetle",
       "shutter": 0.22,
       "spp": 6
     },
@@ -622,9 +624,52 @@
     "max_true_peak_dbtp": -1.0,
     "master_ceiling_dbtp": -1.5,
     "sample_rate": 48000,
-    "vo_dir": "assets/vo/eaten-alive-then-it-fired-from-inside",
-    "vo_lines": [],
-    "silence_at_sec": 470.0
+    "vo_dir": "assets/vo/bombardier",
+    "vo_lines": [
+      {
+        "file": "act1_hook.mp3",
+        "start_sec": 0.8,
+        "end_sec": 41.64,
+        "act": "I"
+      },
+      {
+        "file": "act2a_weapon.mp3",
+        "start_sec": 50.8,
+        "end_sec": 118.12,
+        "act": "II"
+      },
+      {
+        "file": "act2b_pulses.mp3",
+        "start_sec": 119.32,
+        "end_sec": 164.92,
+        "act": "II"
+      },
+      {
+        "file": "act3a_argument.mp3",
+        "start_sec": 230.8,
+        "end_sec": 309.08,
+        "act": "III"
+      },
+      {
+        "file": "act3b_metrius.mp3",
+        "start_sec": 310.28,
+        "end_sec": 382.48,
+        "act": "III"
+      },
+      {
+        "file": "act4_escape.mp3",
+        "start_sec": 430.8,
+        "end_sec": 506.44,
+        "act": "IV"
+      },
+      {
+        "file": "act5_outro.mp3",
+        "start_sec": 540.8,
+        "end_sec": 609.56,
+        "act": "V"
+      }
+    ],
+    "silence_at_sec": 520.0
   },
   "typography": {
     "mode": "karaoke-spring-clean-screen",

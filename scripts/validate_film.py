@@ -149,9 +149,29 @@ def validate(film):
     vo_dir = audio.get("vo_dir")
     if vo_dir:
         root = REPO / vo_dir
-        missing_vo = [v for v in (audio.get("vo_lines") or []) if not (root / v).exists()]
+        # a VO line is either a stem name or {file, start_sec, end_sec} — the second
+        # form is what the mix and the captions actually need, so it is supported
+        lines = audio.get("vo_lines") or []
+        missing_vo, bad_time, last_end = [], [], -1.0
+        for v in lines:
+            name = v.get("file") if isinstance(v, dict) else v
+            if not isinstance(name, str) or not (root / name).exists():
+                missing_vo.append(name if isinstance(name, str) else repr(v))
+                continue
+            if isinstance(v, dict):
+                a, b = v.get("start_sec"), v.get("end_sec")
+                if not isinstance(a, (int, float)) or not isinstance(b, (int, float)) or b <= a:
+                    bad_time.append(name)
+                elif a < last_end - 0.001:
+                    bad_time.append(f"{name} overlaps the previous line")
+                else:
+                    last_end = b
+                if isinstance(b, (int, float)) and b > float(film.get("duration_sec") or 0):
+                    errors.append(f"VO line '{name}' ends at {b}s, past the film")
         if missing_vo:
             errors.append(f"VO stems missing in {vo_dir}: {missing_vo}")
+        if bad_time:
+            errors.append(f"VO timeline invalid: {bad_time}")
 
     # typography
     typ = film.get("typography") or {}

@@ -21,7 +21,7 @@ ENGINE_PATH: projects/bombardier-beetle/blender_bombardier_engine.py
 LOGLINE: A beetle that keeps a boiling pulse-jet in its abdomen, survives a toad's stomach for up to 562 days, and makes engineers copy its rhythm.
 PACE: 125
 ANSWER_AT: 490
-SILENCE_AT: 470
+SILENCE_AT: 520
 QUESTION: The toad just swallowed it whole — so how is this beetle still alive?
 PREMISE: A weapon that explodes inside an animal should kill the animal that carries it.
 SAME_PROP: yes
@@ -106,13 +106,11 @@ BEAT: ground_beetles | 10.0 | stink_sac | Ground beetles already store quinone s
 BEAT: metrius | 10.0 | metrius_foam | Meet Metrius: the same glands, no turret, no pressure vessel, and it foams instead of firing.
 BEAT: foam_close | 10.0 | foam_on_leaf | A hot foam oozing out of an abdomen is a weapon that works without a cannon.
 BEAT: selection | 10.0 | beetle_vs_beetle | A hotter spray irritates a predator more than a cold one, so every rung pays for itself.
-BEAT: pathway | 10.0 | pathway_diagram | The pathway exists on paper, drawn step by step and labelled hypothetical by the people who drew it.
 BEAT: rung_one | 10.0 | gland_wall | Rung one: a gland that stores a repellent, which is a plain beetle's ordinary equipment.
 BEAT: rung_two | 10.0 | hotter_mix | Rung two: a mix that reacts hotter, and hurts more coming out.
 BEAT: rung_three | 10.0 | chamber_cuticle | Rung three: a chamber whose cuticle survives the heat it makes.
 BEAT: rung_four | 10.0 | valve_and_aim | Rung four: a valve that keeps the pressure in, and an abdomen that can aim it.
 BEAT: sequence_unknown | 10.0 | missing_rungs | What is missing is the order of the rungs, not the possibility of the ladder.
-BEAT: ladder | 10.0 | ladder_graphic | From there the steps are plausible: hotter reactions, tougher chambers, a valve, a turret, each useful alone.
 BEAT: genomics | 10.0 | gene_map | The gene map shows adaptive change in peroxidase genes, and both key chemicals built from one safe precursor.
 BEAT: honest_label | 10.0 | label_card | The honest label: the exact historical sequence is still unproven in its details.
 BEAT: dead_claim | 10.0 | claim_card_broken | What died is the word impossible: the chemistry was wrong, the intermediates are alive, the parts had jobs.
@@ -135,4 +133,6 @@ BEAT: cooling | 10.0 | cooling_between_pulses | Fresh fuel arriving between puls
 BEAT: rhythm_safety | 10.0 | rhythm_diagram | The rhythm is not a limitation. The rhythm is the safety system.
 BEAT: engineers | 10.0 | injector_blueprint | Engineers now copy it: pulse injectors, micro-detonation extinguishers, burst drug delivery.
 BEAT: armory | 10.0 | blueprints_wall | Cannon, loader, valve, turret, escape plan: nature did not build a gun, it built the armory.
+BEAT: engineering_two | 10.0 | drug_capsule | The third copy is medical: a capsule that releases in bursts instead of dissolving at one rate.
+BEAT: blueprint_close | 10.0 | blueprint_to_beetle | The blueprint collapses back into a beetle standing on a wet leaf in the dark.
 BEAT: next_hook | 10.0 | end_card | Next: the only animal louder than a gunshot, and the story is real.
