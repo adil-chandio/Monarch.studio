@@ -366,6 +366,18 @@ def check_trapjaw_latch_physics():
     add("trapjaw latch reproduces the strike", res.returncode == 0, verdict[:90])
 
 
+def check_script_compiler():
+    res = run([sys.executable, "scripts/script_to_film.py", "--self-test"])
+    add("script compiler blocks what it claims", res.returncode == 0,
+        (res.stdout or "").strip().splitlines()[-1] if res.stdout else "no output")
+    film = REPO / "projects" / "script-compiler" / "example-vft.mst"
+    if film.exists():
+        res = run([sys.executable, "scripts/script_to_film.py", str(film)])
+        out = (res.stdout or "").strip().splitlines()
+        verdict = next((l for l in out if l.startswith("level gate:")), "no gate line")
+        add("example .mst compiles to a level plan", res.returncode == 0, verdict[:90])
+
+
 def check_pilot_master_frames():
     mp4 = REPO / "media" / "trapjaw-latch-pilot.mp4"
     if not mp4.exists():
@@ -426,7 +438,7 @@ def main():
         check_deliverables_exist, check_series_gate, check_season_valid,
         check_gpu_parity_gate, check_gpu_readiness,
         check_episode_plan, check_season_film_validates, check_trapjaw_latch_physics,
-        check_pilot_master_frames,
+        check_pilot_master_frames, check_script_compiler,
         check_distribution_gate, check_distribution_package,
     ]
     for fn in checks:

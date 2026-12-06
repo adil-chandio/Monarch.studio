@@ -8,6 +8,7 @@ Monarch CLI — one entry point for a film described by `film.json`.
   .venv/bin/python3 scripts/monarch.py render   films/planthopper-gears-v17.json --shots S10,S11
   .venv/bin/python3 scripts/monarch.py render   films/planthopper-gears-v17.json --execute
   .venv/bin/python3 scripts/monarch.py verify   media/film.mp4 --film films/planthopper-gears-v17.json
+  .venv/bin/python3 scripts/monarch.py script   my-script.mst --write   # .mst -> plan + film
   .venv/bin/python3 scripts/monarch.py season   films/season.json          # series gate + build queue
   .venv/bin/python3 scripts/monarch.py package  films/film.json --mp4 x.mp4  # upload package + platform gate
   .venv/bin/python3 scripts/monarch.py gates                              # all gate self-tests
@@ -285,6 +286,12 @@ def main():
     p.add_argument("--mp4", default=None)
     p.add_argument("--out", default="dist")
 
+    p = sub.add_parser("script", help="compile a .mst script into plan.json + film.json")
+    p.add_argument("script", help="path to the .mst script")
+    p.add_argument("--write", action="store_true", help="emit the files (default: lint only)")
+    p.add_argument("--out-dir", default="films")
+    p.add_argument("--fit", action="store_true", help="rescale beats to DURATION")
+
     p = sub.add_parser("season", help="verify a season plan and print the build queue")
     p.add_argument("season", nargs="?", default="films/season.json")
 
@@ -303,6 +310,13 @@ def main():
         return cmd_verify(args)
     if args.cmd == "package":
         return cmd_package(args)
+    if args.cmd == "script":
+        cmd = [PY, "scripts/script_to_film.py", args.script]
+        if args.write:
+            cmd += ["--write", "--out-dir", args.out_dir]
+        if args.fit:
+            cmd.append("--fit")
+        return subprocess.run(cmd, cwd=REPO).returncode
     if args.cmd == "season":
         return cmd_season(args)
     if args.cmd == "ship":
