@@ -1,8 +1,8 @@
-# Monarch Studio — V17.3 "Autonomous Ultra Monarch" Cinema Constitution (`AGENTS.md`)
+# Monarch Studio — V17.4 "Autonomous Ultra Monarch" Cinema Constitution (`AGENTS.md`)
 
 > **MANDATORY ENTRY POINT FOR EVERY AGENT SESSION**
 > Whenever a new chat session connects to `adil-chandio/Monarch.studio`, read this file FIRST — before planning, coding, or rendering any video or 3D visual deliverable.
-> **The `V17.3` (`17.3.0`) Headless Blender `4.5 LTS` (`CYCLES` + `OpenImageDenoise` + 3D Shutter Motion Blur + Linear Optical Halation + Velvet ASMR Binaural Audio + Clean-Screen Karaoke-Spring Kinetic Typography) benchmark is the non-negotiable quality floor.**
+> **The `V17.4` (`17.4.0`) Headless Blender `4.5 LTS` (`CYCLES` + `OpenImageDenoise` + 3D Shutter Motion Blur + Linear Optical Halation + Velvet ASMR Binaural Audio + Clean-Screen Karaoke-Spring Kinetic Typography) benchmark is the non-negotiable quality floor.**
 > Never regress below `benchmarks/v17.1_full_film_golden/`, `benchmarks/v17_ultra_golden/`, or `benchmarks/v16_golden/`.
 
 ---
@@ -95,7 +95,9 @@ Then run the **repository self-audit** — `12` checks that catch a silently deg
 
 ## 3. Repository Architecture, V17.1 SDK & Modular Skillset
 
-Use the reusable V17.3 SDK (`17.3.0`) in `sdk/monarch_blender_v16/` and read the relevant playbook in `skills/` for each stage:
+Use the reusable V17.4 SDK (`17.4.0`) in `sdk/monarch_blender_v16/` and read the relevant playbook in `skills/` for each stage:
+
+**Every film is described by one file: `films/<film>.json`.** Shot registry, frame math, VO lines, gates and the deliverable hash all live there — never duplicated across scripts. Start with `scripts/validate_film.py --new`.
 
 | Stage | Skill Playbook | Reusable SDK Module / Tool |
 | :--- | :--- | :--- |
@@ -146,7 +148,7 @@ Working end-to-end reference projects:
    - `setup_hdri_ibl` now **raises** on a missing HDRI (`allow_missing=False`). A silent fallback renders a flat grey world — the most expensive bug in this repo, because the frames look merely "cheap" and nothing reports an error.
    - Never commit code that points at `/tmp` for an **asset** (build/frame caches in `/tmp` are correct and expected). `scripts/audit_repo.py` fails the build if you do.
 
-9. **Shot-Registry Contiguity:**
+9b. **Shot-Registry Contiguity:**
    - `ACTS2TO4_SPECS` frame ranges must be exactly contiguous (`start == prev_end + 1`). One gap = one dropped frame = a visible stutter in the master.
 
 ---
@@ -158,7 +160,7 @@ Working end-to-end reference projects:
 2b. **Frame gate:** `.venv/bin/python3 scripts/verify_frames.py <frames_dir>` (or `--from-mp4 <mp4>`) — contiguity, `<= 3.0 s` static hold, zero duplicate frames.
 2c. **Audio gate on the SHIPPED file:** `.venv/bin/python3 scripts/verify_audio_gate.py --from-mp4 <mp4>` — the AAC is what the client downloads, and it is not bit-identical to the WAV.
 2d. **Ceiling headroom:** master the WAV to `-1.5 dBTP` so AAC/streaming encoding lands at `<= -1.0 dBTP` (V17.1 measured `-0.99` WAV -> `-1.00` AAC, i.e. exactly on the limit).
-3. **Vision audit:** `read_file` at least `6` decoded frames spanning every act, plus the loop boundary pair (`frame_2297` vs `frame_0000`).
+3. **Vision audit:** `read_file` at least `6` decoded frames spanning every act, plus the loop boundary pair (`frame_2297` vs `frame_0000`). Numeric companion: `verify_visual_gate.py --reference <golden> --candidate <new>` must score SSIM `>= 0.85` (self-test proves the gate separates good from broken: identical `1.000`, degraded `0.574`).
 4. **Google Drive:** `list_connector_tools("google_drive")` -> `upload_file` into the master folder -> `make_public` with `role: reader`, `type: anyone`. Report the file id **and** the view URL.
 5. **Present in-chat:** `present_file` on the local MP4 so the user can watch inline, then give the Drive link in the reply.
 6. **Git:** work only on the current session branch, `git push origin <current branch>`, and update the open PR body via `gh api -X PATCH repos/adil-chandio/Monarch.studio/pulls/<n>` (not `gh pr edit`).
@@ -170,7 +172,7 @@ Working end-to-end reference projects:
 
 - [ ] Env bootstrapped with `scripts/bootstrap_v16_blender.sh`.
 - [ ] Look-dev still per shot rendered **and personally inspected** via `read_file`.
-- [ ] Shot registry contiguous; frame counts on disk match the plan.
+- [ ] `films/<film>.json` validates (`validate_film.py`) and its shot registry is contiguous; frame counts on disk match the plan.
 - [ ] Audio mastered through `BrickwallLimiter` to `-14.0 LUFS` / `<= -1.0 dBTP`; `3–7 kHz` harshness notch applied; VO drift `<= 1.0 ms`.
 - [ ] Zero HUD boxes / subtitle pills; typography is clean-screen word-synced.
 - [ ] Loop boundary verified (if the piece loops).

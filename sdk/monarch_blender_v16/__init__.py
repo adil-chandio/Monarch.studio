@@ -19,4 +19,4 @@ Reusable cinema-grade building blocks for National Geographic / IMAX / Viral 3D 
     Typography (`build_viral_kinetic_cards` + `composite_viral_kinetic_captions`, zero HUD clutter)
 """
 
-__version__ = "17.3.0"
+__version__ = "17.4.0"

@@ -3,6 +3,14 @@
 All versions are the `sdk/monarch_blender_v16.__version__` value. Every entry below
 changed how a *future session* behaves, not just what a video looked like.
 
+## `17.4.0` — Film Compiler Foundations
+
+**Added**
+- `films/<film>.json` — one file per film (shot registry, frame math, VO lines, gates, deliverable hash). Validated by `scripts/validate_film.py`; template with `--new`.
+- `scripts/monarch.py` — `validate`, `status` (rendered vs missing per shot + measured ETA), `render --execute` (**resumable**: scans split `build.frames_3d` directories, renders only contiguous gaps), `verify` (deliverable + shipped AAC + motion in one call), `gates` (all self-tests), `doctor`.
+- `scripts/verify_visual_gate.py` — SSIM against approved golden frames, with a self-test that proves it separates a good render (`1.000`) from a broken one (`0.574`).
+- Audit grew to `17` checks (film validation + visual-gate self-test added).
+
 ## `17.3.0` — Fine-Grained Reproducibility
 
 **Fixed**

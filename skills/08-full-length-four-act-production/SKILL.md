@@ -11,6 +11,18 @@
 
 ---
 
+## 0. Describe The Film In One File (`film.json`) — do this first
+
+1. Start from the template: `.venv/bin/python3 scripts/validate_film.py --new > films/<film>.json`.
+2. Fill in: `fps`, `frames`, `duration_sec`, `resolution`, `acts` -> `shots` (each with `start`, `end`, `engine`, `scene`, `shutter`, `spp`), `audio` (VO lines, `master_ceiling_dbtp: -1.5`, `max_true_peak_dbtp: -1.0`), `typography`, `gates`, `deliverable`.
+3. `build.frames_3d` may be a **list** of directories — split builds (pilot + continuation) are normal and the resume scanner unions them.
+4. Validate until clean: `.venv/bin/python3 scripts/validate_film.py films/<film>.json`
+5. From then on, never hardcode a frame range in a script: read it from the film file. `monarch status` gives rendered-vs-missing per shot with a measured ETA, and `monarch render --execute` renders only the gaps after a crash.
+
+**Why this replaced duplicated constants:** the shot registry used to exist in three places (engine spec, compositor frame count, docs). One of them being stale is invisible until frames are missing at the end of a four-hour render.
+
+---
+
 ## 1. Frame Math First (before a single line of shot code)
 
 1. **Lock the act map as integer frame ranges at `30 fps`.** No floating seconds in shot code — seconds are for narration only.

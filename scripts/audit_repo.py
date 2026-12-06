@@ -258,6 +258,27 @@ def check_audio_gate_bites():
         os.unlink(path)
 
 
+def check_film_validates():
+    film = REPO / "films" / "planthopper-gears-v17.json"
+    if not film.exists():
+        add("reference film.json validates", False, "films/planthopper-gears-v17.json missing")
+        return
+    res = run([sys.executable, str(REPO / "scripts" / "validate_film.py"), str(film)])
+    lines = [l.strip() for l in (res.stdout or "").splitlines() if l.strip() and not set(l.strip()) <= {"-", "="}]
+    add("reference film.json validates", res.returncode == 0, (lines[-1] if lines else "no output")[:90])
+
+
+def check_visual_gate_bites():
+    script = REPO / "scripts" / "verify_visual_gate.py"
+    if not script.exists():
+        add("visual gate: self-test", False, "verify_visual_gate.py missing")
+        return
+    res = run([sys.executable, str(script), "--self-test"])
+    ok = res.returncode == 0
+    add("visual gate: self-test", ok,
+        (res.stdout.strip().splitlines()[-1] if res.stdout else "no output")[:90])
+
+
 def check_tmp_free_imports():
     """A fresh clone must be able to import the SDK without /tmp state."""
     code = ("import sys; sys.path.insert(0, 'sdk');"
@@ -277,6 +298,7 @@ def main():
         check_tmp_asset_dependency, check_fonts, check_glyphs, check_skills_indexed,
         check_tmp_free_imports, check_version_consistency, check_requirements_pinned,
         check_level_gate_bites, check_frame_gate_bites, check_audio_gate_bites,
+        check_film_validates, check_visual_gate_bites,
     ]
     for fn in checks:
         try:
