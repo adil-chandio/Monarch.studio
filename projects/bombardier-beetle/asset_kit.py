@@ -36,7 +36,7 @@ def import_ply(path, name, smooth=True):
 
 # ------------------------------------------------------------------ materials
 def chitin(name="Chitin", dark=(0.030, 0.018, 0.008), light=(0.42, 0.27, 0.070),
-           sss=0.30, coat=0.88, thin_film=385.0):
+           sss=0.30, coat=0.88, thin_film=385.0, margin=None, striae=0.0):
     """Layered cuticle: subsurface, thin-film interference, pointiness darkening.
 
     This is the v17 planthopper shader. A flat principled material cannot make a
@@ -107,7 +107,100 @@ def chitin(name="Chitin", dark=(0.030, 0.018, 0.008), light=(0.42, 0.27, 0.070),
     bump.inputs["Distance"].default_value = 0.004
     links.new(noise.outputs["Fac"], bump.inputs["Height"])
     links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+
+    if striae > 0.0:
+        # Elytra are not smooth: they carry longitudinal striae, and those lines
+        # are what catch a raking light and tell the eye "carapace", not "resin".
+        sepy = nodes.new("ShaderNodeSeparateXYZ")
+        links.new(coord.outputs["Object"], sepy.inputs["Vector"])
+        sy = nodes.new("ShaderNodeMath")
+        sy.operation = "MULTIPLY"
+        sy.inputs[1].default_value = 46.0
+        links.new(sepy.outputs["Y"], sy.inputs[0])
+        sw = nodes.new("ShaderNodeMath")
+        sw.operation = "SINE"
+        links.new(sy.outputs[0], sw.inputs[0])
+        sabs = nodes.new("ShaderNodeMath")
+        sabs.operation = "ABSOLUTE"
+        links.new(sw.outputs[0], sabs.inputs[0])
+        spos = nodes.new("ShaderNodeMath")
+        spos.operation = "POWER"
+        spos.inputs[1].default_value = 26.0
+        links.new(sabs.outputs[0], spos.inputs[0])
+        sscale = nodes.new("ShaderNodeMath")
+        sscale.operation = "MULTIPLY"
+        sscale.inputs[1].default_value = striae
+        links.new(spos.outputs[0], sscale.inputs[0])
+        sb = nodes.new("ShaderNodeBump")
+        sb.inputs["Strength"].default_value = 0.22
+        sb.inputs["Distance"].default_value = 0.012
+        links.new(sscale.outputs[0], sb.inputs["Height"])
+        links.new(bump.outputs["Normal"], sb.inputs["Normal"])
+        links.new(sb.outputs["Normal"], bsdf.inputs["Normal"])
+
+    if margin is not None:
+        # The marginal line is not decoration: on a bombardier it is the one warm
+        # colour on a near-black animal, and it is what the eye locks onto. It is
+        # painted from a per-vertex mask (see margin_attribute) so it follows the
+        # real silhouette instead of a guessed gradient.
+        vc = nodes.new("ShaderNodeVertexColor")
+        vc.layer_name = "margin"
+        rim = nodes.new("ShaderNodeValToRGB")
+        rim.color_ramp.elements[0].position = 0.42
+        rim.color_ramp.elements[0].color = (0, 0, 0, 1)
+        rim.color_ramp.elements[1].position = 0.78
+        rim.color_ramp.elements[1].color = (1, 1, 1, 1)
+        links.new(vc.outputs["Color"], rim.inputs["Fac"])
+
+        mixc = nodes.new("ShaderNodeMix")
+        mixc.data_type = "RGBA"
+        mixc.inputs["Factor"].default_value = 1.0
+        links.new(rim.outputs["Color"], mixc.inputs["Factor"])
+        links.new(ramp.outputs["Color"], mixc.inputs[6])
+        mixc.inputs[7].default_value = (*margin, 1.0)
+        links.new(mixc.outputs[2], bsdf.inputs["Base Color"])
+
+        # the line is smoother and glossier than the ridged elytra around it
+        rmix = nodes.new("ShaderNodeMix")
+        rmix.data_type = "FLOAT"
+        links.new(rim.outputs["Color"], rmix.inputs["Factor"])
+        links.new(rp.outputs["Color"], rmix.inputs[2])
+        rmix.inputs[3].default_value = 0.14
+        links.new(rmix.outputs[0], bsdf.inputs["Roughness"])
+
+        cmix = nodes.new("ShaderNodeMix")
+        cmix.data_type = "FLOAT"
+        links.new(rim.outputs["Color"], cmix.inputs["Factor"])
+        cmix.inputs[2].default_value = coat
+        cmix.inputs[3].default_value = 1.0
+        links.new(cmix.outputs[0], bsdf.inputs["Coat Weight"])
     return mat
+
+
+def margin_attribute(ob, name="margin", rx=(2.62, 3.02), y_range=(-7.4, 0.30)):
+    """Per-vertex mask for the orange marginal line, from the mesh itself.
+
+    A rim is where the surface turns away from the camera, so the test is
+    geometric: lateral-facing normal (|n.z| small), far enough out in X, inside
+    the elytra's Y span, on the upper half. Slight noise keeps it from reading as
+    a decal.
+    """
+    me = ob.data
+    if me.color_attributes.get(name):
+        me.color_attributes.remove(me.color_attributes[name])
+    layer = me.color_attributes.new(name=name, type="FLOAT_COLOR", domain="POINT")
+    for i, v in enumerate(me.vertices):
+        n = v.normal
+        laterality = 1.0 - abs(n.z)                    # 1 = facing sideways
+        ax = abs(v.co.x)
+        t = (ax - rx[0]) / max(rx[1] - rx[0], 1e-6)
+        t = min(max(t, 0.0), 1.0)
+        inside_y = 1.0 if y_range[0] <= v.co.y <= y_range[1] else 0.0
+        upper = 1.0 if v.co.z > -0.35 else 0.0
+        wobble = 0.92 + 0.08 * math.sin(v.co.y * 3.1 + v.co.z * 4.7)
+        m = max(0.0, min(1.0, (laterality - 0.42) / 0.34)) * (t ** 2.2) * inside_y * upper * wobble
+        layer.data[i].color = (m, m, m, 1.0)
+    return layer
 
 
 def compound_eye(name="Eye"):
@@ -122,27 +215,159 @@ def compound_eye(name="Eye"):
     return mat
 
 
-def wet_leaf(name="WetLeaf", tint=(0.06, 0.10, 0.045)):
+def wet_leaf(name="WetLeaf", tint=(0.052, 0.088, 0.034), veins=True, variation=0.40):
+    """A leaf surface with a vein network, not a green card.
+
+    Three things sell a leaf at macro distance: the midrib as a raised spine, the
+    secondary vein lattice at a shallow angle to it, and per-leaf colour
+    variation so a pile is not one hue. Then the water normal on top.
+    """
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     nt = mat.node_tree
     nodes, links = nt.nodes, nt.links
     bsdf = nodes["Principled BSDF"]
     bsdf.inputs["Base Color"].default_value = (*tint, 1.0)
-    bsdf.inputs["Roughness"].default_value = 0.38
-    bsdf.inputs["Subsurface Weight"].default_value = 0.12
-    bsdf.inputs["Subsurface Radius"].default_value = (0.2, 0.45, 0.12)
+    bsdf.inputs["Roughness"].default_value = 0.34
+    bsdf.inputs["Subsurface Weight"].default_value = 0.10
+    bsdf.inputs["Subsurface Radius"].default_value = (0.20, 0.45, 0.12)
+    bsdf.inputs["Specular IOR Level"].default_value = 0.55
 
     coord = nodes.new("ShaderNodeTexCoord")
+    sep = nodes.new("ShaderNodeSeparateXYZ")
+    links.new(coord.outputs["Object"], sep.inputs["Vector"])
+
+    base = nodes.new("ShaderNodeRGB")
+    base.outputs[0].default_value = (*tint, 1.0)
+
+    # per-leaf colour: nothing in a litter shares a hue
+    info = nodes.new("ShaderNodeObjectInfo")
+    var = nodes.new("ShaderNodeMapRange")
+    var.inputs["To Min"].default_value = 1.0 - variation
+    var.inputs["To Max"].default_value = 1.0 + variation * 0.6
+    links.new(info.outputs["Random"], var.inputs["Value"])
+    tint_mul = nodes.new("ShaderNodeMix")
+    tint_mul.data_type = "RGBA"
+    tint_mul.blend_type = "MULTIPLY"
+    tint_mul.inputs["Factor"].default_value = 1.0
+    links.new(base.outputs[0], tint_mul.inputs[6])
+    comb = nodes.new("ShaderNodeCombineColor")
+    for i in range(3):
+        links.new(var.outputs["Result"], comb.inputs[i])
+    links.new(comb.outputs[0], tint_mul.inputs[7])
+
+    if veins:
+        # -- midrib: a ridge along the blade's long axis -----------------------
+        ax = nodes.new("ShaderNodeMath")
+        ax.operation = "ABSOLUTE"
+        links.new(sep.outputs["X"], ax.inputs[0])
+        mid = nodes.new("ShaderNodeMapRange")
+        mid.inputs["From Min"].default_value = 0.035
+        mid.inputs["From Max"].default_value = 0.14
+        mid.inputs["To Min"].default_value = 1.0
+        mid.inputs["To Max"].default_value = 0.0
+        mid.clamp = True
+        links.new(ax.outputs[0], mid.inputs["Value"])
+
+        # -- secondary veins: a lattice, angled off the midrib ----------------
+        ang = nodes.new("ShaderNodeMath")
+        ang.operation = "MULTIPLY"
+        ang.inputs[1].default_value = 1.35
+        links.new(sep.outputs["Y"], ang.inputs[0])
+        wav = nodes.new("ShaderNodeMath")
+        wav.operation = "SINE"
+        links.new(ang.outputs[0], wav.inputs[0])
+        bend = nodes.new("ShaderNodeMath")
+        bend.operation = "MULTIPLY_ADD"
+        bend.inputs[1].default_value = 0.55
+        bend.inputs[2].default_value = 0.0
+        links.new(wav.outputs[0], bend.inputs[0])
+
+        lat = nodes.new("ShaderNodeMath")
+        lat.operation = "MULTIPLY"
+        lat.inputs[1].default_value = 2.1
+        links.new(sep.outputs["X"], lat.inputs[0])
+
+        lat2 = nodes.new("ShaderNodeMath")
+        lat2.operation = "MULTIPLY"
+        lat2.inputs[1].default_value = 9.0
+        links.new(bend.outputs[0], lat2.inputs[0])
+
+        add = nodes.new("ShaderNodeMath")
+        add.operation = "ADD"
+        links.new(lat.outputs[0], add.inputs[0])
+        links.new(lat2.outputs[0], add.inputs[1])
+
+        sw = nodes.new("ShaderNodeMath")
+        sw.operation = "SINE"
+        links.new(add.outputs[0], sw.inputs[0])
+
+        sharp = nodes.new("ShaderNodeMath")
+        sharp.operation = "POWER"
+        sharp.inputs[1].default_value = 18.0
+        absn = nodes.new("ShaderNodeMath")
+        absn.operation = "ABSOLUTE"
+        links.new(sw.outputs[0], absn.inputs[0])
+        links.new(absn.outputs[0], sharp.inputs[0])
+
+        # fade the lattice out near the very edge so it does not look tiled
+        edgefade = nodes.new("ShaderNodeMapRange")
+        edgefade.inputs["From Min"].default_value = 0.90
+        edgefade.inputs["From Max"].default_value = 1.30
+        edgefade.inputs["To Min"].default_value = 1.0
+        edgefade.inputs["To Max"].default_value = 0.15
+        edgefade.clamp = True
+        links.new(ax.outputs[0], edgefade.inputs["Value"])
+        veil = nodes.new("ShaderNodeMath")
+        veil.operation = "MULTIPLY"
+        links.new(sharp.outputs[0], veil.inputs[0])
+        links.new(edgefade.outputs["Result"], veil.inputs[1])
+
+        net = nodes.new("ShaderNodeMath")
+        net.operation = "MAXIMUM"
+        links.new(mid.outputs["Result"], net.inputs[0])
+        links.new(veil.outputs[0], net.inputs[1])
+
+        # veins are paler and slightly translucent against the dark blade
+        vmix = nodes.new("ShaderNodeMix")
+        vmix.data_type = "RGBA"
+        vmix.inputs[7].default_value = (tint[0] * 2.5, tint[1] * 2.2, tint[2] * 2.0, 1.0)
+        netscale = nodes.new("ShaderNodeMath")
+        netscale.operation = "MULTIPLY"
+        netscale.inputs[1].default_value = 0.55
+        links.new(net.outputs[0], netscale.inputs[0])
+        links.new(netscale.outputs[0], vmix.inputs["Factor"])
+        links.new(tint_mul.outputs[2], vmix.inputs[6])
+        links.new(vmix.outputs[2], bsdf.inputs["Base Color"])
+
+        # the lattice is recessed: negative height into the bump
+        inv = nodes.new("ShaderNodeMath")
+        inv.operation = "SUBTRACT"
+        inv.inputs[0].default_value = 1.0
+        links.new(net.outputs[0], inv.inputs[1])
+
+    # water film
     tex = nodes.new("ShaderNodeTexImage")
     img = TEX / "waternormals.jpg"
     if img.exists():
         tex.image = bpy.data.images.load(str(img), check_existing=True)
-    bump = nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.18
-    bump.inputs["Distance"].default_value = 0.05
     links.new(coord.outputs["Object"], tex.inputs["Vector"])
-    links.new(tex.outputs["Color"], bump.inputs["Height"])
+
+    if veins:
+        height = nodes.new("ShaderNodeMix")
+        height.data_type = "FLOAT"
+        height.inputs["Factor"].default_value = 0.45
+        links.new(tex.outputs["Color"], height.inputs[2])
+        links.new(inv.outputs[0], height.inputs[3])
+        bump = nodes.new("ShaderNodeBump")
+        bump.inputs["Strength"].default_value = 0.30
+        bump.inputs["Distance"].default_value = 0.045
+        links.new(height.outputs[0], bump.inputs["Height"])
+    else:
+        bump = nodes.new("ShaderNodeBump")
+        bump.inputs["Strength"].default_value = 0.18
+        bump.inputs["Distance"].default_value = 0.05
+        links.new(tex.outputs["Color"], bump.inputs["Height"])
     links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
     return mat
 
@@ -190,9 +415,10 @@ def hdri_world(strength=0.55, rot_z=1.85, name="hdr/spruit_sunrise_1k.hdr", visi
 
 
 # -------------------------------------------------------------------- creature
-def beetle_rig(scale=1.0, light=(0.16, 0.10, 0.035), dark=(0.010, 0.007, 0.004)):
+def beetle_rig(scale=1.0, light=(0.055, 0.030, 0.010), dark=(0.006, 0.004, 0.002),
+               margin=(0.78, 0.22, 0.012)):
     """Body + six legs + two antennae, parented to one empty so a shot can pose it."""
-    mat_body = chitin("BeetleCuticle", dark=dark, light=light)
+    mat_body = chitin("BeetleCuticle", dark=dark, light=light, margin=margin, striae=1.0)
     mat_leg = chitin("BeetleLeg", dark=dark, light=(light[0] * 0.6, light[1] * 0.6, light[2] * 0.6),
                      sss=0.18, coat=0.70)
     mat_eye = compound_eye()
@@ -201,6 +427,7 @@ def beetle_rig(scale=1.0, light=(0.16, 0.10, 0.035), dark=(0.010, 0.007, 0.004))
     bpy.context.collection.objects.link(rig)
 
     body = import_ply(MESHES / "beetle_body.ply", "Beetle_Body")
+    margin_attribute(body)
     body.data.materials.append(mat_body)
 
     parts = [body]
@@ -350,6 +577,8 @@ def leaf_blade(material, length=7.0, width=3.2, curl=0.55, seed=0, loc=(0, 0, 0)
         v = j / (ny - 1)
         # pointed at the tip, broad near the base
         half = 0.5 * width * math.sin(math.pi * (v ** 0.72)) ** 0.85
+        # serrated margin: the sawtooth is what stops a leaf reading as a lozenge
+        half *= 1.0 + 0.055 * math.sin(v * 46.0 + rnd.uniform(0, 6.28))
         for i in range(nx):
             u = i / (nx - 1)
             x = (u - 0.5) * 2.0 * half
@@ -397,3 +626,28 @@ def leaf_litter(material, count=22, radius=22.0, seed=11):
                  rnd.uniform(0, 2 * math.pi)),
         ))
     return out
+
+
+def world_shell(radius=55.0, color=(0.010, 0.013, 0.010)):
+    """A dark inside-out sphere that closes the world.
+
+    Any set at this scale will eventually show its own edge, and a straight
+    horizon line in a macro frame is fatal. The shell guarantees the frame ends
+    in darkness instead of in geometry.
+    """
+    mat = bpy.data.materials.new("WorldShell")
+    mat.use_nodes = True
+    bsdf = mat.node_tree.nodes["Principled BSDF"]
+    bsdf.inputs["Base Color"].default_value = (*color, 1.0)
+    bsdf.inputs["Roughness"].default_value = 1.0
+    bsdf.inputs["Specular IOR Level"].default_value = 0.0
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=radius,
+                                         location=(0, 0, 0))
+    ob = bpy.context.object
+    ob.name = "WorldShell"
+    ob.data.materials.append(mat)
+    ob.scale = (-1.0, 1.0, 1.0)          # normals face inward
+    for p in ob.data.polygons:
+        p.use_smooth = True
+    ob.visible_shadow = False
+    return ob

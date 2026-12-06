@@ -145,3 +145,29 @@ present but soft. Next art pass: procedural vein network on `wet_leaf`, darker
 carapace with an orange marginal line, serrated blade edge.
 
 **C2 link (public):** https://drive.google.com/file/d/1zFtpz3oRvvM7YRRY-BwiHNtSQF28uihT/view
+
+
+---
+
+## Sprint 2, first pass — the creature (2026-12-04)
+
+What changed in the asset layer:
+
+| Change | Why |
+|---|---|
+| `margin_attribute()` + rim shader on `chitin()` | the orange marginal line is the one warm colour on a near-black animal; it is now painted from a per-vertex mask built off the real silhouette (lateral-facing normals, |x| 2.62–3.02, elytra Y span), not a guessed gradient |
+| striae grooves in the cuticle | longitudinal grooves catch raking light — that is what reads as carapace rather than resin |
+| darker body: `light=(0.055, 0.030, 0.010)` | it was olive-tan; a bombardier is near-black with a warm rim |
+| vein network in `wet_leaf()` | midrib ridge + lattice at ~45° to it + edge fade + per-leaf colour variation via Object Info Random |
+| serrated blade margin | `half *= 1 + 0.055 sin(46 v + seed)` — stops leaves reading as lozenges |
+| `world_shell()` + bowl ground + backdrop wall | a macro set is a tray, not a landscape: the frame must end in leaves or darkness, never on a horizon line |
+| foreground occlusion blade at ~5 mm from the lens | parallax + hides the set edge |
+| S01 lens 78 → **30 mm**, radius 26 → 17.5 | doctrine: macro is a wide-shot discipline; the animal should be small in its world |
+| S02 lens 105 → **55 mm**, moved to the lit flank | the rim light now hits the marginal line instead of the shadow side |
+
+Stills: `media_tmp/creature_test_s01.png`, `media_tmp/creature_test_s02.png` (960×540
+plates through the film finish).
+
+Still wrong, next pass: the pronotum reads as a sack (needs a real sculpt pass on
+the body SDF), legs are too thin at the joints, the eyes are not reading, and the
+ground is muddy-flat — it needs a moisture/detritus layer.

@@ -46,11 +46,11 @@ RES = {"x": 720, "y": 405}
 # start..end are frame numbers on the 24 fps timeline of this piece
 SHOT_PLAN = {
     # --- act 1: the animal that gets eaten
-    "S01": dict(set="leaf", start=0, end=215, lens=78.0, radius=(30.0, 22.0),
+    "S01": dict(set="leaf", start=0, end=215, lens=30.0, radius=(26.0, 17.5),
                 az=(114.0, 146.0), el=(18.0, 11.0), fstop=4.0,
                 action="beetle_idle", optics=(0.34, 0.95)),
-    "S02": dict(set="leaf", start=216, end=335, lens=105.0, radius=(20.0, 14.5),
-                az=(20.0, -18.0), el=(9.0, 15.0), fstop=3.2,
+    "S02": dict(set="leaf", start=216, end=335, lens=55.0, radius=(18.0, 12.5),
+                az=(150.0, 116.0), el=(10.0, 16.0), fstop=3.5,
                 action="abdomen_raise", optics=(0.30, 1.0)),
     "S03": dict(set="gut", start=336, end=397, lens=60.0, radius=(26.0, 18.0),
                 az=(70.0, 96.0), el=(6.0, 2.0), fstop=4.5,
@@ -126,14 +126,40 @@ SHOT_PLAN = {
 def leaf_world(seed=3):
     A.hdri_world(strength=0.16, rot_z=1.15, visible=False)
     litter = A.wet_leaf("Litter", tint=(0.045, 0.028, 0.014))
-    A.litter_ground(litter, size=90.0, relief=0.5)
+    A.litter_ground(litter, size=72.0, relief=0.5)
+    A.world_shell(radius=60.0, color=(0.008, 0.011, 0.008))
     leaf = A.wet_leaf("LeafGreen", tint=(0.022, 0.045, 0.016))
-    A.leaf_litter(leaf, count=26, radius=20.0)
+    A.leaf_litter(leaf, count=18, radius=11.0)
+
+    # A macro set is a tray, not a landscape. The ground bows up at its rim and a
+    # wall of big blades sits on the far side of the subject, so the frame always
+    # ends in leaves or darkness — never in a horizon line.
+    ground = bpy.context.scene.objects.get("Litter")
+    if ground:
+        for v in ground.data.vertices:
+            d = math.hypot(v.co.x, v.co.y)
+            if d > 6.0:
+                v.co.z += ((d - 6.0) / 24.0) ** 1.7 * 7.5
+
+    thicket = A.wet_leaf("Thicket", tint=(0.014, 0.026, 0.011))
+    _tb = thicket.node_tree.nodes["Principled BSDF"]
+    _tb.inputs["Roughness"].default_value = 0.78
+    _tb.inputs["Specular IOR Level"].default_value = 0.18
+    _tb.inputs["Subsurface Weight"].default_value = 0.0
+    for i in range(11):
+        a = math.radians(258.0 + i * 8.6)
+        rad = random.uniform(9.5, 13.5)
+        A.leaf_blade(thicket, length=random.uniform(11.0, 17.0), width=random.uniform(5.0, 8.5),
+                     curl=random.uniform(-0.9, 0.9), seed=300 + i,
+                     loc=(rad * math.cos(a), rad * math.sin(a), random.uniform(1.0, 5.5)),
+                     rot=(math.radians(random.uniform(58, 86)), math.radians(random.uniform(-16, 16)),
+                          a + math.radians(random.uniform(-35, 35))))
+
     dew = A.chitin("Dew", dark=(0.4, 0.45, 0.5), light=(0.9, 0.95, 1.0), sss=0.0, coat=1.0)
     A.dew_drops(dew, count=44, radius=12.0)
     # a standing puddle: water normals give the leaves something to reflect into
     water = A.wet_leaf("Puddle", tint=(0.012, 0.016, 0.020))
-    water.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.05
+    water.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.13
     water.node_tree.nodes["Principled BSDF"].inputs["IOR"].default_value = 1.33
     bpy.ops.mesh.primitive_plane_add(size=42, location=(0, 0, 0.015))
     pool = bpy.context.object
@@ -165,6 +191,19 @@ def leaf_world(seed=3):
     rig = A.beetle_rig(scale=0.55, light=(0.075, 0.045, 0.015), dark=(0.008, 0.005, 0.003))
     rig["rig"].location = (0.0, 0.0, 0.52)
     rig["rig"].rotation_euler = (0.0, 0.0, math.radians(-24))
+
+    # Foreground occlusion. Macro shooters bring out-of-focus foliage into the
+    # near field: it buys parallax, it hides the set edge, and it makes the frame
+    # feel like it is inside something instead of pointed at a stage.
+    fg_leaf = A.wet_leaf("LeafFore", tint=(0.026, 0.044, 0.017))
+    _fb = fg_leaf.node_tree.nodes["Principled BSDF"]
+    _fb.inputs["Roughness"].default_value = 0.62
+    _fb.inputs["Specular IOR Level"].default_value = 0.30
+    for i, (az, rad, z, ln) in enumerate(((130.0, 21.5, 2.0, 18.0),)):
+        a = math.radians(az)
+        A.leaf_blade(fg_leaf, length=ln, width=ln * 0.42, curl=0.7, seed=91 + i,
+                     loc=(rad * math.cos(a), rad * math.sin(a), z),
+                     rot=(math.radians(74), math.radians(-22), a + math.radians(90)))
     return dict(kind="creature", rig=rig)
 
 
