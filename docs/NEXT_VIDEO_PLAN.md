@@ -143,3 +143,5 @@ Artwork still weak and known: leaf blades read as smooth green plastic (no veins
 no serration), beetle is olive-tan rather than black-with-orange, contact shadows
 present but soft. Next art pass: procedural vein network on `wet_leaf`, darker
 carapace with an orange marginal line, serrated blade edge.
+
+**C2 link (public):** https://drive.google.com/file/d/1zFtpz3oRvvM7YRRY-BwiHNtSQF28uihT/view
