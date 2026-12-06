@@ -175,6 +175,24 @@ def validate(film):
         elif k == "frames_3d" and isinstance(v, list) and not all(isinstance(x, str) for x in v):
             errors.append("build.frames_3d list must contain path strings")
 
+    bio = film.get("biomech") or {}
+    if bio:
+        if not (REPO / (bio.get("module") or "")).exists():
+            errors.append(f"biomech.module missing: {bio.get('module')}")
+        if not (REPO / (bio.get("gate") or "")).exists():
+            errors.append(f"biomech.gate missing: {bio.get('gate')}")
+        params = bio.get("params") or {}
+        for k in ("m_body_kg", "k_nm_per_rad", "theta0_rad"):
+            if not isinstance(params.get(k), (int, float)) or params[k] <= 0:
+                errors.append(f"biomech.params.{k} must be a positive number")
+        measured = bio.get("measured") or {}
+        targets = bio.get("targets") or {}
+        peak = measured.get("peak_accel_g")
+        band = targets.get("peak_accel_g")
+        if isinstance(peak, (int, float)) and band and not (band[0] <= peak <= band[1]):
+            errors.append(f"biomech.measured.peak_accel_g {peak} outside {band} — "
+                          f"re-run verify_physics_gate.py and update the film file")
+
     gates = film.get("gates") or {}
     if not (0 < (gates.get("max_static_hold_sec") or 0) <= 5):
         warnings.append("gates.max_static_hold_sec looks unusual (expected 1.0–3.0)")

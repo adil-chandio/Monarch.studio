@@ -282,5 +282,43 @@
     "sha256": "230887e311b6b753e4b21660e878c48ba2d1631042439018c63e5fd4d81f7f1e",
     "faststart": true,
     "drive_file_id": "1HO8db6oOkBA9PtM249_d1PAbFAD98C1M"
+  },
+  "biomech": {
+    "model": "latch_spring",
+    "module": "sdk/monarch_blender_v16/latch_spring.py",
+    "gate": "scripts/verify_physics_gate.py",
+    "params": {
+      "m_body_kg": 5e-06,
+      "m_leg_kg": 1.2e-06,
+      "r_g_m": 0.001,
+      "r_eff_m": 0.001,
+      "theta0_rad": 2.0,
+      "k_nm_per_rad": 1e-05,
+      "damping": 0.06,
+      "body_len_m": 0.003
+    },
+    "targets": {
+      "peak_accel_g": [
+        300,
+        500
+      ],
+      "stroke_ms": [
+        0.4,
+        1.2
+      ],
+      "takeoff_vel_m_s": [
+        1.0,
+        4.0
+      ],
+      "yaw_geared_deg_max": 5.0,
+      "yaw_gearless_deg_min": 25.0
+    },
+    "measured": {
+      "peak_accel_g": 418.08,
+      "stroke_ms": 0.556,
+      "takeoff_vel_m_s": 1.458,
+      "yaw_geared_deg": 3.577,
+      "yaw_gearless_deg": 35.774
+    }
   }
 }

@@ -10,6 +10,9 @@ Reusable cinema-grade building blocks for National Geographic / IMAX / Viral 3D 
     velocity-coupled wide-lens warp, and native Cycles 3D shutter motion blur F-curve baker
   - `biomech_physics` (V17): Newton-3rd-law damped spring leaf recoil, ballistic dewdrop scatter,
     3D macro bokeh pollen motes, and C1-continuous bullet-time speed-ramp curves
+  - `latch_spring` (V17.5): simulated trochanteral latch + torsional spring + body reaction
+    (418 G peak, 0.56 ms stroke, 1.46 m/s takeoff), trochanteral-gear yaw model (3.6 deg geared
+    vs 35.8 deg gearless), and F-curve baker for Blender launches
   - `eargasm_sfx_engine` (V17.1): Sub-ms dry VO phrase aligner, Velvet ASMR organic Foley suite
     (warm 42-1,150 Hz rosewood/water/silk/sub-heartbeat resonances, zero 3-7 kHz harshness),
     binaural Haas ITD panning, hypnotic D-Dorian warm pad, sidechain ducking, and Spotify
@@ -19,4 +22,4 @@ Reusable cinema-grade building blocks for National Geographic / IMAX / Viral 3D 
     Typography (`build_viral_kinetic_cards` + `composite_viral_kinetic_captions`, zero HUD clutter)
 """
 
-__version__ = "17.4.0"
+__version__ = "17.5.0"

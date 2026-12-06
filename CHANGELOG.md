@@ -3,6 +3,15 @@
 All versions are the `sdk/monarch_blender_v16.__version__` value. Every entry below
 changed how a *future session* behaves, not just what a video looked like.
 
+## `17.5.0` — Simulated Biomechanics
+
+**Added**
+- `sdk/monarch_blender_v16/latch_spring.py` — the jump is now integrated, not keyframed: latch + torsional spring + leg inertia + body reaction. Measured `418 G` peak, `0.556 ms` stroke, `1.458 m/s` takeoff, `25.3%` energy transfer, zero latch leak.
+- Trochanteral-gear yaw model: `3.58 deg` yaw with gears (`30 us` jitter) vs `35.77 deg` without (`300 us`) — the S04 misfire is now a simulation result.
+- `scripts/verify_physics_gate.py` — bands + latch-leak check + `bake_curves()` sanity; `--self-test` proves a `100x` stiffer spring is rejected.
+- `film.json` gained a `biomech` block (params, targets, measured) that the validator checks for consistency.
+- Audit grew to `18` checks.
+
 ## `17.4.0` — Film Compiler Foundations
 
 **Added**

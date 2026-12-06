@@ -16,15 +16,15 @@ Open <http://localhost:8000/>. The page also works when opened directly as a loc
 
 Edit `index.html` to change the copy, colors, sections, and links. When replacing a video, update its file in `media/`, its `<source>`, and its poster. The contact section intentionally says “Contact details coming soon” until a real contact method is supplied. The YouTube workflow ends with delivery to Google Drive; the client uploads the finished video to YouTube.
 
-## V17.4 "Autonomous Ultra Monarch" Blender 4.5 LTS Cinema Pipeline
+## V17.5 "Autonomous Ultra Monarch" Blender 4.5 LTS Cinema Pipeline
 
-All 3D documentary, macro biology, mechanical cutaway, and sci-fi cinema productions in this repository run on the **V17.4 (`17.4.0`) Headless Blender 4.5 (`CYCLES` + `OpenImageDenoise` + 3D Shutter Motion Blur + Linear Optical Halation + Velvet ASMR `pedalboard` Binaural Audio + Clean-Screen Karaoke-Spring Kinetic Typography) Benchmark**:
+All 3D documentary, macro biology, mechanical cutaway, and sci-fi cinema productions in this repository run on the **V17.5 (`17.5.0`) Headless Blender 4.5 (`CYCLES` + `OpenImageDenoise` + 3D Shutter Motion Blur + Linear Optical Halation + Velvet ASMR `pedalboard` Binaural Audio + Clean-Screen Karaoke-Spring Kinetic Typography) Benchmark**:
 
 - **Agent Production Constitution:** [`AGENTS.md`](./AGENTS.md) — read order, hard bans, delivery protocol, definition of done
 - **Agent Entry Stub:** [`CLAUDE.md`](./CLAUDE.md)
 - **Measured Production Ledger (real `s/frame`, disk, wall-clock):** [`benchmarks/PRODUCTION_LEDGER.md`](./benchmarks/PRODUCTION_LEDGER.md)
 - **1-Command Headless Bootstrap (`< 45s`):** `bash scripts/bootstrap_v16_blender.sh`
-- **Reusable Python Cinema SDK (`17.4.0`):** [`sdk/monarch_blender_v16/`](./sdk/monarch_blender_v16/) (`cinema_camera_rig`, `biomech_physics`, `eargasm_sfx_engine`, `retention_compositor`, `sculpt_sdf`, `cycles_materials`, `scene_and_optics`, `imax_compositor`)
+- **Reusable Python Cinema SDK (`17.5.0`):** [`sdk/monarch_blender_v16/`](./sdk/monarch_blender_v16/) (`cinema_camera_rig`, `biomech_physics`, `eargasm_sfx_engine`, `retention_compositor`, `sculpt_sdf`, `cycles_materials`, `scene_and_optics`, `imax_compositor`)
 - **Stage-by-Stage Skill Playbooks (`01`–`09`):** [`skills/`](./skills/) — including [`07` autonomous ultra monarch](./skills/07-autonomous-ultra-monarch/SKILL.md), [`08` full-length 4-act production](./skills/08-full-length-four-act-production/SKILL.md), and [`09` Velvet ASMR + clean-screen typography](./skills/09-velvet-asmr-and-clean-screen-typography/SKILL.md)
 - **Visual Golden Reference Frames:** [`benchmarks/v17.1_full_film_golden/`](./benchmarks/v17.1_full_film_golden/) (12 shots, `S05..S16`), [`benchmarks/v17_ultra_golden/`](./benchmarks/v17_ultra_golden/), [`benchmarks/v16_golden/`](./benchmarks/v16_golden/)
 - **Production Project (`76.60s` full film + `18.40s` pilot):** [`projects/planthopper-gears-v17-ultra-pilot/`](./projects/planthopper-gears-v17-ultra-pilot/)
@@ -37,6 +37,7 @@ All 3D documentary, macro biology, mechanical cutaway, and sci-fi cinema product
 - **CI Quality Gates:** [`.github/workflows/quality-gates.yml`](./.github/workflows/quality-gates.yml)
 - **Reproducibility Audit Report:** [`docs/AUDIT_V17.2.md`](./docs/AUDIT_V17.2.md)
 - **Automated Deliverable Gate (video):** `.venv/bin/python3 scripts/verify_v16_gate.py <video.mp4> --scripts <compositor.py>`
+- **Simulated Biomechanics (latch-spring, `418 G` verified):** [`sdk/monarch_blender_v16/latch_spring.py`](./sdk/monarch_blender_v16/latch_spring.py) · `.venv/bin/python3 scripts/verify_physics_gate.py --self-test`
 - **One File Per Film (`film.json`) + Resumable CLI:** [`films/planthopper-gears-v17.json`](./films/planthopper-gears-v17.json) · `.venv/bin/python3 scripts/monarch.py {status,render --execute,verify,gates}`
 - **Visual Similarity Gate (SSIM vs golden):** `.venv/bin/python3 scripts/verify_visual_gate.py --self-test`
 - **Frame-Sequence Gate (contiguity, static holds, duplicates):** `.venv/bin/python3 scripts/verify_frames.py <frames_dir>`
