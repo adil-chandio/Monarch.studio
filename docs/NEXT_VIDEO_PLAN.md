@@ -119,3 +119,27 @@ asset-heavy, composited pilot and tried to reproduce its look with a template en
 and no assets across 620 seconds on two CPU cores. That is why the environment is
 missing, the animations are missing, and the "things" are missing: **there were never
 any things to begin with.** The next video builds the things first.
+
+
+---
+
+## C2 rendered — 2026-12-04
+
+| item | value |
+|---|---|
+| shots | S01 leaf idle, S02 abdomen raise, S03–S04 gut |
+| frames | 372 @ 24 fps = 15.5 s |
+| resolution | 720×405 render → 1080p finish |
+| sampling | Cycles 3 spp + OpenImageDenoise, adaptive off |
+| cost | **9.6 s/frame** (was 17.4 s before this pass) |
+| motion | mean frame-to-frame Δ **2.68 %**, p90 5.05 % (pilot 0.53 %) |
+| finish | unsharp 52 %, cos² vignette 0.34, mono grain 3.2 — in `compose_wetleaf.py`, not Cycles |
+
+Speed pass that got 17.4 → 9.6 s: rain cylinders → keyframed falling drops,
+`render.use_persistent_data = True`, spp 4 → 3, hair 3000 → 900 with children off,
+SSS 0.0. Full 90 s at this rate ≈ 5.7 h of machine time.
+
+Artwork still weak and known: leaf blades read as smooth green plastic (no veins,
+no serration), beetle is olive-tan rather than black-with-orange, contact shadows
+present but soft. Next art pass: procedural vein network on `wet_leaf`, darker
+carapace with an orange marginal line, serrated blade edge.
