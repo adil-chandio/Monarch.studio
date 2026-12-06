@@ -3,6 +3,27 @@
 All versions are the `sdk/monarch_blender_v16.__version__` value. Every entry below
 changed how a *future session* behaves, not just what a video looked like.
 
+## `18.4.0` — Season episode 2 (pilot): the trap-jaw latch
+
+**Added**
+- `films/plans/trapjaw-latch-plan.json` — level gate `24/24`, all five killers at `2/2`, series-aware anti-clone.
+- `films/trapjaw-latch.json` — 14 shots, `1860` frames, `62 s`, 9:16, with a `biomech` block that pins the measured strike.
+- `projects/trapjaw-latch-pilot/` — `trapjaw_scene.py` (mm-scale anatomy), `trapjaw_physics.py` (calibrated latch), `blender_trapjaw_engine.py`, `build_trapjaw_audio.py`, `compose_trapjaw_master.py`, `cards.json`.
+- `scripts/verify_level_gate.py` — series siblings are held to `25%` divergence **and** must still clear `65%` against the nearest foreign film.
+- `scripts/verify_anti_clone.py` — same series ⇒ `25%` bar, everything else `65%`.
+- `sdk/monarch_blender_v16/series.py` — `realised_sec` ⇒ explicit PILOT warning.
+- Audit grew to **`30` checks**.
+
+**Measured**
+- Latch calibrated to the published strike: `0.1298 ms`, tip `55.87 m/s` (published `35–64`), `85.0 µJ` (`-4.07 log10 J`), tip acceleration `2.84e5 g` — inside the "order of 10^5 g" envelope.
+- Season escalation corrected from invented numbers to measured ones: ep1 `-5.27` (froghopper `5.3 µJ`), ep2 `-4.07` (`85 µJ`), step `1.20` orders.
+
+**Findings this episode produced**
+1. **The season's escalation numbers were invented.** Real energies differ by 1.2 orders, not the 1.0-order steps the file claimed, and only ep1/ep2 are measured. Axis `min_step` is now `0.5`, unmeasured episodes carry `estimated: true`, and the gate warns.
+2. **A missing `fingerprint` block fakes divergence.** The pilot first scored `83%` against ep1 because its palette/instrument/sound lists were empty. With the real block it is `32%` — and honest.
+3. **The first tip-acceleration metric was garbage**: differentiating the whole curve through the hard stop produced `9.3e10 rad/s²` (the stop is a discontinuity, not an acceleration). Excluding it gives `4.7e8 rad/s²`.
+4. **18 glass dust motes cost more render time than the entire ant** (`25 s/frame` vs `7 s/frame` after making them emissive).
+
 ## `18.3.0` — P7: distribution package
 
 **Added**

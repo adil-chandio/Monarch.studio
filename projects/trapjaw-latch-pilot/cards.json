@@ -1,0 +1,57 @@
+{
+  "mode": "karaoke-spring-clean-screen",
+  "font": "sdk/monarch_blender_v16/fonts/Montserrat-VF.ttf",
+  "position_y": 0.7,
+  "cards": [
+    {
+      "start": 0.7,
+      "end": 2.6,
+      "words": [
+        "not",
+        "a",
+        "bite."
+      ],
+      "emphasis": "bite."
+    },
+    {
+      "start": 3.0,
+      "end": 4.6,
+      "words": [
+        "a",
+        "held",
+        "breath"
+      ],
+      "emphasis": "held"
+    },
+    {
+      "start": 5.3,
+      "end": 6.9,
+      "words": [
+        "85",
+        "uJ",
+        "stored"
+      ],
+      "emphasis": "85"
+    },
+    {
+      "start": 8.2,
+      "end": 10.2,
+      "words": [
+        "release",
+        "in",
+        "0.13 ms"
+      ],
+      "emphasis": "0.13"
+    },
+    {
+      "start": 10.6,
+      "end": 11.9,
+      "words": [
+        "held",
+        "open",
+        "again"
+      ],
+      "emphasis": "again"
+    }
+  ]
+}

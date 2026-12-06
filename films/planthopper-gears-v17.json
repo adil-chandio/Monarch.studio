@@ -346,5 +346,7 @@
       "water_bloop",
       "sub_heartbeat"
     ]
-  }
+  },
+  "series": "small-machines",
+  "episode": 1
 }

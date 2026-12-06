@@ -72,3 +72,18 @@ Fingerprint components (all derived, none typed by hand): world archetype, domin
 ## Cadence
 
 `plan → chunk → gate → doc → commit → next chunk`, all inside one session where possible. Each chunk ends with `scripts/audit_repo.py` green, and the version bumped only when a whole phase lands.
+
+---
+
+## P8 — Season in production (episode 2)
+
+| Item | State | Evidence |
+|---|---|---|
+| Level plan | ✅ | `films/plans/trapjaw-latch-plan.json` — `24/24`, five killers `2/2` |
+| `film.json` | ✅ | `films/trapjaw-latch.json` — 14 shots, 1860 frames, validates |
+| Latch physics | ✅ | calibrated to `0.1298 ms` / `55.87 m/s` / `85.0 µJ` / `2.84e5 g` |
+| Act I pilot render | ✅ | `S01A–S01C`, 360 frames, `540x960`, `spp 6` |
+| Sound identity | ✅ | `build_trapjaw_audio.py` — `-14.4 LUFS`, `-1.5 dBFS` peak, deliberate silence at `7.55 s` |
+| Typography | ✅ | `cards.json` — 5 word-synced cards, one emphasis word each |
+| Acts II–IV | ⏳ | `1,500` frames remaining (`~3 h` on this CPU) |
+| VO + full-length mix | ⏳ | needs `add_voice` lines for a `62 s` cut |

@@ -282,8 +282,14 @@ def validate_season(season: Season, mod=None) -> Report:
         if key and len(who) > 1:
             E.append(f"episodes {who} pay the same price — if scale costs nothing new, "
                      f"it isn't escalation")
+    measured = [ep.n for ep in eps if (ep.raw.get("stakes") or {}).get("measured")]
+    estimated = [ep.n for ep in eps if (ep.raw.get("stakes") or {}).get("estimated")]
     C["escalation"] = {"axis": names, "steps": esc_rows,
-                       "range": round(eps[-1].stakes - eps[0].stakes, 3) if len(eps) > 1 else 0.0}
+                       "range": round(eps[-1].stakes - eps[0].stakes, 3) if len(eps) > 1 else 0.0,
+                       "measured_episodes": measured, "estimated_episodes": estimated}
+    if estimated:
+        W.append(f"episodes {estimated} carry ESTIMATED stakes — the escalation is arithmetic, "
+                 f"not measurement; measured so far: {measured or 'none'}")
 
     # ---- 3. no repeated film
     dup_rows = []
@@ -346,6 +352,16 @@ def validate_season(season: Season, mod=None) -> Report:
         if drift > 0.10:
             E.append(f"season runtime {total}s drifts {drift:.0%} from budget "
                      f"{season.budget_sec}s (max 10%)")
+
+    partial = [(ep.n, ep.raw.get("realised_sec"), ep.runtime_sec) for ep in eps
+               if ep.realised and ep.raw.get("realised_sec")
+               and ep.raw["realised_sec"] < ep.runtime_sec * 0.95]
+    if partial:
+        C["realisation"] = [{"episode": n, "shot_sec": shot, "planned_sec": planned}
+                            for n, shot, planned in partial]
+        for n, shot, planned in partial:
+            W.append(f"ep{n} is a PILOT: {shot}s shot of {planned}s planned — "
+                     f"divergence is measured on real shots, the rest is intent")
 
     for ep in eps:
         if not ep.realised and not ep.rhythm:

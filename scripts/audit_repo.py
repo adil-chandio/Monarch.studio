@@ -332,6 +332,40 @@ def check_gpu_readiness():
           ("--film", "films/planthopper-gears-v17.json"))
 
 
+def check_episode_plan():
+    plan = REPO / "films" / "plans" / "trapjaw-latch-plan.json"
+    if not plan.exists():
+        add("season episode plan is at level", False, "plan missing")
+        return
+    _gate_path = run([sys.executable, "scripts/verify_level_gate.py", str(plan)])
+    lines = [l.strip() for l in (_gate_path.stdout or "").splitlines() if l.strip()]
+    add("season episode plan is at level", _gate_path.returncode == 0,
+        (lines[-1] if lines else "no output")[:90])
+
+
+def check_season_film_validates():
+    film = REPO / "films" / "trapjaw-latch.json"
+    if not film.exists():
+        add("season film.json validates", False, "films/trapjaw-latch.json missing")
+        return
+    res = run([sys.executable, "scripts/validate_film.py", str(film)])
+    lines = [l.strip() for l in (res.stdout or "").splitlines() if l.strip()]
+    verdict = next((l for l in lines if "PASSED" in l or "FAILED" in l),
+                   lines[-1] if lines else "no output")
+    add("season film.json validates", res.returncode == 0, verdict[:90])
+
+
+def check_trapjaw_latch_physics():
+    script = REPO / "projects" / "trapjaw-latch-pilot" / "trapjaw_physics.py"
+    if not script.exists():
+        add("trapjaw latch reproduces the strike", False, "trapjaw_physics.py missing")
+        return
+    res = run([sys.executable, str(script)])
+    lines = [l.strip() for l in (res.stdout or "").splitlines() if l.strip()]
+    verdict = next((l for l in lines if l.startswith("GATE")), lines[-1] if lines else "no output")
+    add("trapjaw latch reproduces the strike", res.returncode == 0, verdict[:90])
+
+
 def check_distribution_gate():
     _gate("verify_distribution.py", "distribution: platform rules bite", ("--self-test",))
 
@@ -379,6 +413,7 @@ def main():
         check_ik_gate, check_multi_aspect_gate, check_anti_clone_gate,
         check_deliverables_exist, check_series_gate, check_season_valid,
         check_gpu_parity_gate, check_gpu_readiness,
+        check_episode_plan, check_season_film_validates, check_trapjaw_latch_physics,
         check_distribution_gate, check_distribution_package,
     ]
     for fn in checks:

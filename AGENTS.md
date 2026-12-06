@@ -1,8 +1,8 @@
-# Monarch Studio — V18.3 "Autonomous Ultra Monarch" Cinema Constitution (`AGENTS.md`)
+# Monarch Studio — V18.4 "Autonomous Ultra Monarch" Cinema Constitution (`AGENTS.md`)
 
 > **MANDATORY ENTRY POINT FOR EVERY AGENT SESSION**
 > Whenever a new chat session connects to `adil-chandio/Monarch.studio`, read this file FIRST — before planning, coding, or rendering any video or 3D visual deliverable.
-> **The `V18.3` (`18.3.0`) Headless Blender `4.5 LTS` (`CYCLES` + `OpenImageDenoise` + 3D Shutter Motion Blur + Linear Optical Halation + Velvet ASMR Binaural Audio + Clean-Screen Karaoke-Spring Kinetic Typography) benchmark is the non-negotiable quality floor.**
+> **The `V18.4` (`18.4.0`) Headless Blender `4.5 LTS` (`CYCLES` + `OpenImageDenoise` + 3D Shutter Motion Blur + Linear Optical Halation + Velvet ASMR Binaural Audio + Clean-Screen Karaoke-Spring Kinetic Typography) benchmark is the non-negotiable quality floor.**
 > Never regress below `benchmarks/v17.1_full_film_golden/`, `benchmarks/v17_ultra_golden/`, or `benchmarks/v16_golden/`.
 
 ---
@@ -95,7 +95,7 @@ Then run the **repository self-audit** — `12` checks that catch a silently deg
 
 ## 3. Repository Architecture, V17.1 SDK & Modular Skillset
 
-Use the reusable V18.3 SDK (`18.3.0`) in `sdk/monarch_blender_v16/` and read the relevant playbook in `skills/` for each stage:
+Use the reusable V18.4 SDK (`18.4.0`) in `sdk/monarch_blender_v16/` and read the relevant playbook in `skills/` for each stage:
 
 **Every film is described by one file: `films/<film>.json`.** Shot registry, frame math, VO lines, gates and the deliverable hash all live there — never duplicated across scripts. Start with `scripts/validate_film.py --new`.
 
@@ -155,6 +155,11 @@ gate has a negative control that has been seen to fail.
    - `monarch package <film> --mp4 <master>` writes `dist/<film-id>/` with per-platform metadata, shorts cut commands, a derived 16:9 thumbnail, and checksums — then fails that package on any published limit (duration, aspect, title `<= 100`, chapters `>= 3` starting `00:00` with `>= 10 s` each, thumbnail size).
    - **Provenance is the point:** every thumbnail is decoded back out of the shipped master and matched (`ssim >= 0.70`, colour delta `<= 12` at `96 px`, ±0.5 s window). Measured: own frames `0.833–0.993`; a frame from another film `0.074–0.288`. A stale `/tmp` frame dir can no longer ship a beautiful thumbnail for the wrong film.
    - Warnings (thumbnail below YouTube's recommended `1280x720`, missing transcript) do not fail the build — advice that fails gates gets ignored.
+
+6b. **A pilot is declared as a pilot, and a sibling is not a clone (`18.4.0`):**
+   - `films/season.json` marks a partial render with `realised_sec`; the series gate then prints `ep2 is a PILOT: 12.0s shot of 62.0s planned`. Never let a 12 s pilot read as a finished 62 s episode.
+   - `verify_anti_clone.py` applies `25%` to films sharing a `series` and `65%` to everything else. **Measured:** the trap-jaw pilot diverges `32%` from the gear film with `world 0.0` — the shared world is deliberate, the rest is a different film.
+   - A film with no `fingerprint` block scores a **fake** divergence: the trap-jaw first measured `83%` against ep1 purely because its palette, instrument and sound lists were empty. Empty is not different. If a divergence number looks too good, print the components before believing it.
 
 7. **Resumable by construction (`monarch`):**
    - `monarch render <film>` scans every build dir, computes contiguous gaps per shot, and renders only those (dry-run unless `--execute`). `monarch status` reports `rendered/total` and ETA from the measured `s/frame`.

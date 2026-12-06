@@ -40,4 +40,4 @@ Distribution (18.3.0)
   master, proven by decoding the MP4 and matching at 96px inside a +-0.5 s window
 """
 
-__version__ = "18.3.0"
+__version__ = "18.4.0"

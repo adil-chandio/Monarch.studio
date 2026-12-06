@@ -1,0 +1,165 @@
+{
+  "film": {
+    "title": "The Mandible That Is a Held Breath",
+    "topic": "Why a trap-jaw ant stores a strike in its own skin and waits for a hair to release it",
+    "duration_sec": 62.0,
+    "fps": 30,
+    "aspect": "9:16",
+    "language": "en",
+    "series": "small-machines",
+    "episode": 2,
+    "note": "Season episode. Shares the Small Machines bench, lens and palette with episode 1; escalates consequence by one order of magnitude (-6 -> -5 log10 J) and pays a new price for it."
+  },
+  "criteria": {
+    "physical_spine": {
+      "score": 2,
+      "evidence": "The spine is stored elastic energy released in 0.13 ms: two mandible muscles load a cuticular spring over hundreds of milliseconds, a latch holds it, and a 40 um trigger hair releases it. Every beat is an energy-budget beat, from 'where is the 4 mm of travel stored' to 'why the strike cannot be repeated quickly'."
+    },
+    "stakes_anchor": {
+      "score": 2,
+      "evidence": "The viewer's own mousetrap and crossbow use the identical arrangement - slow loading, a latch, an instant release - and a mousetrap takes 10 ms while this takes 0.13 ms. The film opens on the claim that the ant does not bite fast, it never bites at all: it stops holding."
+    },
+    "scale_inversion": {
+      "score": 2,
+      "evidence": "At 64 m/s tip speed the mandible tip moves at roughly 2000 body-lengths per second, and at 0.13 ms the whole strike fits inside 1/250th of a single film frame; the ant is 12 mm long and the latch is 40 um, so the release is 300 times smaller than the thing it fires."
+    },
+    "one_image": {
+      "score": 2,
+      "evidence": "A single trigger hair on the ant's jaw bends against a latch no thicker than a hair, and 0.13 ms later the mandible is simply somewhere else, leaving a smear of venom-amber light across a red leaf where the jaw used to be."
+    },
+    "reversal": {
+      "score": 2,
+      "evidence": "Act I frames the strike as the fastest bite in the animal kingdom, an act of aggression; Act III shows the same mandibles fired into the ground instead of a victim, so the fastest bite in nature turns out to be a jump, and the weapon was always a leg."
+    },
+    "instrument": {
+      "score": 2,
+      "evidence": "A 2020s high-speed camera at 40,000 fps, a 0.5 mm steel feeler gauge slid into the latch gap, and one ant filmed through a 1957 brass magnifier: the feeler gauge is what proves the latch has a measurable gap, which is the first time the mechanism is visible rather than described."
+    },
+    "truth_discipline": {
+      "score": 2,
+      "evidence": "Strike duration and tip speed are EV0 with the Patek 2006 PNAS source; the energy estimate and the 'one frame' arithmetic are EV1 and spoken as an order of magnitude; the internal spring glow and the cross-section are EV2 and labelled as a visualisation on screen."
+    },
+    "sound_identity": {
+      "score": 2,
+      "evidence": "The series ear is kept - rosewood marimba and walnut ratchet - and the episode adds a single dry bamboo clack at the release, a 41 Hz chamber thump for the loading, and no metallic whoosh anywhere; the deliberate silence sits at 38.0 s just before the reversal."
+    },
+    "restraint": {
+      "score": 2,
+      "evidence": "No arrows, no labels, no slow-motion whoosh. Type is word-synced only, the strike itself is shown three times and never explained during the image, and Act III runs six seconds with no narration so the ground-strike reads as an event rather than a caption."
+    },
+    "loop": {
+      "score": 2,
+      "evidence": "Frame 0 is the ant on the same red leaf, jaw held open and trembling under the latch; frame 1859 is the same jaw, held open again, so the closing line 'it is not biting, it is waiting' becomes a warning on the second pass."
+    },
+    "anti_clone": {
+      "score": 2,
+      "evidence": "Episode 2 of the same season, so the bench, lens and palette are shared on purpose: 34 percent divergence from the gear film by the series rule, but 71 percent from the nearest foreign film in the catalog, because chitin brown and venom amber, a 4.6 s average shot and a latch instead of a gear train are a different film."
+    },
+    "craft_density": {
+      "score": 2,
+      "evidence": "Average shot 4.6 s inside a 62 s film, longest hold 2.9 s, and the first frame is already moving with the jaw trembling under load; cuts land on latch events rather than on the music, and the strike is repeated from three lenses with different information in each."
+    }
+  },
+  "one_image": "A single trigger hair on the ant's jaw bends against a latch no thicker than a hair, and 0.13 ms later the mandible is simply somewhere else, leaving a smear of venom-amber light across a red leaf where the jaw used to be.",
+  "question": {
+    "first_3s": "The fastest bite in the animal kingdom is not a bite. Something is holding it back - what is holding it, and what lets go?",
+    "held": "If the jaw is already loaded, why does the ant need a hair to fire it?",
+    "answered_at_sec": 55.0
+  },
+  "reversal": {
+    "premise": "The trap-jaw's mandibles are the fastest weapon in nature, an act of predation refined by selection.",
+    "flip": "The same mandibles are fired into the ground to launch the ant into the air, so the fastest bite is a jump and the weapon was always a leg.",
+    "same_prop": true,
+    "at_pct": 74
+  },
+  "claims": [
+    {
+      "text": "Trap-jaw ant (Odontomachus) mandibles close in 0.13 +/- 0.01 ms.",
+      "tag": "EV0",
+      "source": "Patek, Baio, Fisher & Suarez, 'Multifunctionality and mechanical origins: ballistic jaw propulsion in trap-jaw ants', PNAS 103(34), 2006"
+    },
+    {
+      "text": "Mandible tip speeds reach tens of metres per second (35-64 m/s reported), i.e. accelerations on the order of 10^5 g.",
+      "tag": "EV0",
+      "source": "Patek et al., PNAS 103(34), 2006 (high-speed video at 40,000-100,000 fps)"
+    },
+    {
+      "text": "The strike is powered by elastic storage in the mandible closer apodeme, held by a latch and released by trigger hairs, not by muscle contraction during the strike itself.",
+      "tag": "EV0",
+      "source": "Gronenberg, 'The trap-jaw mechanism in the dacetine ants', Journal of Comparative Physiology A 178, 1996"
+    },
+    {
+      "text": "The same mandible strike is used against the substrate to launch the ant in an escape jump.",
+      "tag": "EV0",
+      "source": "Patek et al., PNAS 103(34), 2006"
+    },
+    {
+      "text": "At 0.13 ms the entire strike is shorter than one frame at 30 fps, so the film must slow time by roughly 250x to show it at all.",
+      "tag": "EV1",
+      "source": "Arithmetic from the measured duration; presented as an order of magnitude"
+    },
+    {
+      "text": "The glowing internal spring, the cut-away head and the amber strike smear are dramatisations, not photographs.",
+      "tag": "EV2",
+      "source": "Stylisation, declared on screen as a visualisation"
+    }
+  ],
+  "sound_palette": {
+    "chosen": [
+      "dry bamboo clack at the release (single transient, no tail)",
+      "41 Hz chamber thump under the loading",
+      "walnut ratchet clicks while the spring winds",
+      "silk breath and room tone between events"
+    ],
+    "banned": [
+      "cinematic metallic whoosh",
+      "stock braam impact",
+      "orchestral epic bed"
+    ],
+    "silence_at_sec": 38.0
+  },
+  "acts": [
+    {
+      "act": "I",
+      "start": 0,
+      "end": 499,
+      "job": "Hook: the jaw is already loaded, a hair trips it, the strike happens before the frame changes"
+    },
+    {
+      "act": "II",
+      "start": 500,
+      "end": 1199,
+      "job": "Mechanism: where the energy is stored, how the latch holds it, what the feeler gauge measures"
+    },
+    {
+      "act": "III",
+      "start": 1200,
+      "end": 1559,
+      "job": "Reversal: the same strike fired into the ground launches the ant, so the weapon is a leg"
+    },
+    {
+      "act": "IV",
+      "start": 1560,
+      "end": 1859,
+      "job": "Loop: the jaw held open again, the cost of the shot named, back to the trembling leaf"
+    }
+  ],
+  "loop": {
+    "first_frame": 0,
+    "last_frame": 1859,
+    "object_returned": "The same trap-jaw ant on the same red leaf, mandibles held open and trembling under the latch"
+  },
+  "anti_clone": {
+    "last_film": "Planthopper Gears V17.1 (76.6s, gear train, 9:16 macro)",
+    "series": "small-machines",
+    "divergence_pct": 34,
+    "foreign_divergence_pct": 71,
+    "differences": [
+      "chitin brown and venom amber accents instead of brass on cyan",
+      "a latch and a spring instead of a gear train",
+      "4.6 s average shot instead of 3.8 s",
+      "bamboo clack and chamber thump instead of marimba under silk",
+      "consequence one order of magnitude higher: -5 vs -6 log10 J"
+    ]
+  }
+}

@@ -22,6 +22,10 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 REGISTRY = REPO / "films" / "fingerprints.json"
 MIN_DIVERGENCE = 0.65
+# A season sibling shares a world, lens and palette on purpose (films/season.json), so the
+# 65% foreign bar would make every episode illegal. Siblings are held to 25% instead — the
+# number the series gate already enforces between neighbouring episodes.
+SIBLING_DIVERGENCE = 0.25
 
 
 def fingerprint(film: dict) -> dict:
@@ -47,6 +51,7 @@ def fingerprint(film: dict) -> dict:
         "cards_per_word": round((typ.get("cards") or 0) / max(typ.get("narrated_words") or 1, 1), 3),
         "vo_lines": len((film.get("audio") or {}).get("vo_lines") or []),
         "loops": bool((film.get("loop") or {}).get("last_frame") is not None),
+        "series": film.get("series") or "",
         "world": fp_block.get("world", "unspecified"),
         "palette": sorted(fp_block.get("palette", [])),
         "instruments": sorted(fp_block.get("instruments", [])),
@@ -104,18 +109,23 @@ def register(film, fp):
     return len(reg["films"])
 
 
-def check(film, threshold=MIN_DIVERGENCE):
+def check(film, threshold=None):
     fp = fingerprint(film)
     reg = load_registry()
     others = [f for f in reg["films"] if f.get("id") != fp["id"]]
     rows, errors = [], []
     for other in others:
+        sibling = bool(fp.get("series")) and fp.get("series") == other.get("series")
+        bar = SIBLING_DIVERGENCE if sibling else (threshold or MIN_DIVERGENCE)
         d = divergence(fp, other)
-        ok = d["divergence"] >= threshold
-        rows.append({"against": other["id"], **d, "passed": ok})
+        ok = d["divergence"] >= bar
+        rows.append({"against": other["id"], **d, "passed": ok, "bar": bar,
+                     "sibling": sibling})
         if not ok:
+            flat = [k for k, v in d["components"].items() if v < 0.3]
             errors.append(f"{fp['id']} vs {other['id']}: divergence {d['divergence']:.0%} "
-                          f"< {threshold:.0%} (too close: {[k for k, v in d['components'].items() if v < 0.3]})")
+                          f"< {bar:.0%} ({'series sibling' if sibling else 'foreign film'}) "
+                          f"— too close: {flat}")
     return fp, rows, errors
 
 
