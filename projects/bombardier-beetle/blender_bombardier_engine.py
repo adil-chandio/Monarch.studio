@@ -75,7 +75,7 @@ def build_world(scene, shot_name):
     toad = None if cfg.get("hide_toad") else S.build_toad(mats)
     beetle = S.build_beetle(mats)
     S.build_motes(mats)
-    S.build_lighting(scene, key_strength=2.2, rim_strength=3.6, fill_strength=0.10)
+    S.build_lighting(scene, key_strength=2.6, rim_strength=3.6, fill_strength=0.24)
 
     # the pop: an emissive core inside the toad, dark until it fires
     glow = S._sphere("PopCore", (0, 6, 14), (2.6, 2.6, 2.2), mats["glow"], segments=24, rings=12)
@@ -184,7 +184,7 @@ def setup_render(scene, cfg, samples, motion_blur=True):
     scene.render.motion_blur_shutter = cfg["shutter"]
     scene.view_settings.view_transform = "AgX"
     scene.view_settings.look = "AgX - Medium High Contrast"
-    scene.view_settings.exposure = 0.15
+    scene.view_settings.exposure = 0.42
     configure(scene, device="CPU", seed=11)
     scene.cycles.use_adaptive_sampling = False
     scene.render.image_settings.file_format = "PNG"

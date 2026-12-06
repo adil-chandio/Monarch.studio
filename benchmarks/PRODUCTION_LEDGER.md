@@ -159,3 +159,26 @@ Use this table when the user asks "how long will this take" — quote the phase,
 | Shipped AAC (`256k`, 48 kHz) | `-14.01 LUFS` | **`-1.00 dBTP`** |
 
 AAC is lossy and re-shapes peaks: a master cut at `-1.0` can ship **at** the ceiling or `0.1 dB` over it on a different encoder build. Master to **`-1.5 dBTP`** so every codec downstream lands at or below `-1.0`. Verify with `--from-mp4`, never on the WAV alone.
+
+## 2026-12-04 — tier B measured on the real engines (not a benchmark scene)
+
+The `2.3 s/frame` tier-B figure held, but only when nothing else is running on the
+box. Measured on the Act II section engine at `720x405 / spp 4`: **2.30 s/frame**
+with a clean CPU. The same shot measured **3.4 s/frame** while a second Blender
+process was doing lookdev on the other core — i.e. contention costs ~50 %, which
+is why the plan's "two workers" result was never a speed-up.
+
+| config | measured | 14,880 frames |
+|---|---|---|
+| 720x405 spp4, clean | 2.30 s/f | **9.5 h** |
+| 720x405 spp4, contended | 3.4 s/f | 14.1 h |
+| 640x360 spp4 | 1.5 s/f | 6.2 h (rejected: tier C) |
+
+Volume step rate, bounce caps and OIDN prefilter were all A/B tested and changed
+nothing (18 s vs 18 s for four frames); the cost is path tracing at 291k pixels
+on two cores, not the haze. The smaller haze box (`120x120x70` instead of
+`400x400x220`) is kept anyway because it is free.
+
+**Act III** is now an engine (`projects/bombardier-beetle/blender_bombardier_act3.py`):
+five archetypes (`card`, `explode`, `lab`, `macro`, `foam`, `duel`) cover the
+twenty argument shots, with the same night-bench light language as Act II.

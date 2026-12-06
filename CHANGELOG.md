@@ -1,5 +1,17 @@
 # Changelog — Monarch Studio Cinema Stack
 
+## 18.5.0 — Act II render, Act III engine, tier-B compose
+
+- `blender_bombardier_act2.py`: 18 shots, ``show-stopper`` bugs fixed (`jet` mode was
+  silently building the beetle scene; emission keyframed on the node instead of the
+  socket; film-json slug/prefix resolution).
+- `blender_bombardier_act3.py`: new engine, 20 argument shots over six archetypes.
+- `compose_bombardier_master.py`: tier-B master — Lanczos upscale to 1920x1080 plus
+  a 0.6-radius unsharp at 55 %, x264 CRF 16, AAC 320k, honest failure on missing plates.
+- Look gate: Act I now passes (crush 33.5 % from 47.2 %, fill 0.24, exposure 0.42).
+- Measured: 2.30 s/frame clean, 3.4 s/frame contended at 720x405 spp4.
+
+
 All versions are the `sdk/monarch_blender_v16.__version__` value. Every entry below
 changed how a *future session* behaves, not just what a video looked like.
 
