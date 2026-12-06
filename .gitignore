@@ -27,12 +27,15 @@ generate_scifi_video*.py
 sci-fi-cinema.html
 google_drive/
 monarch_invincible_sdk/
-tools/
+tools/*
+!tools/director-producer-os/
 projects/planthopper-gears-v15/
 media/Decoded-MP4-Proof-Sheet*
 media/eclipse-protocol-*
 media/planthopper-gears-v15*
 media/planthopper-gears-v16-pilot-20s.mp4
+media/planthopper-gears-v17-ultra-pilot-20s.mp4
+media/planthopper-gears-v17-ultra-full-film.mp4
 
 # OS / Editor
 .DS_Store

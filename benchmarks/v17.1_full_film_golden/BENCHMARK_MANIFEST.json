@@ -1,0 +1,293 @@
+{
+  "benchmark_version": "17.1.0",
+  "codename": "Velvet ASMR Full-Length Cinema",
+  "supersedes": "benchmarks/v17_ultra_golden/BENCHMARK_MANIFEST.json (17.0.0)",
+  "engine": "Headless Blender 4.5.17 LTS (CYCLES + OpenImageDenoise RGB_ALBEDO/FAST + native 3D shutter motion blur 0.20-0.26 + linear FOG_GLOW optical halation)",
+  "audio_master": "Spotify pedalboard 0.9.26 + pyloudnorm 0.2.0 | Velvet ASMR anti-harshness suite | 48 kHz stereo | -14.0 LUFS / -1.01 dBTP",
+  "typography": "Clean-screen word-synced Karaoke-Spring kinetic micro-cards (retention_compositor.build_viral_kinetic_cards) | zero HUD boxes | zero subtitle pills",
+  "full_film_deliverable": {
+    "filename": "planthopper-gears-v17-ultra-full-film.mp4",
+    "resolution": "1080x1920",
+    "fps": 30,
+    "frames": 2298,
+    "duration_sec": 76.6,
+    "size_mib": 59.68,
+    "size_bytes": 62579921,
+    "video_bitrate_kbps": 6535.8,
+    "video_codec": "H.264 High@L4.2 yuv420p bt709",
+    "audio_codec": "AAC 48 kHz stereo 256 kbps",
+    "integrated_lufs": -14.0,
+    "true_peak_db": -1.01,
+    "max_vo_drift_ms": 0.05,
+    "sfx_warmth_over_harshness_db": 63.5,
+    "kinetic_cards": 76,
+    "narrated_words": 210,
+    "loop": "frame_2297 -> frame_0000 Mobius match (zero visible seam)",
+    "google_drive_folder_id": "1907JNcEs0joXGtaDo1NgupDoFB6u2Xrj",
+    "google_drive_file_id": "1HO8db6oOkBA9PtM249_d1PAbFAD98C1M",
+    "google_drive_view_url": "https://drive.google.com/file/d/1HO8db6oOkBA9PtM249_d1PAbFAD98C1M/view?usp=sharing",
+    "sha256": "230887e311b6b753e4b21660e878c48ba2d1631042439018c63e5fd4d81f7f1e",
+    "faststart": true,
+    "shipped_aac_lufs": -14.01,
+    "shipped_aac_true_peak_dbtp": -1.0
+  },
+  "pilot_deliverable": {
+    "filename": "planthopper-gears-v17-ultra-pilot-20s.mp4",
+    "frames": 552,
+    "duration_sec": 18.4,
+    "size_mib": 19.13,
+    "integrated_lufs": -14.1,
+    "google_drive_file_id": "1nyRnk--3BJaqY03nf4Mo3Rdb8cC87HS8",
+    "google_drive_view_url": "https://drive.google.com/file/d/1nyRnk--3BJaqY03nf4Mo3Rdb8cC87HS8/view?usp=sharing"
+  },
+  "acts": [
+    {
+      "act": "I",
+      "shots": "S01A..S04",
+      "frames": "0..551",
+      "time": "0.00 - 18.40s",
+      "engine": "blender_v17_ultra_engine.py"
+    },
+    {
+      "act": "II",
+      "shots": "S05..S08",
+      "frames": "552..1245",
+      "time": "18.40 - 41.55s",
+      "engine": "blender_v17_acts2to4_engine.py"
+    },
+    {
+      "act": "III",
+      "shots": "S09..S12",
+      "frames": "1246..1812",
+      "time": "41.55 - 60.40s",
+      "engine": "blender_v17_acts2to4_engine.py"
+    },
+    {
+      "act": "IV",
+      "shots": "S13..S16",
+      "frames": "1813..2297",
+      "time": "60.40 - 76.60s",
+      "engine": "blender_v17_acts2to4_engine.py"
+    }
+  ],
+  "shot_registry": [
+    {
+      "shot": "S05",
+      "frames": [
+        552,
+        713
+      ],
+      "scene": "neural_sem",
+      "shutter": 0.22,
+      "spp": 2
+    },
+    {
+      "shot": "S06",
+      "frames": [
+        714,
+        843
+      ],
+      "scene": "neural_sem",
+      "shutter": 0.24,
+      "spp": 2
+    },
+    {
+      "shot": "S07",
+      "frames": [
+        844,
+        1049
+      ],
+      "scene": "cambridge_lab",
+      "shutter": 0.2,
+      "spp": 2
+    },
+    {
+      "shot": "S08",
+      "frames": [
+        1050,
+        1245
+      ],
+      "scene": "cambridge_lab",
+      "shutter": 0.25,
+      "spp": 2
+    },
+    {
+      "shot": "S09",
+      "frames": [
+        1246,
+        1321
+      ],
+      "scene": "molt_adult",
+      "shutter": 0.2,
+      "spp": 2
+    },
+    {
+      "shot": "S10",
+      "frames": [
+        1322,
+        1392
+      ],
+      "scene": "molt_adult",
+      "shutter": 0.24,
+      "spp": 2
+    },
+    {
+      "shot": "S11",
+      "frames": [
+        1393,
+        1634
+      ],
+      "scene": "fracture",
+      "shutter": 0.24,
+      "spp": 2
+    },
+    {
+      "shot": "S12",
+      "frames": [
+        1635,
+        1812
+      ],
+      "scene": "molt_adult",
+      "shutter": 0.26,
+      "spp": 2
+    },
+    {
+      "shot": "S13",
+      "frames": [
+        1813,
+        1994
+      ],
+      "scene": "fillet_hist",
+      "shutter": 0.2,
+      "spp": 2
+    },
+    {
+      "shot": "S14",
+      "frames": [
+        1995,
+        2129
+      ],
+      "scene": "fillet_hist",
+      "shutter": 0.22,
+      "spp": 2
+    },
+    {
+      "shot": "S15",
+      "frames": [
+        2130,
+        2229
+      ],
+      "scene": "macro_leaf",
+      "shutter": 0.22,
+      "spp": 2
+    },
+    {
+      "shot": "S16",
+      "frames": [
+        2230,
+        2297
+      ],
+      "scene": "macro_leaf",
+      "shutter": 0.2,
+      "spp": 2
+    }
+  ],
+  "golden_frames": [
+    {
+      "file": "09_S05_neural_xray_resilin_f0640.jpg",
+      "shot": "S05",
+      "frame": 640,
+      "timestamp_sec": 21.33,
+      "focus": "Translucent neural X-ray action potential racing a sclerotized limb; sleek internal Neural_Spike_Orb glow"
+    },
+    {
+      "file": "10_S06_30us_tooth_canyon_f0780.jpg",
+      "shot": "S06",
+      "frame": 780,
+      "timestamp_sec": 26.0,
+      "focus": "30 us mechanical tooth canyon closure; hidden lock_orb seated inside the mesh seam"
+    },
+    {
+      "file": "11_S07_cambridge_forceps_tendon_f0970.jpg",
+      "shot": "S07",
+      "frame": 970,
+      "timestamp_sec": 32.33,
+      "focus": "Cambridge lab stainless micro-forceps pinching a single leg tendon on a dead nymph (hero prop scale truth)"
+    },
+    {
+      "file": "12_S08_dead_nymph_400g_snap_f1162.jpg",
+      "shot": "S08",
+      "frame": 1162,
+      "timestamp_sec": 38.73,
+      "focus": "Bilateral 400 G trigger snap on the forceps stage with lab bokeh falloff"
+    },
+    {
+      "file": "13_S09_final_molt_emergence_f1298.jpg",
+      "shot": "S09",
+      "frame": 1298,
+      "timestamp_sec": 43.27,
+      "focus": "WAIT. final molt dorsal emergence inside deep Villeneuve vacuum black"
+    },
+    {
+      "file": "14_S10_shed_gears_bullettime_f1360.jpg",
+      "shot": "S10",
+      "frame": 1360,
+      "timestamp_sec": 45.33,
+      "focus": "Bullet-time shed gear half-detaching at realistic 0.24 gear scale and orientation"
+    },
+    {
+      "file": "15_S11_broken_tooth_fracture_f1568.jpg",
+      "shot": "S11",
+      "frame": 1568,
+      "timestamp_sec": 52.27,
+      "focus": "Sharp asymmetric shark-fin chitin fracture shard (sheared_tooth_shard_v17.ply) held in the focal plane"
+    },
+    {
+      "file": "16_S12_adult_700g_hyperblast_f1742.jpg",
+      "shot": "S12",
+      "frame": 1742,
+      "timestamp_sec": 58.07,
+      "focus": "Winged adult Issus friction-pad 700 G hyper-blast with trailing vapor and motion-blur streak"
+    },
+    {
+      "file": "17_S13_sharkfin_fillet_hero_f1900.jpg",
+      "shot": "S13",
+      "frame": 1900,
+      "timestamp_sec": 63.33,
+      "focus": "Curved root-fillet hero cutaway: stress flows around the shark-fin fillet instead of the sharp notch"
+    },
+    {
+      "file": "18_S14_1957_brass_to_2013_f2060.jpg",
+      "shot": "S14",
+      "frame": 2060,
+      "timestamp_sec": 68.67,
+      "focus": "1957 vintage brass magnifier (IOR 1.02 thick-lens distortion) framing all three chitin teeth perfectly"
+    },
+    {
+      "file": "19_S15_botanical_garden_crane_f2180.jpg",
+      "shot": "S15",
+      "frame": 2180,
+      "timestamp_sec": 72.67,
+      "focus": "Botanical garden crane move back to the slumbering nymph, macro leaf horizon"
+    },
+    {
+      "file": "20_S16_mobius_loop_match_f2297.jpg",
+      "shot": "S16",
+      "frame": 2297,
+      "timestamp_sec": 76.57,
+      "focus": "Mobius loop match frame: pose, lens, and light align pixel-close with frame_0000"
+    }
+  ],
+  "regression_contract": {
+    "never_accept_below": [
+      "Visible hard-intersecting CSG primitive creature anatomy",
+      "Static camera hold longer than 3.0 s",
+      "Any 3-7 kHz ear-piercing metallic transient in the master",
+      "Top HUD telemetry boxes or dark subtitle pills over the 3D frame",
+      "Integrated loudness outside -16.5 .. -12.5 LUFS or true-peak above -1.0 dBTP",
+      "Visible loop seam between the last and first frame",
+      "Deliverables shipped without running scripts/verify_v16_gate.py",
+      "A deliverable without a recorded sha256 + verified +faststart"
+    ]
+  }
+}

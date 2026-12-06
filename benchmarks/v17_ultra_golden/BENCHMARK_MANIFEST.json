@@ -1,0 +1,55 @@
+{
+  "benchmark_version": "17.0.0",
+  "codename": "Autonomous Ultra Monarch",
+  "engine": "Headless Blender 4.5.17 LTS (CYCLES + OpenImageDenoise RGB_ALBEDO FAST + 3D Shutter Motion Blur + Linear Fog-Glow Optical Halation)",
+  "audio_master": "Spotify pedalboard 0.9.26 + pyloudnorm 0.2.0 (48 kHz 24-bit Binaural Foley + -14.1 LUFS / -1.0 dBTP BrickwallLimiter)",
+  "pilot_deliverable": {
+    "filename": "planthopper-gears-v17-ultra-pilot-20s.mp4",
+    "resolution": "1080x1920",
+    "fps": 30,
+    "frames": 552,
+    "duration_sec": 18.4,
+    "size_mib": 19.13,
+    "integrated_lufs": -14.1,
+    "google_drive_file_id": "1nyRnk--3BJaqY03nf4Mo3Rdb8cC87HS8",
+    "google_drive_view_url": "https://drive.google.com/file/d/1nyRnk--3BJaqY03nf4Mo3Rdb8cC87HS8/view?usp=sharing"
+  },
+  "golden_frames": [
+    {
+      "file": "01_S01A_macro_bokeh_cold_open_1080p.jpg",
+      "shot": "S01A",
+      "timestamp_sec": 1.2,
+      "focus": "Bokeh pollen particles, morning dewdrop meniscus, sculpted 4.2mm Issus coleoptratus nymph with Burley SSS and dorsal bristles"
+    },
+    {
+      "file": "02_S01B_cocked_hindleg_dive_1080p.jpg",
+      "shot": "S01B",
+      "timestamp_sec": 3.85,
+      "focus": "Extreme macro push onto cocked metathoracic hindleg prior to Zack-D pass-through dive"
+    },
+    {
+      "file": "03_S02A_swiss_horology_18k_1080p.jpg",
+      "shot": "S02A",
+      "timestamp_sec": 5.55,
+      "focus": "Twin 18k-gold spoked horological wheels, ruby jewel chatons, blued screws, and cool gunmetal-rhodium Geneva plate"
+    },
+    {
+      "file": "04_S02B_sem_resilin_bullettime_1080p.jpg",
+      "shot": "S02B",
+      "timestamp_sec": 7.6,
+      "focus": "False-color SEM cutaway with crimson striated muscles, white apodeme tendons, cyan pleural resilin catapult, and meshing 25 um 3D gear teeth"
+    },
+    {
+      "file": "05_S03B_400g_fpv_spoke_chase_1080p.jpg",
+      "shot": "S03B",
+      "timestamp_sec": 11.75,
+      "focus": "400 G ballistic FPV chase past CarbonFrameBike fork and spokes with Cycles 3D shutter motion blur and golden comet ribbon"
+    },
+    {
+      "file": "06_S04_gearless_yaw_corkscrew_1080p.jpg",
+      "shot": "S04",
+      "timestamp_sec": 17.4,
+      "focus": "Asymmetric +2.4 ms gearless misfire with 77-86 rev/s slow-motion yaw tumble and crimson corkscrew ribbon"
+    }
+  ]
+}

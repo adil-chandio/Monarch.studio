@@ -1,9 +1,22 @@
 """
-Monarch Studio V16 — Photorealistic Headless Blender 4.5 LTS (`CYCLES` + `OIDN`) SDK
-=====================================================================================
-Reusable building blocks for National Geographic / IMAX-grade 3D macro biology,
-horology/mechanical cutaways, Scanning Electron Micrographs (SEM), architectural
-scale scenes, and 1080x1920 broadcast documentary finishing.
+Monarch Studio V17 ("Autonomous Ultra Monarch") — Headless Blender 4.5 LTS (`CYCLES` + `OIDN`) SDK
+==================================================================================================
+Reusable cinema-grade building blocks for National Geographic / IMAX / Viral 3D Retention films:
+  - `sculpt_sdf`: Watertight Marching-Cubes SDF organic & micro-mechanical sculpting
+  - `cycles_materials`: Zero-ray-explosion Burley SSS chitin, compound eyes, false-color SEM shaders
+  - `scene_and_optics`: Headless CPU Cycles + OIDN config, HDRI IBL, mm-scale DOF, glTF sanitizer
+  - `imax_compositor`: 1080x1920 Lanczos + CAS finishing, Tofu-free HUD, float-safe FFmpeg encode
+  - `cinema_camera_rig` (V17): SecondOrderDynamics spring camera, post-aim FBM shake, Euler unwrap,
+    velocity-coupled wide-lens warp, and native Cycles 3D shutter motion blur F-curve baker
+  - `biomech_physics` (V17): Newton-3rd-law damped spring leaf recoil, ballistic dewdrop scatter,
+    3D macro bokeh pollen motes, and C1-continuous bullet-time speed-ramp curves
+  - `eargasm_sfx_engine` (V17.1): Sub-ms dry VO phrase aligner, Velvet ASMR organic Foley suite
+    (warm 42-1,150 Hz rosewood/water/silk/sub-heartbeat resonances, zero 3-7 kHz harshness),
+    binaural Haas ITD panning, hypnotic D-Dorian warm pad, sidechain ducking, and Spotify
+    `pedalboard` + `pyloudnorm` (-14.0 LUFS / -1.0 dBTP) studio mastering
+  - `retention_compositor` (V17.1): Blender 4.5 linear `CompositorNodeGlare` + `Lensdist` halation,
+    kinetic whip-zoom/flash transitions, and Clean-Screen Word-Synced Karaoke-Spring Kinetic
+    Typography (`build_viral_kinetic_cards` + `composite_viral_kinetic_captions`, zero HUD clutter)
 """
 
-__version__ = "16.0.0"
+__version__ = "17.3.0"
