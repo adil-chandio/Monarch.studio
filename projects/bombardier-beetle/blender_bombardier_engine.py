@@ -207,6 +207,8 @@ def main():
     ap.add_argument("--max-frames", type=int, default=0)
     ap.add_argument("--frame-step", type=int, default=1)
     ap.add_argument("--look-frame", type=float, default=0.55, help="fraction into the shot")
+    ap.add_argument("--range", default=None,
+                    help="absolute frame range for a shard worker, e.g. 120-240")
     a = ap.parse_args()
 
     RES["x"], RES["y"] = (int(v) for v in a.res.lower().split("x"))
@@ -235,6 +237,10 @@ def main():
             print(f"[{name}] lookdev frame {f} -> {out_dir}")
         else:
             frames = list(range(cfg["start"], cfg["end"] + 1, a.frame_step))
+            if a.range:
+                lo, _, hi = a.range.partition("-")
+                lo, hi = int(lo), int(hi or lo)
+                frames = [f for f in frames if lo <= f <= hi]
             if a.max_frames:
                 frames = frames[:a.max_frames]
             for f in frames:
