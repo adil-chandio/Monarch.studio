@@ -48,3 +48,4 @@ projects/injector-20s/frames/
 # 38 s cut: frame sequence and intermediates are rebuildable from compose_38s.py
 projects/planthopper-gears-38s/frames_38s/
 projects/planthopper-gears-38s/build/
+projects/bombardier-beetle/build/vo/
