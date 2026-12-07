@@ -45,3 +45,6 @@ media/planthopper-gears-v17-ultra-full-film.mp4
 media_tmp/
 # render frames are rebuildable; the master is the artifact
 projects/injector-20s/frames/
+# 38 s cut: frame sequence and intermediates are rebuildable from compose_38s.py
+projects/planthopper-gears-38s/frames_38s/
+projects/planthopper-gears-38s/build/
