@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "id": "injector-20s",
+  "title": "INJECTOR \u2014 first twenty seconds",
+  "fps": 24,
+  "frames": 480,
+  "duration_sec": 20.0,
+  "aspect": "16:9",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "render": {
+    "engine": "blender-bpy 4.5.17 LTS / Cycles CPU",
+    "resolution": [
+      640,
+      360
+    ],
+    "spp": 12,
+    "denoise": true,
+    "motion_blur": true,
+    "device": "2-core CPU"
+  },
+  "engines": [
+    "projects/injector-20s/engine.py"
+  ],
+  "build": {
+    "sets": 8,
+    "shots": 8,
+    "shot_lengths": "set by each shot's event, not by a slot"
+  },
+  "shots": {
+    "S01": {
+      "start": 0,
+      "end": 49,
+      "engine": "injector-20s:build_seam",
+      "lens": 85,
+      "spp": 12
+    },
+    "S02": {
+      "start": 50,
+      "end": 112,
+      "engine": "injector-20s:build_valve",
+      "lens": 85,
+      "spp": 12
+    },
+    "S03": {
+      "start": 113,
+      "end": 182,
+      "engine": "injector-20s:build_fluid",
+      "lens": 60,
+      "spp": 12
+    },
+    "S04": {
+      "start": 183,
+      "end": 222,
+      "engine": "injector-20s:build_chamber",
+      "lens": 75,
+      "spp": 12
+    },
+    "S05": {
+      "start": 223,
+      "end": 301,
+      "engine": "injector-20s:build_jet",
+      "lens": 70,
+      "spp": 12
+    },
+    "S06": {
+      "start": 302,
+      "end": 359,
+      "engine": "injector-20s:build_splash",
+      "lens": 50,
+      "spp": 12
+    },
+    "S07": {
+      "start": 360,
+      "end": 419,
+      "engine": "injector-20s:build_plate",
+      "lens": 55,
+      "spp": 12
+    },
+    "S08": {
+      "start": 420,
+      "end": 479,
+      "engine": "injector-20s:build_wide",
+      "lens": 45,
+      "spp": 12
+    }
+  },
+  "audio": {
+    "file": "projects/injector-20s/audio/injector_20s.wav",
+    "author": "projects/injector-20s/make_audio.py",
+    "cuts_read_from": "engine.py SHOTS table"
+  },
+  "deliverable": {
+    "file": "projects/injector-20s/injector-20s-1080p.mp4",
+    "duration_sec": 20.0
+  }
+}
