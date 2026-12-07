@@ -19,10 +19,15 @@
   },
   "audio": {
     "target_lufs": -14.0,
-    "measured_lufs": -14.0,
-    "true_peak_dbtp": -1.83,
-    "speech_sec": 25.49,
-    "speech_share": 0.67
+    "measured_lufs": -14.07,
+    "true_peak_dbtp": -1.0,
+    "speech_sec": 34.74,
+    "speech_share": 0.91,
+    "vo_lines": 13,
+    "max_vo_gap_sec": 0.28,
+    "median_vo_gap_sec": 0.12,
+    "onsets_per_sec": 4.71,
+    "notes": "gaps filled: 5 lines added back, scene ambience per set, whoosh on every cut, sub on six structural beats"
   },
   "shots": {
     "B01": {
@@ -157,7 +162,7 @@
   "deliverable": {
     "file": "media/planthopper-gears-38s.mp4",
     "duration_sec": 38.0,
-    "size_mib": 45.1,
+    "size_mib": 45.0,
     "resolution": [
       1080,
       1920

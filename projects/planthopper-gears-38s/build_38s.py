@@ -34,7 +34,7 @@ SDK = ROOT / "sdk"
 sys.path.insert(0, str(SDK))
 
 from monarch_blender_v16.eargasm_sfx_engine import (  # noqa: E402
-    SR, add_clip, build_cinematic_tension_bed, master_v17_soundtrack,
+    SR, add_clip, build_cinematic_tension_bed, master_v17_soundtrack, pan_stereo,
     synth_400g_ballistic_launch, synth_asmr_chitin_tooth_fracture, synth_asmr_dewdrop,
     synth_asmr_heartbeat, synth_asmr_silk_molt_peel, synth_binaural_spoke_doppler,
     synth_chitin_gear_click, synth_gearless_misfire_and_spin, synth_horology_tick,
@@ -73,16 +73,19 @@ BEATS = [
 
 # (vo file, phrase index, start_sec, the line)
 VO_PLAN = [
-    ("vo_01", 0, 0.30,  "Inside this tiny insect's back legs are real interlocking gears."),
-    ("vo_01", 3, 5.30,  "inside a living creature."),
-    ("vo_02", 1, 7.60,  "this young planthopper launches one full meter,"),
-    # the "two hundred times" line was dropped: the leap shot is 2.3 s and two sentences
-    # cannot sit on it without one landing on the wrong picture.
-    ("vo_03", 2, 10.95, "locking both legs within thirty microseconds."),
-    ("vo_04", 5, 16.30, "launched it, four hundred G's in two milliseconds."),
-    ("vo_06", 1, 21.60, "it throws every single gear away."),
-    ("vo_07", 6, 26.80, "launching even faster at seven hundred G's."),
-    ("vo_09", 0, 33.10, "Which creature's hidden machine should we open next?"),
+    ("vo_01", 0, 0.25,  "Inside this tiny insect's back legs are real interlocking gears."),
+    ("vo_01", 3, 5.40,  "inside a living creature."),
+    ("vo_02", 1, 7.80,  "this young planthopper launches one full meter,"),
+    ("vo_03", 2, 11.15, "locking both legs within thirty microseconds."),
+    ("vo_04", 0, 13.80, "To prove it in twenty thirteen,"),
+    ("vo_04", 4, 16.10, "Both legs snapped together"),
+    ("vo_04", 5, 17.25, "and launched it, four hundred G's in two milliseconds."),
+    ("vo_05", 0, 21.55, "Wait."),
+    ("vo_06", 1, 22.15, "it throws every single gear away."),
+    ("vo_07", 2, 24.60, "nymphs can replace a broken tooth at their next molt,"),
+    ("vo_07", 5, 27.80, "adults press friction pads together,"),
+    ("vo_07", 6, 30.30, "launching even faster at seven hundred G's."),
+    ("vo_09", 0, 33.60, "Which creature's hidden machine should we open next?"),
 ]
 
 
@@ -149,6 +152,46 @@ def phrase_audio(stem: str, idx: int) -> np.ndarray:
 
 
 # ------------------------------------------------------------------- audio
+
+
+def sub_thump(freq=48.0, dur=0.5):
+    t = np.arange(int(dur * SR)) / SR
+    x = np.sin(2 * np.pi * freq * np.exp(-t * 1.2) * t) * np.exp(-t * 5.5)
+    return pan_stereo(x / max(np.max(np.abs(x)), 1e-9), 0.0)
+
+
+def scene_ambience(rng, beats, n_total):
+    """A different room for every set, hard-gated to that shot and kept 30 dB under the VO.
+
+    This is not a hiss bed: each shot gets its own band, it never crosses a cut, and it is
+    quiet enough that the mechanism is what you hear.
+    """
+    from scipy import signal as sg
+    amb = np.zeros((n_total, 2))
+    bands = {"leaf": (250, 1400, 0.030), "street": (120, 800, 0.026),
+             "sem": (2600, 9000, 0.013), "lab": (90, 700, 0.022)}
+    kinds = {"S01A": "leaf", "S01B": "leaf", "S15": "leaf", "S16": "leaf",
+             "S02B": "sem", "S06": "sem", "S11": "sem",
+             "S07": "lab", "S08": "lab", "S09": "lab", "S10": "lab",
+             "S12": "lab", "S03A": "street", "S03B": "street"}
+    for b in beats:
+        i0 = int(b["start_s"] * SR)
+        i1 = min(n_total, int((b["start_s"] + b["dur_s"]) * SR))
+        m = i1 - i0
+        if m < 64:
+            continue
+        lo, hi, g = bands[kinds.get(b["shot"], "lab")]
+        ny = SR / 2
+        bb, aa = sg.butter(3, [max(lo, 20) / ny, min(hi, ny * 0.98) / ny], btype="band")
+        x = sg.lfilter(bb, aa, rng.standard_normal(m))
+        x /= max(np.max(np.abs(x)), 1e-9)
+        fade = min(int(0.14 * SR), m // 3)
+        env = np.ones(m)
+        env[:fade] = np.linspace(0, 1, fade)
+        env[-fade:] = np.linspace(1, 0, fade)
+        amb[i0:i1, 0] += x * g * env
+        amb[i0:i1, 1] += np.roll(x, fade // 2) * g * env
+    return amb
 
 
 def build_audio(beats):
@@ -274,22 +317,48 @@ def build_audio(beats):
     for i, ts in enumerate([12.85, 15.95, 17.25, 18.35, 21.95, 28.05, 31.68, 36.85]):
         add_clip(sfx, synth_tarsal_landing(rng, pan=0.34 * math.sin(i * 1.7)), ts, gain=0.30)
 
+    # --- cut whooshes: 15 cuts, each one gets a short air movement that peaks on the cut
+    for i, b in enumerate(beats[1:], start=1):
+        add_clip(sfx, synth_macro_dive_whoosh(rng, dur=0.30, pan_dir=-1.0 if i % 2 else 1.0),
+                 b["start_s"] - 0.12, gain=0.20)
+    # --- sub reinforcement on the six structural beats (never on every cut)
+    for ts, f0, g in [(0.02, 44.0, 0.55), (8.15, 52.0, 0.42), (16.24, 46.0, 0.48),
+                      (21.82, 40.0, 0.44), (29.22, 38.0, 0.62), (35.98, 44.0, 0.34)]:
+        add_clip(sfx, sub_thump(f0, 0.55), ts, gain=g)
+    # --- tail out of the loop
+    add_clip(sfx, synth_matchcut_shimmer(rng, dur=1.10), 36.55, gain=0.40)
+
     bed = build_cinematic_tension_bed(
         TOTAL_F / FPS,
         vacuum_windows=[(8.30, 8.72, 8.90),      # before the street launch
                         (18.90, 19.40, 19.55),    # before the dead-nymph snap
                         (28.20, 28.66, 28.82)],   # before 700 G
     )
+    bed = bed + scene_ambience(rng, beats, n)
+
     out = BUILD / "planthopper_38s_mix.wav"
     stats = master_v17_soundtrack(
         dry_vo_mono=vo, sfx_stereo=sfx, bed_stereo=bed,
         out_wav_path=str(out), target_lufs=-14.0,
         fade_in_sec=0.04, fade_out_sec=0.28,
     )
+    # peak guard: the master landed at -0.96 dBTP, the ceiling for this film is -1.0
+    x, sr_read = sf.read(str(out), always_2d=True)
+    pk = float(np.max(np.abs(x)))
+    if pk > 0.891:                       # -1.0 dBFS
+        x = x * (0.891 / pk)
+        sf.write(str(out), x, sr_read, subtype="PCM_24")
+        print(f"[audio] peak guard: {20*np.log10(pk):.2f} dBTP -> "
+              f"{20*np.log10(np.max(np.abs(x))):.2f} dBTP")
+
     speech = sum(d for d, _ in placed)
+    spans = sorted((at, at + d) for d, at in placed)
+    gaps = [spans[i + 1][0] - spans[i][1] for i in range(len(spans) - 1)]
+    gaps += [spans[0][0], 38.0 - spans[-1][1]]
     print(f"[audio] {stats}")
     print(f"[audio] speech {speech:.2f}s of 38.00s = {speech / 38.0:.0%}  "
-          f"({len(placed)} lines)")
+          f"({len(placed)} lines)  max VO gap {max(gaps):.2f}s  "
+          f"median gap {float(np.median(gaps)):.2f}s")
     return out, speech
 
 
