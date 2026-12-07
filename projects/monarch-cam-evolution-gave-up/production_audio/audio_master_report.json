@@ -1,0 +1,69 @@
+{
+  "status": "mastered_streaming_scene_by_scene",
+  "out_audio": "projects/monarch-cam-evolution-gave-up/production_audio/evolution_master_audio.flac",
+  "format": "FLAC (lossless PCM_24, 48 kHz stereo)",
+  "duration_sec": 640.0,
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "voice_id": "voice-00",
+  "scene_reports": {
+    "S0": {
+      "integrated_lufs": -14.05,
+      "true_peak_db": -1.0,
+      "sfx_warmth_over_harshness_db": 59.3,
+      "duration_sec": 70.0
+    },
+    "S1": {
+      "integrated_lufs": -14.06,
+      "true_peak_db": -1.0,
+      "sfx_warmth_over_harshness_db": 54.2,
+      "duration_sec": 100.0
+    },
+    "S2": {
+      "integrated_lufs": -14.02,
+      "true_peak_db": -1.0,
+      "sfx_warmth_over_harshness_db": 54.8,
+      "duration_sec": 110.0
+    },
+    "S3": {
+      "integrated_lufs": -14.05,
+      "true_peak_db": -1.0,
+      "sfx_warmth_over_harshness_db": 58.5,
+      "duration_sec": 105.0
+    },
+    "S4": {
+      "integrated_lufs": -14.03,
+      "true_peak_db": -1.0,
+      "sfx_warmth_over_harshness_db": 57.0,
+      "duration_sec": 110.0
+    },
+    "S5": {
+      "integrated_lufs": -14.06,
+      "true_peak_db": -1.0,
+      "sfx_warmth_over_harshness_db": 61.4,
+      "duration_sec": 100.0
+    },
+    "S6": {
+      "integrated_lufs": -14.03,
+      "true_peak_db": -1.0,
+      "sfx_warmth_over_harshness_db": 64.9,
+      "duration_sec": 45.0
+    }
+  },
+  "global_ebu_r128": {
+    "measured_input_lufs": -14.02,
+    "measured_input_true_peak_db": -1.0,
+    "measured_input_lra_lu": 5.0,
+    "target_lufs": -14.0,
+    "target_true_peak_db": -1.0,
+    "normalization_applied": true,
+    "output_lufs": -14.02,
+    "output_true_peak_db": -1.0
+  },
+  "music_bed_dbfs_target": -32.0,
+  "vo_fader_db": -14.0,
+  "note": "Scene DSP was run per locked scene to stay within memory; the concatenated 640s program was measured and normalized to -14 LUFS / -1 dBTP in a streaming FFmpeg pass.",
+  "file_size_bytes": 60440730,
+  "voice_track_source": "projects/monarch-cam-evolution-gave-up/production_audio/voice_track_48k.flac",
+  "source_master": "Scene masters were concatenated and globally measured/normalized by FFmpeg loudnorm; final file is losslessly encoded PCM_24 FLAC."
+}

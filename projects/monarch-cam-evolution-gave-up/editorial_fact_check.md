@@ -1,0 +1,60 @@
+# Editorial fact-check and VO clearance — 5 Animals Evolution Clearly Gave Up On
+
+**Source script:** Monarch Cam Production Bible v1, received 2026-12-07.
+**Runtime/timing:** locked at 640 seconds / 15,360 frames / 24 fps. Narration wording was revised conservatively within existing slots; no scene, shot, caption, chapter, or impact window moved.
+**VO status:** the asset manifest identifies `assets/vo/v17/vo_01.wav`–`vo_09.wav` as locked studio-dry narration for the separate V17 reference film; they are not approved for this Monarch Cam project. They total 82.94 seconds and cannot cover this 640-second read. On 2026-12-07, the user authorized same-slot fact-safe edits and selected synthetic English narrator `voice-00`. All seven 24 kHz mono clips were freshly generated from the current approved script and are preserved in `production_audio/voiceover_clips/`; the exact 640-second, 48 kHz mono voice track and stereo audio master are preserved losslessly in `production_audio/`. Slot conformance is verified, and the master measures −14.02 LUFS / −1.00 dBTP. The full outro wording is retained and time-compressed by 2% to fit the existing S6 slot; no words or timing windows were removed or moved. A trustworthy word-for-word acoustic transcript audit remains pending because the available local ASR was not reliable enough for sign-off.
+**Scope:** retain the fact-safe same-slot wording and all timing locks. The audio master is ready for final mux; final picture render, full-film QA, and final delivery remain outstanding.
+
+## Decisions that can be applied without moving a cue
+
+- The user has authorized conservative fact-safe narration corrections within the existing story beats. Preserve the runtime and do not shift scene, shot, caption, chapter, music, or impact timing.
+- Do not present an unqualified number, species-wide superlative, or disputed behavior as a measured fact in graphics. The director plan calls for holding affected counters/comparison graphics until source and VO clearance.
+- X-rays, anatomy, counters, and brain illustrations are authored visual explanations, not scans or direct measurements. No gore, wound, animal distress, or combat contact is staged.
+- The production builder's babirusa callback caption is **“PIG RETURNS”** from 495–525 seconds; it remains in the same locked window. Fact-safe keyword-card revisions below also preserve every existing caption window.
+- The picture-only render may proceed while VO is completed. The 640-second audio master is now measured and ready, but final mux/upload remain on hold until the picture render finishes, full-film QA passes, and the narration receives a reliable word-for-word review. Synthetic VO is authorized; the unrelated V17 recordings remain prohibited for this film.
+
+## Claim-by-claim review
+
+| Bible VO / on-screen shorthand | Evidence reviewed | Editorial status and visual treatment |
+|---|---|---|
+| Sloth muscle is “a QUARTER of what a mammal its size should have”; revised card `25–30% BODY MASS` | The source reviewed describes sloth muscle mass around 25–30% of body mass versus roughly 40–45% in many mammals. It does not establish a universal “should have” benchmark. [Nature Institute](https://www.natureinstitute.org/article/craig-holdrege/what-does-it-mean-to-be-a-sloth) | **Revised in the authorized script.** Narration gives the comparative 25–30% vs. 40–45% ranges and removes the normative “should have” claim. Keep visuals neutral; no missing-muscle meter or universal “correct” body. |
+| Sloth top sprint is “about half a meter per second” | The peer-reviewed locomotion abstract reviewed gives comparative modes, not a top-speed number. Popular speed figures conflict. [Young et al. (2023)](https://pubmed.ncbi.nlm.nih.gov/36747379/) · [Guinness popular record page](https://www.guinnessworldrecords.com/world-records/70459-slowest-mammal) | **Removed from revised script.** Keep the speed claim and speedometer out of narration/graphics unless a primary source is cleared. |
+| Moths and algae in sloth fur; the sloth “snacks on” algae | The 2014 study supports links among sloth moths, nitrogen, and fur algae; the algae were digestible and lipid-rich. It does not establish universal grazing or the size of a nutritional benefit. [Pauli et al. (2014)](https://royalsocietypublishing.org/doi/10.1098/rspb.2013.3006) | **Qualified in revised script.** It describes moth/algae co-occurrence and explicitly avoids a universal feeding claim; do not depict algae consumption as universal. |
+| A leaf can take up to 30 days to pass; revised card `MAX 30 DAYS` | Marker trials reported 11–30 days, with a 16-day average; the top value needs species and measurement context. [Sloth Sanctuary](https://www.slothsanctuary.com/research/sloth-digestion) | **Qualified in revised script.** It says “in some studies” and “up to 30 days”; retain the measurement context and avoid a universal counter. |
+| Panda cub is about 1/900 its mother’s weight; revised card `ABOUT 1:900` | Smithsonian gives about 1/900 as an educational shorthand. Individual examples vary (including reported ratios of 1:1,256 and 1:783). [Smithsonian National Zoo](https://nationalzoo.si.edu/animals/giant-panda) · [Smithsonian cub update](https://nationalzoo.si.edu/news/smithsonians-national-zoo-giant-panda-cub-update-aug-25) | **Supported as approximate, not exact.** Keep “roughly/about” in narration; any visual scale must not imply a universal exact ratio. |
+| Koala brain is “the smoothest of any mammal its size”; “wrinkles are what make brains smart”; revised card `BRAIN SHAPE` | A 1998 sample reports brain/body weights but no species-wide folding superlative or intelligence measure. A 2026 MRI describes one mature female koala as lissencephalic; it does not establish a comparison or intelligence claim. [De Miguel & Henneberg (1998), DOI 10.1071/AM98315](https://doi.org/10.1071/AM98315) · [Goh et al. (2026)](https://pubmed.ncbi.nlm.nih.gov/41970057/) | **Qualified in revised script.** It attributes the description to one MRI study and states brain-fold shape is not an intelligence score. No species-wide superlative or intelligence inference. |
+| Koalas “barely drink water” / the name is often translated as “no water” | Koalas usually obtain water from leaves/dew, but wild koalas have been observed drinking rainwater running down trunks. [NSW Government](https://www.environment.nsw.gov.au/topics/animals-and-plants/native-animal-facts/koala) · [Mella et al. (2020)](https://doi.org/10.1111/eth.13032) | **Qualified in revised script.** It says koalas usually get much of their water from leaves; preserve “usually” and do not imply they never drink. The name translation remains framed as “often translated.” |
+| Kākāpōs freeze when scared; the strategy worked in a predator-free island context | DOC says freezing is camouflage against sight-hunting predators such as Haast’s eagle/Eyles harrier, not introduced mammals that hunt by smell. [DOC kākāpō behaviour](https://www.doc.govt.nz/nature/native-animals/birds/birds-a-z/kakapo/behaviour/) | **Context included in revised script.** It distinguishes sight-hunting birds from introduced mammals using smell. Do not imply a fall from a tree; the renderer’s gag stays a controlled ground-level topple. |
+| “Roughly 250 kakapos” and “Every single one is named”; revised card `RESCUE NOT DESIGN` | DOC’s 2026-09-01 release reports **325** birds after adding 90 chicks and says some 2026 chicks were still to be named. [DOC population release](https://www.doc.govt.nz/news/media-releases/2026-media-releases/kakapo-population-reaches-new-milestone/) | **Corrected in the authorized script and registry.** Use the dated September 2026 DOC count of 325 and note that some chicks were unnamed; the caption remains `RESCUE NOT DESIGN` without an undated count. Do not reintroduce 250 or “every bird named.” |
+| Some male babirusa tusks curve inward; tusks are a fighting tool and “lock and wrestle” | MacKinnon’s 1981 study proposed a protective/interlocking role in some forms. San Diego Zoo describes males boxing with forehooves and tusks as fragile/not well suited to combat. The behavior’s function remains disputed. [MacKinnon (1981)](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1365-2907.1981.tb00245.x) · [San Diego Zoo](https://animals.sandiegozoo.org/animals/babirusa) | **Qualified in revised script.** Skull penetration is described as exceptional and interlocking as a debated hypothesis. Do not depict combat as settled/typical; the director plan specifies a non-contact tableau/wear inserts. |
+
+## Applied edits and remaining approval
+
+**User authorization received 2026-12-07:** conservatively correct disputed claims in their existing slots and use a newly auditioned synthetic English narrator; no timing windows may move.
+
+Applied in `vo_script.md`:
+1. Replaced the sloth's normative muscle comparison with a measured 25–30% vs. 40–45% comparison; removed the unsupported sprint speed; narrowed moth/algae wording to co-occurrence; framed the 30-day digestion maximum as a study result.
+2. Kept the panda ratio explicitly approximate.
+3. Replaced the koala brain superlative/intelligence inference with a single-MRI description and an explicit caution; changed water wording to “usually”; softened the eucalyptus competition claim.
+4. Added sight-hunting bird context to kākāpō freezing, removed the tree-fall claim, corrected the land-mammal context, and replaced the stale count/name claim with a dated DOC figure (325 in September 2026; some chicks still unnamed).
+5. Reframed babirusa tusk interlocking as a debated hypothesis and retained the “exception, not the rule” qualification.
+
+**Current production status (2026-12-07):** the user selected synthetic English voice `voice-00`. All seven source clips were freshly generated from this current script and are preserved at 24 kHz mono: S0 44.32s, S1 63.12s, S2 67.08s, S3 64.28s, S4 77.00s, S5 47.84s, and S6 44.84s after a 2% pitch-preserving tempo fit. The full 101-word outro is retained; no words were removed. The exact 640-second assembly is lossless 48 kHz mono FLAC. The stereo lossless master measures −14.02 LUFS / −1.00 dBTP. Slot timing and audio mastering are verified; a word-for-word acoustic transcript review is not signed off because local PocketSphinx output was too inaccurate to validate the spoken content. Full picture render and master QA remain pending.
+
+**Visual boundary review:** the current code was freshly rendered at S4_01 frame 9539, S6_02 frame 14880, and S6_03 frame 15359 (640×360 preview). The S4 ship is hidden in S4_01; the prior S6_01 lineup is absent at the S6_02 boundary; the beetle is visible at the S6_03 final frame. This clears those three tested frames only; full-film render QA remains pending.
+
+Do not use the V17 reference-film WAVs as this project's VO.
+
+## References retained for production review
+
+- [Smithsonian National Zoo — Giant panda](https://nationalzoo.si.edu/animals/giant-panda)
+- [Smithsonian — 50 panda facts](https://nationalzoo.si.edu/animals/news/50-panda-facts-celebrate-50-years-giant-pandas-smithsonians-national-zoo)
+- [DOC — kākāpō population reaches new milestone (2026-09-01)](https://www.doc.govt.nz/news/media-releases/2026-media-releases/kakapo-population-reaches-new-milestone/)
+- [DOC — kākāpō behaviour](https://www.doc.govt.nz/nature/native-animals/birds/birds-a-z/kakapo/behaviour/)
+- [Pauli et al. — sloth moth/algae mutualism (2014)](https://royalsocietypublishing.org/doi/10.1098/rspb.2013.3006)
+- [Young et al. — sloth locomotion (2023)](https://pubmed.ncbi.nlm.nih.gov/36747379/)
+- [De Miguel & Henneberg — koala brain and body weights (1998)](https://doi.org/10.1071/AM98315)
+- [Goh et al. — single-koala MRI (2026)](https://pubmed.ncbi.nlm.nih.gov/41970057/)
+- [NSW Government — koala water behavior](https://www.environment.nsw.gov.au/topics/animals-and-plants/native-animal-facts/koala)
+- [MacKinnon — babirusa tusks (1981)](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1365-2907.1981.tb00245.x)
+- [San Diego Zoo — babirusa](https://animals.sandiegozoo.org/animals/babirusa)

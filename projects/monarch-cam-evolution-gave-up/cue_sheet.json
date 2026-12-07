@@ -1,0 +1,758 @@
+{
+  "fps": 24,
+  "cues": [
+    {
+      "type": "riser",
+      "start_frame": 24,
+      "end_frame": 72,
+      "start_sec": 1.0,
+      "end_sec": 3,
+      "duration_frames": 48,
+      "event": "xray_peel_reveal",
+      "note": "2-second rise ends on reveal cut with impact"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 69,
+      "time_sec": 2.875,
+      "cut_frame": 72,
+      "note": "peak 3 frames before S0_02 cut"
+    },
+    {
+      "type": "impact_hit",
+      "frame": 72,
+      "time_sec": 3,
+      "event": "xray_peel_reveal",
+      "ramp_start_frame": 60,
+      "impact_frame": 72,
+      "ramp_end_frame": 84,
+      "speed_profile": "250% approach -> 25% at reveal -> curved recovery"
+    },
+    {
+      "type": "riser",
+      "start_frame": 120,
+      "end_frame": 168,
+      "start_sec": 5.0,
+      "end_sec": 7,
+      "duration_frames": 48,
+      "event": "tusk_contact_reveal",
+      "note": "2-second rise ends on reveal cut with impact"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 165,
+      "time_sec": 6.875,
+      "cut_frame": 168,
+      "note": "peak 3 frames before S0_03 cut"
+    },
+    {
+      "type": "impact_hit",
+      "frame": 168,
+      "time_sec": 7,
+      "event": "tusk_contact_reveal",
+      "ramp_start_frame": 156,
+      "impact_frame": 168,
+      "ramp_end_frame": 180,
+      "speed_profile": "250% approach -> 25% at reveal -> curved recovery"
+    },
+    {
+      "type": "riser",
+      "start_frame": 288,
+      "end_frame": 336,
+      "start_sec": 12.0,
+      "end_sec": 14,
+      "duration_frames": 48,
+      "event": "title_slam",
+      "note": "2-second rise ends on reveal cut with impact"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 333,
+      "time_sec": 13.875,
+      "cut_frame": 336,
+      "note": "peak 3 frames before S0_04 cut"
+    },
+    {
+      "type": "impact_hit",
+      "frame": 336,
+      "time_sec": 14,
+      "event": "title_slam",
+      "ramp_start_frame": 324,
+      "impact_frame": 336,
+      "ramp_end_frame": 348,
+      "speed_profile": "250% approach -> 25% at reveal -> curved recovery"
+    },
+    {
+      "type": "riser",
+      "start_frame": 432,
+      "end_frame": 480,
+      "start_sec": 18.0,
+      "end_sec": 20,
+      "duration_frames": 48,
+      "event": "tease_muscle",
+      "note": "2-second rise ends on reveal cut with impact"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 477,
+      "time_sec": 19.875,
+      "cut_frame": 480,
+      "note": "peak 3 frames before S0_05 cut"
+    },
+    {
+      "type": "impact_hit",
+      "frame": 480,
+      "time_sec": 20,
+      "event": "tease_muscle",
+      "ramp_start_frame": 468,
+      "impact_frame": 480,
+      "ramp_end_frame": 492,
+      "speed_profile": "250% approach -> 25% at reveal -> curved recovery"
+    },
+    {
+      "type": "riser",
+      "start_frame": 528,
+      "end_frame": 576,
+      "start_sec": 22.0,
+      "end_sec": 24,
+      "duration_frames": 48,
+      "event": "tease_wrong_food",
+      "note": "2-second rise ends on reveal cut with impact"
+    },
+    {
+      "type": "impact_hit",
+      "frame": 576,
+      "time_sec": 24,
+      "event": "tease_wrong_food",
+      "ramp_start_frame": 564,
+      "impact_frame": 576,
+      "ramp_end_frame": 588,
+      "speed_profile": "250% approach -> 25% at reveal -> curved recovery"
+    },
+    {
+      "type": "riser",
+      "start_frame": 624,
+      "end_frame": 672,
+      "start_sec": 26.0,
+      "end_sec": 28,
+      "duration_frames": 48,
+      "event": "tease_smooth_brain",
+      "note": "2-second rise ends on reveal cut with impact"
+    },
+    {
+      "type": "impact_hit",
+      "frame": 672,
+      "time_sec": 28,
+      "event": "tease_smooth_brain",
+      "ramp_start_frame": 660,
+      "impact_frame": 672,
+      "ramp_end_frame": 684,
+      "speed_profile": "250% approach -> 25% at reveal -> curved recovery"
+    },
+    {
+      "type": "riser",
+      "start_frame": 720,
+      "end_frame": 768,
+      "start_sec": 30.0,
+      "end_sec": 32,
+      "duration_frames": 48,
+      "event": "tease_flightless",
+      "note": "2-second rise ends on reveal cut with impact"
+    },
+    {
+      "type": "impact_hit",
+      "frame": 768,
+      "time_sec": 32,
+      "event": "tease_flightless",
+      "ramp_start_frame": 756,
+      "impact_frame": 768,
+      "ramp_end_frame": 780,
+      "speed_profile": "250% approach -> 25% at reveal -> curved recovery"
+    },
+    {
+      "type": "riser",
+      "start_frame": 816,
+      "end_frame": 864,
+      "start_sec": 34.0,
+      "end_sec": 36,
+      "duration_frames": 48,
+      "event": "tease_tusks",
+      "note": "2-second rise ends on reveal cut with impact"
+    },
+    {
+      "type": "impact_hit",
+      "frame": 864,
+      "time_sec": 36,
+      "event": "tease_tusks",
+      "ramp_start_frame": 852,
+      "impact_frame": 864,
+      "ramp_end_frame": 876,
+      "speed_profile": "250% approach -> 25% at reveal -> curved recovery"
+    },
+    {
+      "type": "silence",
+      "start_frame": 945,
+      "end_frame": 957,
+      "start_sec": 39.375,
+      "end_sec": 39.875,
+      "label": "S0 loop-open silence",
+      "duration_frames": 12,
+      "note": "silence ends before the mandatory pre-cut whoosh peak"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 957,
+      "time_sec": 39.875,
+      "cut_frame": 960,
+      "note": "peak 3 frames before S0_06 cut"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 1677,
+      "time_sec": 69.875,
+      "cut_frame": 1680,
+      "note": "peak 3 frames before S1_01 cut"
+    },
+    {
+      "type": "riser",
+      "start_frame": 1968,
+      "end_frame": 2016,
+      "start_sec": 82.0,
+      "end_sec": 84,
+      "duration_frames": 48,
+      "event": "sloth_quarter_stat",
+      "note": "2-second rise ends on reveal cut with impact"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 2013,
+      "time_sec": 83.875,
+      "cut_frame": 2016,
+      "note": "peak 3 frames before S1_02 cut"
+    },
+    {
+      "type": "impact_hit",
+      "frame": 2016,
+      "time_sec": 84,
+      "event": "sloth_quarter_stat",
+      "ramp_start_frame": 2004,
+      "impact_frame": 2016,
+      "ramp_end_frame": 2028,
+      "speed_profile": "250% approach -> 25% at reveal -> curved recovery"
+    },
+    {
+      "type": "riser",
+      "start_frame": 2472,
+      "end_frame": 2520,
+      "start_sec": 103.0,
+      "end_sec": 105,
+      "duration_frames": 48,
+      "event": "moth_algae_macro",
+      "note": "2-second rise ends on reveal cut with impact"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 2517,
+      "time_sec": 104.875,
+      "cut_frame": 2520,
+      "note": "peak 3 frames before S1_03 cut"
+    },
+    {
+      "type": "impact_hit",
+      "frame": 2520,
+      "time_sec": 105,
+      "event": "moth_algae_macro",
+      "ramp_start_frame": 2508,
+      "impact_frame": 2520,
+      "ramp_end_frame": 2532,
+      "speed_profile": "250% approach -> 25% at reveal -> curved recovery"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 3117,
+      "time_sec": 129.875,
+      "cut_frame": 3120,
+      "note": "peak 3 frames before S1_04 cut"
+    },
+    {
+      "type": "silence",
+      "start_frame": 3705,
+      "end_frame": 3717,
+      "start_sec": 154.375,
+      "end_sec": 154.875,
+      "label": "S1 rating-slam silence",
+      "duration_frames": 12,
+      "note": "silence ends before the mandatory pre-cut whoosh peak"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 3717,
+      "time_sec": 154.875,
+      "cut_frame": 3720,
+      "note": "peak 3 frames before S1_05 cut"
+    },
+    {
+      "type": "impact_hit",
+      "frame": 3720,
+      "time_sec": 155,
+      "event": "sloth_rating",
+      "ramp_start_frame": 3708,
+      "impact_frame": 3720,
+      "ramp_end_frame": 3732,
+      "speed_profile": "250% approach -> 25% at reveal -> curved recovery"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 4077,
+      "time_sec": 169.875,
+      "cut_frame": 4080,
+      "note": "peak 3 frames before S2_01 cut"
+    },
+    {
+      "type": "riser",
+      "start_frame": 4560,
+      "end_frame": 4608,
+      "start_sec": 190.0,
+      "end_sec": 192,
+      "duration_frames": 48,
+      "event": "panda_rehook",
+      "note": "2-second rise ends on reveal cut with impact"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 4605,
+      "time_sec": 191.875,
+      "cut_frame": 4608,
+      "note": "peak 3 frames before S2_02 cut"
+    },
+    {
+      "type": "impact_hit",
+      "frame": 4608,
+      "time_sec": 192,
+      "event": "panda_rehook",
+      "ramp_start_frame": 4596,
+      "impact_frame": 4608,
+      "ramp_end_frame": 4620,
+      "speed_profile": "250% approach -> 25% at reveal -> curved recovery"
+    },
+    {
+      "type": "silence",
+      "start_frame": 5265,
+      "end_frame": 5277,
+      "start_sec": 219.375,
+      "end_sec": 219.875,
+      "label": "S2 baby-size stat silence",
+      "duration_frames": 12,
+      "note": "silence ends before the mandatory pre-cut whoosh peak"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 5277,
+      "time_sec": 219.875,
+      "cut_frame": 5280,
+      "note": "peak 3 frames before S2_03 cut"
+    },
+    {
+      "type": "impact_hit",
+      "frame": 5280,
+      "time_sec": 220,
+      "event": "panda_birth_scale",
+      "ramp_start_frame": 5268,
+      "impact_frame": 5280,
+      "ramp_end_frame": 5292,
+      "speed_profile": "250% approach -> 25% at reveal -> curved recovery"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 5805,
+      "time_sec": 241.875,
+      "cut_frame": 5808,
+      "note": "peak 3 frames before S2_04 cut"
+    },
+    {
+      "type": "riser",
+      "start_frame": 6384,
+      "end_frame": 6432,
+      "start_sec": 266.0,
+      "end_sec": 268,
+      "duration_frames": 48,
+      "event": "panda_rating",
+      "note": "2-second rise ends on reveal cut with impact"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 6429,
+      "time_sec": 267.875,
+      "cut_frame": 6432,
+      "note": "peak 3 frames before S2_05 cut"
+    },
+    {
+      "type": "impact_hit",
+      "frame": 6432,
+      "time_sec": 268,
+      "event": "panda_rating",
+      "ramp_start_frame": 6420,
+      "impact_frame": 6432,
+      "ramp_end_frame": 6444,
+      "speed_profile": "250% approach -> 25% at reveal -> curved recovery"
+    },
+    {
+      "type": "riser",
+      "start_frame": 6672,
+      "end_frame": 6720,
+      "start_sec": 278.0,
+      "end_sec": 280,
+      "duration_frames": 48,
+      "event": "koala_rehook",
+      "note": "2-second rise ends on reveal cut with impact"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 6717,
+      "time_sec": 279.875,
+      "cut_frame": 6720,
+      "note": "peak 3 frames before S3_01 cut"
+    },
+    {
+      "type": "impact_hit",
+      "frame": 6720,
+      "time_sec": 280,
+      "event": "koala_rehook",
+      "ramp_start_frame": 6708,
+      "impact_frame": 6720,
+      "ramp_end_frame": 6732,
+      "speed_profile": "250% approach -> 25% at reveal -> curved recovery"
+    },
+    {
+      "type": "silence",
+      "start_frame": 7300,
+      "end_frame": 7317,
+      "start_sec": 304.166667,
+      "end_sec": 304.875,
+      "label": "S3 brain-reveal silence",
+      "duration_frames": 17,
+      "note": "silence ends before the mandatory pre-cut whoosh peak"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 7317,
+      "time_sec": 304.875,
+      "cut_frame": 7320,
+      "note": "peak 3 frames before S3_02 cut"
+    },
+    {
+      "type": "impact_hit",
+      "frame": 7320,
+      "time_sec": 305,
+      "event": "brain_morph_reveal",
+      "ramp_start_frame": 7308,
+      "impact_frame": 7320,
+      "ramp_end_frame": 7332,
+      "speed_profile": "250% approach -> 25% at reveal -> curved recovery"
+    },
+    {
+      "type": "riser",
+      "start_frame": 7992,
+      "end_frame": 8040,
+      "start_sec": 333.0,
+      "end_sec": 335,
+      "duration_frames": 48,
+      "event": "koala_sleep_stat",
+      "note": "2-second rise ends on reveal cut with impact"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 8037,
+      "time_sec": 334.875,
+      "cut_frame": 8040,
+      "note": "peak 3 frames before S3_03 cut"
+    },
+    {
+      "type": "impact_hit",
+      "frame": 8040,
+      "time_sec": 335,
+      "event": "koala_sleep_stat",
+      "ramp_start_frame": 8028,
+      "impact_frame": 8040,
+      "ramp_end_frame": 8052,
+      "speed_profile": "250% approach -> 25% at reveal -> curved recovery"
+    },
+    {
+      "type": "riser",
+      "start_frame": 8712,
+      "end_frame": 8760,
+      "start_sec": 363.0,
+      "end_sec": 365,
+      "duration_frames": 48,
+      "event": "koala_rating",
+      "note": "2-second rise ends on reveal cut with impact"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 8757,
+      "time_sec": 364.875,
+      "cut_frame": 8760,
+      "note": "peak 3 frames before S3_04 cut"
+    },
+    {
+      "type": "impact_hit",
+      "frame": 8760,
+      "time_sec": 365,
+      "event": "koala_rating",
+      "ramp_start_frame": 8748,
+      "impact_frame": 8760,
+      "ramp_end_frame": 8772,
+      "speed_profile": "250% approach -> 25% at reveal -> curved recovery"
+    },
+    {
+      "type": "riser",
+      "start_frame": 9192,
+      "end_frame": 9240,
+      "start_sec": 383.0,
+      "end_sec": 385,
+      "duration_frames": 48,
+      "event": "kakapo_rehook",
+      "note": "2-second rise ends on reveal cut with impact"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 9237,
+      "time_sec": 384.875,
+      "cut_frame": 9240,
+      "note": "peak 3 frames before S4_01 cut"
+    },
+    {
+      "type": "impact_hit",
+      "frame": 9240,
+      "time_sec": 385,
+      "event": "kakapo_rehook",
+      "ramp_start_frame": 9228,
+      "impact_frame": 9240,
+      "ramp_end_frame": 9252,
+      "speed_profile": "250% approach -> 25% at reveal -> curved recovery"
+    },
+    {
+      "type": "silence",
+      "start_frame": 9825,
+      "end_frame": 9837,
+      "start_sec": 409.375,
+      "end_sec": 409.875,
+      "label": "S4 freeze-fall silence",
+      "duration_frames": 12,
+      "note": "silence ends before the mandatory pre-cut whoosh peak"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 9837,
+      "time_sec": 409.875,
+      "cut_frame": 9840,
+      "note": "peak 3 frames before S4_02 cut"
+    },
+    {
+      "type": "impact_hit",
+      "frame": 9840,
+      "time_sec": 410,
+      "event": "freeze_fall_landing",
+      "ramp_start_frame": 9828,
+      "impact_frame": 9840,
+      "ramp_end_frame": 9852,
+      "speed_profile": "250% approach -> 25% at reveal -> curved recovery"
+    },
+    {
+      "type": "riser",
+      "start_frame": 10392,
+      "end_frame": 10440,
+      "start_sec": 433.0,
+      "end_sec": 435,
+      "duration_frames": 48,
+      "event": "paradise_to_ship_turn",
+      "note": "2-second rise ends on reveal cut with impact"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 10437,
+      "time_sec": 434.875,
+      "cut_frame": 10440,
+      "note": "peak 3 frames before S4_03 cut"
+    },
+    {
+      "type": "impact_hit",
+      "frame": 10440,
+      "time_sec": 435,
+      "event": "paradise_to_ship_turn",
+      "ramp_start_frame": 10428,
+      "impact_frame": 10440,
+      "ramp_end_frame": 10452,
+      "speed_profile": "250% approach -> 25% at reveal -> curved recovery"
+    },
+    {
+      "type": "riser",
+      "start_frame": 11112,
+      "end_frame": 11160,
+      "start_sec": 463.0,
+      "end_sec": 465,
+      "duration_frames": 48,
+      "event": "kakapo_population",
+      "note": "2-second rise ends on reveal cut with impact"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 11157,
+      "time_sec": 464.875,
+      "cut_frame": 11160,
+      "note": "peak 3 frames before S4_04 cut"
+    },
+    {
+      "type": "impact_hit",
+      "frame": 11160,
+      "time_sec": 465,
+      "event": "kakapo_population",
+      "ramp_start_frame": 11148,
+      "impact_frame": 11160,
+      "ramp_end_frame": 11172,
+      "speed_profile": "250% approach -> 25% at reveal -> curved recovery"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 11877,
+      "time_sec": 494.875,
+      "cut_frame": 11880,
+      "note": "peak 3 frames before S5_01 cut"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 12597,
+      "time_sec": 524.875,
+      "cut_frame": 12600,
+      "note": "peak 3 frames before S5_02 cut"
+    },
+    {
+      "type": "riser",
+      "start_frame": 13392,
+      "end_frame": 13440,
+      "start_sec": 558.0,
+      "end_sec": 560,
+      "duration_frames": 48,
+      "event": "babirusa_exception_not_rule",
+      "note": "2-second rise ends on reveal cut with impact"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 13437,
+      "time_sec": 559.875,
+      "cut_frame": 13440,
+      "note": "peak 3 frames before S5_03 cut"
+    },
+    {
+      "type": "impact_hit",
+      "frame": 13440,
+      "time_sec": 560,
+      "event": "babirusa_exception_not_rule",
+      "ramp_start_frame": 13428,
+      "impact_frame": 13440,
+      "ramp_end_frame": 13452,
+      "speed_profile": "250% approach -> 25% at reveal -> curved recovery"
+    },
+    {
+      "type": "riser",
+      "start_frame": 13776,
+      "end_frame": 13824,
+      "start_sec": 574.0,
+      "end_sec": 576,
+      "duration_frames": 48,
+      "event": "rehook_90_percent",
+      "note": "2-second rise ends on reveal cut with impact"
+    },
+    {
+      "type": "impact_hit",
+      "frame": 13824,
+      "time_sec": 576,
+      "event": "rehook_90_percent",
+      "ramp_start_frame": 13812,
+      "impact_frame": 13824,
+      "ramp_end_frame": 13836,
+      "speed_profile": "250% approach -> 25% at reveal -> curved recovery"
+    },
+    {
+      "type": "riser",
+      "start_frame": 14232,
+      "end_frame": 14280,
+      "start_sec": 593.0,
+      "end_sec": 595,
+      "duration_frames": 48,
+      "event": "main_loop_resolution",
+      "note": "2-second rise ends on reveal cut with impact"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 14277,
+      "time_sec": 594.875,
+      "cut_frame": 14280,
+      "note": "peak 3 frames before S6_01 cut"
+    },
+    {
+      "type": "impact_hit",
+      "frame": 14280,
+      "time_sec": 595,
+      "event": "main_loop_resolution",
+      "ramp_start_frame": 14268,
+      "impact_frame": 14280,
+      "ramp_end_frame": 14292,
+      "speed_profile": "250% approach -> 25% at reveal -> curved recovery"
+    },
+    {
+      "type": "riser",
+      "start_frame": 14832,
+      "end_frame": 14880,
+      "start_sec": 618.0,
+      "end_sec": 620,
+      "duration_frames": 48,
+      "event": "bombardier_tease",
+      "note": "2-second rise ends on reveal cut with impact"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 14877,
+      "time_sec": 619.875,
+      "cut_frame": 14880,
+      "note": "peak 3 frames before S6_02 cut"
+    },
+    {
+      "type": "impact_hit",
+      "frame": 14880,
+      "time_sec": 620,
+      "event": "bombardier_tease",
+      "ramp_start_frame": 14868,
+      "impact_frame": 14880,
+      "ramp_end_frame": 14892,
+      "speed_profile": "250% approach -> 25% at reveal -> curved recovery"
+    },
+    {
+      "type": "riser",
+      "start_frame": 15192,
+      "end_frame": 15240,
+      "start_sec": 633.0,
+      "end_sec": 635,
+      "duration_frames": 48,
+      "event": "end_card",
+      "note": "2-second rise ends on reveal cut with impact"
+    },
+    {
+      "type": "whoosh_peak",
+      "frame": 15237,
+      "time_sec": 634.875,
+      "cut_frame": 15240,
+      "note": "peak 3 frames before S6_03 cut"
+    },
+    {
+      "type": "impact_hit",
+      "frame": 15240,
+      "time_sec": 635,
+      "event": "end_card",
+      "ramp_start_frame": 15228,
+      "impact_frame": 15240,
+      "ramp_end_frame": 15252,
+      "speed_profile": "250% approach -> 25% at reveal -> curved recovery"
+    }
+  ]
+}
