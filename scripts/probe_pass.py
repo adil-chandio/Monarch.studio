@@ -67,10 +67,12 @@ def build_ctx(rgb: np.ndarray, audio: np.ndarray, trace: dict | None) -> P.Ctx:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--cards", required=True)
-    ap.add_argument("--video", required=True)
+    ap.add_argument("--video", default="")
     ap.add_argument("--trace", default="", help="optional frame->values trace from a render")
     ap.add_argument("--report", default="")
     ap.add_argument("--shot", default="", help="only this card id")
+    ap.add_argument("--trace-only", action="store_true",
+                    help="judge only what the scene trace can answer (no video decode)")
     a = ap.parse_args()
 
     bundle = json.loads(Path(a.cards).read_text())
@@ -78,9 +80,17 @@ def main() -> int:
     if a.shot:
         cards = [c for c in cards if c["id"] == a.shot]
 
-    video = Path(a.video)
-    rgb = decode_rgb(video)
-    audio = decode_audio(video)
+    trace_kinds = {"state_reached", "emission_curve", "subject_coverage"}
+    if a.trace_only:
+        for card in cards:
+            card["probes"] = [p for p in card.get("probes", []) if p.get("type") in trace_kinds]
+        cards = [c for c in cards if c["probes"]]
+
+    video = Path(a.video) if a.video else None
+    if video and video.exists():
+        rgb, audio = decode_rgb(video), decode_audio(video)
+    else:
+        rgb, audio = np.zeros((0, H, W, 3), np.uint8), np.zeros(0, np.float32)
     trace = None
     if a.trace:
         raw = json.loads(Path(a.trace).read_text())
@@ -94,7 +104,8 @@ def main() -> int:
 
     s = P.summarise(results)
     print("=" * 96)
-    print(f"PROBE PASS (stage 1)  |  {video.name}  |  {len(rgb)} frames decoded at {W}x{H}")
+    where = f"{video.name}, {len(rgb)} frames decoded at {W}x{H}" if video else "scene trace only"
+    print(f"PROBE PASS  |  {where}")
     print("=" * 96)
     print(f"{'shot':5} {'probe':26} {'type':16} {'status':5} {'measured':>10}  requirement")
     print("-" * 96)
@@ -125,7 +136,7 @@ def main() -> int:
         print(f"FAILING SHOTS ({len(failed_shots)}/{len(cards)}): " + ", ".join(failed_shots))
     print("=" * 96)
 
-    report = {"video": str(video), "frames": int(len(rgb)), "summary": s,
+    report = {"video": str(video) if video else "", "frames": int(len(rgb)), "summary": s,
               "results": [r.__dict__ for r in results]}
     if a.report:
         p = Path(a.report)

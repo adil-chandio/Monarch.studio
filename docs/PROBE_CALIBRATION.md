@@ -131,14 +131,15 @@ What the trace found, against what the cards promised:
 
 ## 7. Result on the delivered film
 
-70 probes on 23 cards: **43 pass, 10 fail, 17 skip** (verified 75.7 %).
+70 probes on 23 cards: **43 pass, 10 fail, 17 skip** (verified 75.7 %), measured on the
+delivered artefact `media_tmp/wet-leaf-90s-share.mp4` (sha256 `973f4ebe…`).
 
 Failing shots: `S03 S04 S09 S20 S21 S22` on the motion floor (endpoint 0.0007–0.0060, i.e.
 a seventh of a 6 % push, and `S09`/`S22` also fail the gap ratio — the change does not grow
 with time, so it is grain); `S05` because the tank fills when the shot needs it to drain;
 `S07` because the mix peaks at 2.5 where the shot needs 4; `S10` because the jet pulses
 between 0.45 and 0.70 and never becomes a train; `S08` because the promised silence
-measures **−3.47 dBFS** instead of at most −12.
+measures **−3.49 dBFS** instead of at most −12.
 
 The 17 remaining skips are `subject_coverage` and two probe types with no measurement in
 this pass. Coverage needs a camera projection of the subject's bounding box, which needs the

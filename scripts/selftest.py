@@ -37,6 +37,7 @@ def check(name: str, cond: bool, detail: str = "") -> None:
 def load(path: str, name: str):
     spec = importlib.util.spec_from_file_location(name, ROOT / path)
     mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod            # dataclasses look their module up here
     spec.loader.exec_module(mod)
     return mod
 
@@ -168,6 +169,96 @@ check("S09 valve reaches most of a quarter turn", 0.9 <= valve <= 1.0, f"rot_nor
 check("20 of 23 shots traced, 3 compositing cards declared untraced",
       len(payload["report"]["shots"]) == 20 and len(payload["report"]["untraced"]) == 3,
       str(len(payload["report"]["shots"])))
+
+# ------------------------------------------------------------ compile card
+print("compile card")
+CC = load("craft/compile_card.py", "compile_card_mod")
+card = {"id": "S90", "frames": [100, 172],
+        "job": "The tank empties into the chamber.",
+        "beat": {"t_in": "full", "t_mid": "half", "t_out": "empty"},
+        "state_change": {"object": "tank_a_fluid", "channel": "scale_z",
+                         "from": 0.92, "to": 0.35, "at_frame": 150},
+        "camera": {"verbs": ["dolly_in"], "from": {"az": 0, "el": 5, "radius": 20, "lens": 50},
+                   "to": {"az": 12, "el": 10, "radius": 14, "lens": 50}},
+        "probes": [{"id": "a", "type": "state_reached", "target": "tank_a_fluid",
+                    "channel": "scale_z", "min": 0.3, "direction": "down", "within": [100, 172]}],
+        "evidence": [{"tag": "EV1", "claim": "documented"}], "kill_if": []}
+shot = CC.compile_card(card)
+check("state change lands exactly on its target at at_frame",
+      abs(shot.trace[150]["tank_a_fluid.scale_z"] - 0.35) < 1e-6,
+      str(shot.trace[150]))
+check("camera hits both endpoints exactly",
+      shot.trace[100]["Camera.radius"] == 20.0 and shot.trace[172]["Camera.radius"] == 14.0)
+check("compiled script is valid Python", bool(compile(shot.script, "shot", "exec")))
+check("every frame of the shot is traced", len(shot.trace) == 73, str(len(shot.trace)))
+res = P.evaluate({"id": "S90", "frames": [100, 172], "probes": card["probes"]},
+                 P.Ctx(trace=shot.trace))[0]
+check("a compiled card passes its own probe", res.status == P.PASS, res.note)
+
+# -------------------------------------------------------------------- crew
+print("crew")
+CREW = load("agents/crew.py", "crew")
+repfile = ROOT / "films/cards/wet-leaf/probe-report.json"
+if repfile.exists():
+    bundle = json.loads((ROOT / "films/cards/wet-leaf/cards.json").read_text())
+    report = json.loads(repfile.read_text())
+    out = CREW.run(bundle["cards"], report)
+    kinds = {o.kind for o in out.applied + out.requests + out.cues + out.proposals}
+    check("crew binds the three failed state shots to the compiler",
+          sum(o.kind == "bind_compiler" for o in out.applied) == 3,
+          str([o.shot for o in out.applied]))
+    check("crew answers the sound failure with a level cue",
+          any(o.shot == "S08" and o.kind == "audio_cue" for o in out.cues))
+    check("crew asks for a scene object rather than pushing a camera that already travels",
+          sum(o.kind == "request_object" for o in out.requests) >= 5)
+    check("crew proposes trims for the over-budget shots",
+          len(out.proposals) >= 5)
+    verified = CREW.verify(out.cards)
+    check("re-compiling the repaired cards clears every trace failure",
+          verified["summary"]["fail"] == 0, str(verified["summary"]))
+    errs = []
+    for c in out.cards:
+        V.check_card(c, errs, [], [])
+    check("repaired cards still pass the card gate", not errs, str(errs[:3]))
+
+# ------------------------------------------------------------------- judge
+print("judge")
+J = load("craft/judge.py", "judge_mod")
+base = {"shots": {}, "results": []}
+
+
+def fake_report(pass_motion: bool) -> dict:
+    results = []
+    for cid, frames in (("S01", [0, 47]), ("S02", [48, 95])):
+        results.append({"probe_id": f"{cid}_m", "kind": "frame_delta",
+                        "status": "pass" if pass_motion else "fail",
+                        "measured": 0.03 if pass_motion else 0.002,
+                        "requirement": ">= 0.008", "note": "", "shot": cid, "source": "pixels"})
+        results.append({"probe_id": f"{cid}_s", "kind": "state_reached", "status": "pass",
+                        "measured": 1.0, "requirement": "up >= 0.5", "note": "", "shot": cid,
+                        "source": "trace"})
+    return {"results": results}
+
+
+cards_demo = [{"id": "S01", "frames": [0, 47], "evidence": [{"tag": "EV2", "claim": "x"}],
+               "probes": []},
+              {"id": "S02", "frames": [48, 95], "evidence": [{"tag": "EV2", "claim": "x"}],
+               "probes": []}]
+cmp = J.compare(cards_demo, cards_demo, fake_report(False), fake_report(True), label=("bad", "good"))
+check("judge prefers the variant whose motion probes pass",
+      cmp["tally"]["good"] == 2 and cmp["tally"]["bad"] == 0, str(cmp["tally"]))
+dead = J.score_film(cards_demo, fake_report(False))
+check("a sourced-but-dead film still scores below the keep line",
+      dead["film_score"] < 0.75, str(dead["film_score"]))
+check("rubric coverage is reported, not assumed", 0 < dead["rubric_coverage"] < 1,
+      str(dead["rubric_coverage"]))
+
+# ------------------------------------------------------------------ skills
+print("skills")
+SV = load("scripts/validate_skills.py", "validate_skills")
+for skill in ("04-lookdev-visual-gate", "06-compositing-forensic-qa-and-drive", "11-shot-card-gate"):
+    problems = SV.check_skill(SV.ROOT / "skills" / skill, run=False)
+    check(f"{skill} satisfies the Agent Skills rules", not problems, str(problems))
 
 # ------------------------------------------------------------- integration
 print("integration")

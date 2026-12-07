@@ -1,0 +1,271 @@
+{
+  "source_cards": "films/cards/wet-leaf/cards.json",
+  "source_report": "films/cards/wet-leaf/probe-report.json",
+  "before": {
+    "total": 70,
+    "pass": 43,
+    "fail": 10,
+    "skip": 17,
+    "verified": 53,
+    "verified_share": 0.757,
+    "by_source": {
+      "engine": {
+        "pass": 18,
+        "fail": 0,
+        "skip": 0
+      },
+      "pixels": {
+        "pass": 18,
+        "fail": 6,
+        "skip": 0
+      },
+      "trace": {
+        "pass": 7,
+        "fail": 3,
+        "skip": 15
+      },
+      "?": {
+        "pass": 0,
+        "fail": 0,
+        "skip": 2
+      },
+      "audio": {
+        "pass": 0,
+        "fail": 1,
+        "skip": 0
+      }
+    }
+  },
+  "after_trace_verification": {
+    "total": 25,
+    "pass": 10,
+    "fail": 0,
+    "skip": 15,
+    "verified": 10,
+    "verified_share": 0.4,
+    "by_source": {
+      "trace": {
+        "pass": 10,
+        "fail": 0,
+        "skip": 15
+      }
+    }
+  },
+  "applied": [
+    {
+      "role": "director",
+      "kind": "bind_compiler",
+      "shot": "S05",
+      "why": "S05_state_reached_0 measured 0.3 against down >= 0.3 over the shot; tank_a_fluid.scale_z will be keyframed from the card",
+      "payload": {
+        "state_change": {
+          "object": "tank_a_fluid",
+          "channel": "scale_z",
+          "from": 0.92,
+          "to": 0.35,
+          "at_frame": 520
+        }
+      }
+    },
+    {
+      "role": "director",
+      "kind": "bind_compiler",
+      "shot": "S07",
+      "why": "S07_emission_curve_0 measured 2.5 against peak >= 4.0; ReactionCore.emission will be keyframed from the card",
+      "payload": {
+        "state_change": {
+          "object": "ReactionCore",
+          "channel": "emission",
+          "from": 0.6,
+          "to": 6.0,
+          "at_frame": 630
+        }
+      }
+    },
+    {
+      "role": "director",
+      "kind": "bind_compiler",
+      "shot": "S10",
+      "why": "S10_state_reached_0 measured -0.2493 against up >= 0.5 over the shot; Jet.scale_x will be keyframed from the card",
+      "payload": {
+        "state_change": {
+          "object": "Jet",
+          "channel": "scale_x",
+          "from": 0.001,
+          "to": 1.0,
+          "at_frame": 760
+        }
+      }
+    }
+  ],
+  "requests": [
+    {
+      "role": "dop",
+      "kind": "request_object",
+      "shot": "S03",
+      "why": "camera alone cannot lift this shot off the floor \u2014 it needs something in the set that changes state",
+      "payload": {
+        "needs": "an animated object in this set",
+        "suggest": {
+          "object": "Gut",
+          "channel": "emission",
+          "why": "the gut is lit from within by the reaction; nothing in this set emits"
+        }
+      }
+    },
+    {
+      "role": "dop",
+      "kind": "request_object",
+      "shot": "S04",
+      "why": "camera alone cannot lift this shot off the floor \u2014 it needs something in the set that changes state",
+      "payload": {
+        "needs": "an animated object in this set",
+        "suggest": {
+          "object": "Gut",
+          "channel": "emission",
+          "why": "the gut is lit from within by the reaction; nothing in this set emits"
+        }
+      }
+    },
+    {
+      "role": "dop",
+      "kind": "request_object",
+      "shot": "S09",
+      "why": "camera alone cannot lift this shot off the floor \u2014 it needs something in the set that changes state",
+      "payload": {
+        "needs": "an animated object in this set",
+        "suggest": {
+          "object": "TBD",
+          "channel": "emission",
+          "why": "set inventory for this world has no animated channel in the trace"
+        }
+      }
+    },
+    {
+      "role": "dop",
+      "kind": "request_object",
+      "shot": "S20",
+      "why": "camera alone cannot lift this shot off the floor \u2014 it needs something in the set that changes state",
+      "payload": {
+        "needs": "an animated object in this set",
+        "suggest": {
+          "object": "TBD",
+          "channel": "emission",
+          "why": "set inventory for this world has no animated channel in the trace"
+        }
+      }
+    },
+    {
+      "role": "dop",
+      "kind": "request_object",
+      "shot": "S21",
+      "why": "camera alone cannot lift this shot off the floor \u2014 it needs something in the set that changes state",
+      "payload": {
+        "needs": "an animated object in this set",
+        "suggest": {
+          "object": "TBD",
+          "channel": "emission",
+          "why": "set inventory for this world has no animated channel in the trace"
+        }
+      }
+    },
+    {
+      "role": "dop",
+      "kind": "request_object",
+      "shot": "S22",
+      "why": "camera alone cannot lift this shot off the floor \u2014 it needs something in the set that changes state",
+      "payload": {
+        "needs": "an animated object in this set",
+        "suggest": {
+          "object": "TBD",
+          "channel": "emission",
+          "why": "set inventory for this world has no animated channel in the trace"
+        }
+      }
+    }
+  ],
+  "cues": [
+    {
+      "role": "sound",
+      "kind": "audio_cue",
+      "shot": "S08",
+      "why": "-3.47 dBFR against a target of <= -12.0 dBFS (a hole, not a dip)",
+      "payload": {
+        "frames": [
+          648,
+          655
+        ],
+        "target_db": -18.0,
+        "how": "automate the room bed down 14 dB across the window, keep the tail",
+        "measured_db": -3.47
+      }
+    }
+  ],
+  "proposals": [
+    {
+      "role": "editor",
+      "kind": "trim_proposal",
+      "shot": "S05",
+      "why": "90 f is 1.25x the budget; the state change lands by frame 520, so 72 f keeps it",
+      "payload": {
+        "new_frames": [
+          456,
+          527
+        ],
+        "gives_back_f": 18
+      }
+    },
+    {
+      "role": "editor",
+      "kind": "trim_proposal",
+      "shot": "S10",
+      "why": "100 f is 1.39x the budget; the state change lands by frame 760, so 72 f keeps it",
+      "payload": {
+        "new_frames": [
+          702,
+          773
+        ],
+        "gives_back_f": 28
+      }
+    },
+    {
+      "role": "editor",
+      "kind": "trim_proposal",
+      "shot": "S20",
+      "why": "112 f is 1.56x the budget; the state change lands by frame 1670, so 72 f keeps it",
+      "payload": {
+        "new_frames": [
+          1616,
+          1687
+        ],
+        "gives_back_f": 40
+      }
+    },
+    {
+      "role": "editor",
+      "kind": "trim_proposal",
+      "shot": "S21",
+      "why": "108 f is 1.50x the budget; the state change lands by frame 1800, so 72 f keeps it",
+      "payload": {
+        "new_frames": [
+          1728,
+          1799
+        ],
+        "gives_back_f": 36
+      }
+    },
+    {
+      "role": "editor",
+      "kind": "trim_proposal",
+      "shot": "S22",
+      "why": "204 f is 2.83x the budget; the state change lands by frame 1950, so 72 f keeps it",
+      "payload": {
+        "new_frames": [
+          1836,
+          1907
+        ],
+        "gives_back_f": 132
+      }
+    }
+  ]
+}

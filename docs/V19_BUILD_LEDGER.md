@@ -10,10 +10,10 @@ item could not be run in this environment, it says so instead of claiming a resu
 | 2 | probe library | **done** | 70 probes, 3 evidence classes, delivered film fails 10 |
 | 3 | scene trace (no Blender needed) | **done** | 1776 frames, 20/23 shots, S08 emission 16.6 |
 | 3b | stage-1 probe pass (decode + judge) | **done** | 19 s, 43 pass / 10 fail / 17 skip |
-| 4 | `agents/crew.py` | not started | — |
-| 5 | `craft/compile_card.py` | not started | — |
-| 6 | `craft/judge.py` (dual judge) | not started | — |
-| 7 | executable skills | not started | — |
+| 4 | `agents/crew.py` (5 roles) | **done** | 3 bound to the compiler, 6 scene requests, 1 audio cue, 5 trim proposals; trace failures 3 → 0 |
+| 5 | `craft/compile_card.py` | **done** | card → keyframes → standalone bpy script; 23 scripts, all compile |
+| 6 | `craft/judge.py` (dual judge) | **done** | film 0.63, rubric coverage 49 %, variants compared on measured evidence |
+| 7 | executable skills | **partial** | 3 skills runnable (04, 06, 11), 8 declared `status: prose-only` and counted |
 | 8 | Flamenco split | not started | — |
 | 9 | splat plates | not started | — |
 | 10 | TRELLIS.2 assets | not started | — |
@@ -49,6 +49,25 @@ Not "the pipeline works". This:
 - `S08` promised silence before the ignition; the mix sits at −3.47 dBFS.
 - 17 probes are still unmeasured (subject coverage needs a camera projection; two types
   need data this pass does not decode). They are printed as skips, never as passes.
+
+## The audio record was wrong — measured, not argued
+
+The delivery note says −14.5 LUFS and −2.3 dBTP. Re-measured on the delivered artefact
+(`media_tmp/wet-leaf-90s-share.mp4`, sha256 `973f4ebe…`, the file behind the Drive link):
+
+| measure | delivered file | target |
+|---|---|---|
+| integrated loudness | **−11.30 LUFS** | −14.0 ± 1.5 |
+| true peak | **+1.67 dBTP** | ≤ −1.0 |
+| loudness range | **13.30 LU** | ≤ 6 |
+| max_volume (volumedetect) | **−0.0 dB** | headroom |
+
+Three independent filters agree (`ebur128`, `loudnorm`, `volumedetect`). The delivered mix is
+~3 dB hotter than broadcast target, its peaks are above full scale, and its loudness range
+is more than twice the spec — i.e. the quiet parts are quieter and the loud parts are
+clipped. The earlier numbers were recorded against an intermediate, not against the file
+that was shipped. The probe pass was also re-run on the delivered file (43 pass / 10 fail /
+17 skip, identical verdict) so every number in this ledger now refers to the same artefact.
 
 ## Honest limits of this environment
 

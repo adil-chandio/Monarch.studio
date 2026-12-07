@@ -1,0 +1,744 @@
+{
+  "film": {
+    "motion": 0.739,
+    "rhythm": 0.779,
+    "evidence": 1.0,
+    "state": 0.667,
+    "sound": 0.0
+  },
+  "film_score": 0.631,
+  "rubric_coverage": 0.491,
+  "verdicts": {
+    "keep": 14,
+    "rework": 5,
+    "reject": 4,
+    "unjudged": 0
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "score": 0.8666666666666668,
+      "verdict": "keep",
+      "dims": [
+        {
+          "name": "motion",
+          "value": 1.0,
+          "detail": "endpoint 0.014 vs endpoint >= 0.008 and gap ratio >= 1.6",
+          "weight": 3.0
+        },
+        {
+          "name": "rhythm",
+          "value": 0.3333333333333333,
+          "detail": "216 f (9.00 s)",
+          "weight": 1.0
+        },
+        {
+          "name": "evidence",
+          "value": 1.0,
+          "detail": "EV2",
+          "weight": 1.0
+        },
+        {
+          "name": "coverage",
+          "value": null,
+          "detail": "needs the camera projection of the subject \u2014 not in this pass",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "score": 0.95,
+      "verdict": "keep",
+      "dims": [
+        {
+          "name": "motion",
+          "value": 1.0,
+          "detail": "endpoint 0.0165 vs endpoint >= 0.008 and gap ratio >= 1.6",
+          "weight": 3.0
+        },
+        {
+          "name": "state",
+          "value": 1.0,
+          "detail": "1/1 state probes passed",
+          "weight": 3.0
+        },
+        {
+          "name": "rhythm",
+          "value": 0.6,
+          "detail": "120 f (5.00 s)",
+          "weight": 1.0
+        },
+        {
+          "name": "evidence",
+          "value": 1.0,
+          "detail": "EV2",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "score": 0.4,
+      "verdict": "reject",
+      "dims": [
+        {
+          "name": "motion",
+          "value": 0.0,
+          "detail": "endpoint 0.0029 vs endpoint >= 0.008 and gap ratio >= 1.6",
+          "weight": 3.0
+        },
+        {
+          "name": "rhythm",
+          "value": 1.0,
+          "detail": "62 f (2.58 s)",
+          "weight": 1.0
+        },
+        {
+          "name": "evidence",
+          "value": 1.0,
+          "detail": "EV2",
+          "weight": 1.0
+        },
+        {
+          "name": "coverage",
+          "value": null,
+          "detail": "needs the camera projection of the subject \u2014 not in this pass",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "score": 0.4,
+      "verdict": "reject",
+      "dims": [
+        {
+          "name": "motion",
+          "value": 0.0,
+          "detail": "endpoint 0.006 vs endpoint >= 0.008 and gap ratio >= 1.6",
+          "weight": 3.0
+        },
+        {
+          "name": "rhythm",
+          "value": 1.0,
+          "detail": "58 f (2.42 s)",
+          "weight": 1.0
+        },
+        {
+          "name": "evidence",
+          "value": 1.0,
+          "detail": "EV2",
+          "weight": 1.0
+        },
+        {
+          "name": "coverage",
+          "value": null,
+          "detail": "needs the camera projection of the subject \u2014 not in this pass",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "score": 0.6,
+      "verdict": "rework",
+      "dims": [
+        {
+          "name": "motion",
+          "value": 1.0,
+          "detail": "endpoint 0.01 vs endpoint >= 0.008 and gap ratio >= 1.6",
+          "weight": 3.0
+        },
+        {
+          "name": "state",
+          "value": 0.0,
+          "detail": "0/1 state probes passed",
+          "weight": 3.0
+        },
+        {
+          "name": "rhythm",
+          "value": 0.8,
+          "detail": "90 f (3.75 s)",
+          "weight": 1.0
+        },
+        {
+          "name": "evidence",
+          "value": 1.0,
+          "detail": "EV1",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "score": 1.0,
+      "verdict": "keep",
+      "dims": [
+        {
+          "name": "motion",
+          "value": 1.0,
+          "detail": "endpoint 0.0458 vs endpoint >= 0.008 and gap ratio >= 1.6",
+          "weight": 3.0
+        },
+        {
+          "name": "state",
+          "value": 1.0,
+          "detail": "1/1 state probes passed",
+          "weight": 3.0
+        },
+        {
+          "name": "rhythm",
+          "value": 1.0,
+          "detail": "36 f (1.50 s)",
+          "weight": 1.0
+        },
+        {
+          "name": "evidence",
+          "value": 1.0,
+          "detail": "EV1",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "score": 0.625,
+      "verdict": "rework",
+      "dims": [
+        {
+          "name": "motion",
+          "value": 1.0,
+          "detail": "endpoint 0.0331 vs endpoint >= 0.008 and gap ratio >= 1.6",
+          "weight": 3.0
+        },
+        {
+          "name": "state",
+          "value": 0.0,
+          "detail": "0/1 state probes passed",
+          "weight": 3.0
+        },
+        {
+          "name": "rhythm",
+          "value": 1.0,
+          "detail": "66 f (2.75 s)",
+          "weight": 1.0
+        },
+        {
+          "name": "evidence",
+          "value": 1.0,
+          "detail": "EV1",
+          "weight": 1.0
+        },
+        {
+          "name": "coverage",
+          "value": null,
+          "detail": "needs the camera projection of the subject \u2014 not in this pass",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "score": 0.8421052631578947,
+      "verdict": "keep",
+      "dims": [
+        {
+          "name": "motion",
+          "value": 1.0,
+          "detail": "endpoint 0.0148 vs endpoint >= 0.008 and gap ratio >= 1.6",
+          "weight": 3.0
+        },
+        {
+          "name": "state",
+          "value": 1.0,
+          "detail": "2/2 state probes passed",
+          "weight": 3.0
+        },
+        {
+          "name": "rhythm",
+          "value": 1.0,
+          "detail": "32 f (1.33 s)",
+          "weight": 1.0
+        },
+        {
+          "name": "sound",
+          "value": 0.0,
+          "detail": "frames 648-655",
+          "weight": 1.5
+        },
+        {
+          "name": "evidence",
+          "value": 1.0,
+          "detail": "EV0 (sourced)",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "score": 0.625,
+      "verdict": "rework",
+      "dims": [
+        {
+          "name": "motion",
+          "value": 0.0,
+          "detail": "endpoint 0.0007 vs endpoint >= 0.008 and gap ratio >= 1.6",
+          "weight": 3.0
+        },
+        {
+          "name": "state",
+          "value": 1.0,
+          "detail": "1/1 state probes passed",
+          "weight": 3.0
+        },
+        {
+          "name": "rhythm",
+          "value": 1.0,
+          "detail": "22 f (0.92 s)",
+          "weight": 1.0
+        },
+        {
+          "name": "evidence",
+          "value": 1.0,
+          "detail": "EV1",
+          "weight": 1.0
+        },
+        {
+          "name": "coverage",
+          "value": null,
+          "detail": "needs the camera projection of the subject \u2014 not in this pass",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "score": 0.59,
+      "verdict": "rework",
+      "dims": [
+        {
+          "name": "motion",
+          "value": 1.0,
+          "detail": "endpoint 0.0242 vs endpoint >= 0.008 and gap ratio >= 1.6",
+          "weight": 3.0
+        },
+        {
+          "name": "state",
+          "value": 0.0,
+          "detail": "0/1 state probes passed",
+          "weight": 3.0
+        },
+        {
+          "name": "rhythm",
+          "value": 0.72,
+          "detail": "100 f (4.17 s)",
+          "weight": 1.0
+        },
+        {
+          "name": "evidence",
+          "value": 1.0,
+          "detail": "EV0 (sourced)",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "score": 1.0,
+      "verdict": "keep",
+      "dims": [
+        {
+          "name": "motion",
+          "value": 1.0,
+          "detail": "endpoint 0.0377 vs endpoint >= 0.008 and gap ratio >= 1.6",
+          "weight": 3.0
+        },
+        {
+          "name": "state",
+          "value": 1.0,
+          "detail": "1/1 state probes passed",
+          "weight": 3.0
+        },
+        {
+          "name": "rhythm",
+          "value": 1.0,
+          "detail": "32 f (1.33 s)",
+          "weight": 1.0
+        },
+        {
+          "name": "evidence",
+          "value": 1.0,
+          "detail": "EV2",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "score": 0.909090909090909,
+      "verdict": "keep",
+      "dims": [
+        {
+          "name": "motion",
+          "value": 1.0,
+          "detail": "endpoint 0.0153 vs endpoint >= 0.008 and gap ratio >= 1.6",
+          "weight": 3.0
+        },
+        {
+          "name": "rhythm",
+          "value": 0.5454545454545454,
+          "detail": "132 f (5.50 s)",
+          "weight": 1.0
+        },
+        {
+          "name": "evidence",
+          "value": 1.0,
+          "detail": "EV2",
+          "weight": 1.0
+        },
+        {
+          "name": "coverage",
+          "value": null,
+          "detail": "needs the camera projection of the subject \u2014 not in this pass",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "score": 0.9714285714285715,
+      "verdict": "keep",
+      "dims": [
+        {
+          "name": "motion",
+          "value": 1.0,
+          "detail": "endpoint 0.0315 vs endpoint >= 0.008 and gap ratio >= 1.6",
+          "weight": 3.0
+        },
+        {
+          "name": "rhythm",
+          "value": 0.8571428571428571,
+          "detail": "84 f (3.50 s)",
+          "weight": 1.0
+        },
+        {
+          "name": "evidence",
+          "value": 1.0,
+          "detail": "EV1",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "score": 1.0,
+      "verdict": "keep",
+      "dims": [
+        {
+          "name": "motion",
+          "value": 1.0,
+          "detail": "endpoint 0.0207 vs endpoint >= 0.008 and gap ratio >= 1.6",
+          "weight": 3.0
+        },
+        {
+          "name": "rhythm",
+          "value": 1.0,
+          "detail": "56 f (2.33 s)",
+          "weight": 1.0
+        },
+        {
+          "name": "evidence",
+          "value": 1.0,
+          "detail": "EV2",
+          "weight": 1.0
+        },
+        {
+          "name": "coverage",
+          "value": null,
+          "detail": "needs the camera projection of the subject \u2014 not in this pass",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "S15",
+      "score": 1.0,
+      "verdict": "keep",
+      "dims": [
+        {
+          "name": "motion",
+          "value": 1.0,
+          "detail": "endpoint 0.0287 vs endpoint >= 0.008 and gap ratio >= 1.6",
+          "weight": 3.0
+        },
+        {
+          "name": "rhythm",
+          "value": 1.0,
+          "detail": "72 f (3.00 s)",
+          "weight": 1.0
+        },
+        {
+          "name": "evidence",
+          "value": 1.0,
+          "detail": "EV2",
+          "weight": 1.0
+        },
+        {
+          "name": "coverage",
+          "value": null,
+          "detail": "needs the camera projection of the subject \u2014 not in this pass",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "S16",
+      "score": 0.9846153846153847,
+      "verdict": "keep",
+      "dims": [
+        {
+          "name": "motion",
+          "value": 1.0,
+          "detail": "endpoint 0.0256 vs endpoint >= 0.008 and gap ratio >= 1.6",
+          "weight": 3.0
+        },
+        {
+          "name": "rhythm",
+          "value": 0.9230769230769231,
+          "detail": "78 f (3.25 s)",
+          "weight": 1.0
+        },
+        {
+          "name": "evidence",
+          "value": 1.0,
+          "detail": "EV2",
+          "weight": 1.0
+        },
+        {
+          "name": "coverage",
+          "value": null,
+          "detail": "needs the camera projection of the subject \u2014 not in this pass",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "S17",
+      "score": 0.95,
+      "verdict": "keep",
+      "dims": [
+        {
+          "name": "motion",
+          "value": 1.0,
+          "detail": "endpoint 0.0087 vs endpoint >= 0.008 and gap ratio >= 1.6",
+          "weight": 3.0
+        },
+        {
+          "name": "rhythm",
+          "value": 0.75,
+          "detail": "96 f (4.00 s)",
+          "weight": 1.0
+        },
+        {
+          "name": "evidence",
+          "value": 1.0,
+          "detail": "EV1",
+          "weight": 1.0
+        },
+        {
+          "name": "coverage",
+          "value": null,
+          "detail": "needs the camera projection of the subject \u2014 not in this pass",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "S18",
+      "score": 0.9333333333333332,
+      "verdict": "keep",
+      "dims": [
+        {
+          "name": "motion",
+          "value": 1.0,
+          "detail": "endpoint 0.0126 vs endpoint >= 0.008 and gap ratio >= 1.6",
+          "weight": 3.0
+        },
+        {
+          "name": "rhythm",
+          "value": 0.6666666666666666,
+          "detail": "108 f (4.50 s)",
+          "weight": 1.0
+        },
+        {
+          "name": "evidence",
+          "value": 1.0,
+          "detail": "EV1",
+          "weight": 1.0
+        },
+        {
+          "name": "coverage",
+          "value": null,
+          "detail": "needs the camera projection of the subject \u2014 not in this pass",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "S19",
+      "score": 0.8923076923076924,
+      "verdict": "keep",
+      "dims": [
+        {
+          "name": "motion",
+          "value": 1.0,
+          "detail": "endpoint 0.0131 vs endpoint >= 0.008 and gap ratio >= 1.6",
+          "weight": 3.0
+        },
+        {
+          "name": "rhythm",
+          "value": 0.46153846153846156,
+          "detail": "156 f (6.50 s)",
+          "weight": 1.0
+        },
+        {
+          "name": "evidence",
+          "value": 1.0,
+          "detail": "EV1",
+          "weight": 1.0
+        },
+        {
+          "name": "coverage",
+          "value": null,
+          "detail": "needs the camera projection of the subject \u2014 not in this pass",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "S20",
+      "score": 0.32857142857142857,
+      "verdict": "reject",
+      "dims": [
+        {
+          "name": "motion",
+          "value": 0.0,
+          "detail": "endpoint 0.0056 vs endpoint >= 0.008 and gap ratio >= 1.6",
+          "weight": 3.0
+        },
+        {
+          "name": "rhythm",
+          "value": 0.6428571428571429,
+          "detail": "112 f (4.67 s)",
+          "weight": 1.0
+        },
+        {
+          "name": "evidence",
+          "value": 1.0,
+          "detail": "EV2",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "S21",
+      "score": 0.5833333333333333,
+      "verdict": "rework",
+      "dims": [
+        {
+          "name": "motion",
+          "value": 0.0,
+          "detail": "endpoint 0.0053 vs endpoint >= 0.008 and gap ratio >= 1.6",
+          "weight": 3.0
+        },
+        {
+          "name": "state",
+          "value": 1.0,
+          "detail": "1/1 state probes passed",
+          "weight": 3.0
+        },
+        {
+          "name": "rhythm",
+          "value": 0.6666666666666666,
+          "detail": "108 f (4.50 s)",
+          "weight": 1.0
+        },
+        {
+          "name": "evidence",
+          "value": 1.0,
+          "detail": "EV2",
+          "weight": 1.0
+        },
+        {
+          "name": "coverage",
+          "value": null,
+          "detail": "needs the camera projection of the subject \u2014 not in this pass",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "S22",
+      "score": 0.2705882352941177,
+      "verdict": "reject",
+      "dims": [
+        {
+          "name": "motion",
+          "value": 0.0,
+          "detail": "endpoint 0.0059 vs endpoint >= 0.008 and gap ratio >= 1.6",
+          "weight": 3.0
+        },
+        {
+          "name": "rhythm",
+          "value": 0.35294117647058826,
+          "detail": "204 f (8.50 s)",
+          "weight": 1.0
+        },
+        {
+          "name": "evidence",
+          "value": 1.0,
+          "detail": "EV2",
+          "weight": 1.0
+        },
+        {
+          "name": "coverage",
+          "value": null,
+          "detail": "needs the camera projection of the subject \u2014 not in this pass",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "S23",
+      "score": 0.9199999999999999,
+      "verdict": "keep",
+      "dims": [
+        {
+          "name": "motion",
+          "value": 1.0,
+          "detail": "endpoint 0.0271 vs endpoint >= 0.008 and gap ratio >= 1.6",
+          "weight": 3.0
+        },
+        {
+          "name": "rhythm",
+          "value": 0.6,
+          "detail": "120 f (5.00 s)",
+          "weight": 1.0
+        },
+        {
+          "name": "evidence",
+          "value": 1.0,
+          "detail": "EV1",
+          "weight": 1.0
+        },
+        {
+          "name": "coverage",
+          "value": null,
+          "detail": "needs the camera projection of the subject \u2014 not in this pass",
+          "weight": 1.0
+        }
+      ]
+    }
+  ]
+}

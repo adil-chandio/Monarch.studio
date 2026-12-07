@@ -1,5 +1,5 @@
 {
-  "video": "media_tmp/wet-leaf-90s.mp4",
+  "video": "media_tmp/wet-leaf-90s-share.mp4",
   "frames": 2160,
   "summary": {
     "total": 70,
@@ -51,10 +51,10 @@
       "probe_id": "S01_frame_delta_1",
       "kind": "frame_delta",
       "status": "pass",
-      "measured": 0.014,
+      "measured": 0.0137,
       "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
       "source": "pixels",
-      "note": "endpoint 0.0140, ratio 1.80",
+      "note": "endpoint 0.0137, ratio 1.90",
       "shot": "S01"
     },
     {
@@ -72,7 +72,7 @@
       "kind": "state_reached",
       "status": "pass",
       "measured": 0.656,
-      "requirement": "any >= 0.45 over the shot",
+      "requirement": "|d| >= 0.45 over the shot",
       "source": "trace",
       "note": "Beetle_Rig.rot_x -0.593 -> 0.063 (ends -0.504)",
       "shot": "S02"
@@ -81,10 +81,10 @@
       "probe_id": "S02_frame_delta_1",
       "kind": "frame_delta",
       "status": "pass",
-      "measured": 0.0165,
+      "measured": 0.0164,
       "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
       "source": "pixels",
-      "note": "endpoint 0.0165, ratio 3.98",
+      "note": "endpoint 0.0164, ratio 4.18",
       "shot": "S02"
     },
     {
@@ -184,7 +184,7 @@
       "measured": 0.01,
       "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
       "source": "pixels",
-      "note": "endpoint 0.0100, ratio 3.28",
+      "note": "endpoint 0.0100, ratio 3.46",
       "shot": "S05"
     },
     {
@@ -192,7 +192,7 @@
       "kind": "state_reached",
       "status": "pass",
       "measured": 0.7778,
-      "requirement": "any >= 0.6 over the shot",
+      "requirement": "|d| >= 0.6 over the shot",
       "source": "trace",
       "note": "Valve.rot_norm 0.000 -> 0.778 (ends 0.778)",
       "shot": "S06"
@@ -211,10 +211,10 @@
       "probe_id": "S06_frame_delta_9",
       "kind": "frame_delta",
       "status": "pass",
-      "measured": 0.0458,
+      "measured": 0.0456,
       "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
       "source": "pixels",
-      "note": "endpoint 0.0458, ratio 6.69",
+      "note": "endpoint 0.0456, ratio 6.76",
       "shot": "S06"
     },
     {
@@ -231,10 +231,10 @@
       "probe_id": "S07_frame_delta_1",
       "kind": "frame_delta",
       "status": "pass",
-      "measured": 0.0331,
+      "measured": 0.033,
       "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
       "source": "pixels",
-      "note": "endpoint 0.0331, ratio 4.66",
+      "note": "endpoint 0.0330, ratio 4.74",
       "shot": "S07"
     },
     {
@@ -271,7 +271,7 @@
       "probe_id": "S08_sound_hole_2",
       "kind": "sound_hole",
       "status": "fail",
-      "measured": -3.47,
+      "measured": -3.49,
       "requirement": "<= -12.0 dBFS (a hole, not a dip)",
       "source": "audio",
       "note": "frames 648-655",
@@ -281,10 +281,10 @@
       "probe_id": "S08_frame_delta_3",
       "kind": "frame_delta",
       "status": "pass",
-      "measured": 0.0148,
+      "measured": 0.0147,
       "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
       "source": "pixels",
-      "note": "endpoint 0.0148, ratio 5.03",
+      "note": "endpoint 0.0147, ratio 5.22",
       "shot": "S08"
     },
     {
@@ -292,7 +292,7 @@
       "kind": "state_reached",
       "status": "pass",
       "measured": 0.9444,
-      "requirement": "any >= 0.8 over the shot",
+      "requirement": "|d| >= 0.8 over the shot",
       "source": "trace",
       "note": "Valve.rot_norm 0.000 -> 0.944 (ends 0.944)",
       "shot": "S09"
@@ -301,10 +301,10 @@
       "probe_id": "S09_frame_delta_1",
       "kind": "frame_delta",
       "status": "fail",
-      "measured": 0.0007,
+      "measured": 0.0009,
       "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
       "source": "pixels",
-      "note": "endpoint 0.0007 < 0.008 (barely moves); gap ratio 1.09 < 1.6 (change does not grow with time \u2014 grain, not motion)",
+      "note": "endpoint 0.0009 < 0.008 (barely moves); gap ratio 1.34 < 1.6 (change does not grow with time \u2014 grain, not motion)",
       "shot": "S09"
     },
     {
@@ -341,10 +341,10 @@
       "probe_id": "S10_frame_delta_9",
       "kind": "frame_delta",
       "status": "pass",
-      "measured": 0.0242,
+      "measured": 0.024,
       "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
       "source": "pixels",
-      "note": "endpoint 0.0242, ratio 1.93",
+      "note": "endpoint 0.0240, ratio 1.99",
       "shot": "S10"
     },
     {
@@ -371,10 +371,10 @@
       "probe_id": "S11_frame_delta_9",
       "kind": "frame_delta",
       "status": "pass",
-      "measured": 0.0377,
+      "measured": 0.0374,
       "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
       "source": "pixels",
-      "note": "endpoint 0.0377, ratio 3.53",
+      "note": "endpoint 0.0374, ratio 3.55",
       "shot": "S11"
     },
     {
@@ -391,10 +391,10 @@
       "probe_id": "S12_frame_delta_1",
       "kind": "frame_delta",
       "status": "pass",
-      "measured": 0.0153,
+      "measured": 0.0152,
       "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
       "source": "pixels",
-      "note": "endpoint 0.0153, ratio 4.51",
+      "note": "endpoint 0.0152, ratio 4.62",
       "shot": "S12"
     },
     {
@@ -421,7 +421,7 @@
       "probe_id": "S13_colour_key_1",
       "kind": "colour_key",
       "status": "pass",
-      "measured": 0.484,
+      "measured": 0.548,
       "requirement": ">= 0.18 mean saturation",
       "source": "pixels",
       "note": "palette:amber over 84 frames",
@@ -431,10 +431,10 @@
       "probe_id": "S13_frame_delta_9",
       "kind": "frame_delta",
       "status": "pass",
-      "measured": 0.0315,
+      "measured": 0.0314,
       "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
       "source": "pixels",
-      "note": "endpoint 0.0315, ratio 5.43",
+      "note": "endpoint 0.0314, ratio 5.56",
       "shot": "S13"
     },
     {
@@ -451,10 +451,10 @@
       "probe_id": "S14_frame_delta_1",
       "kind": "frame_delta",
       "status": "pass",
-      "measured": 0.0207,
+      "measured": 0.0206,
       "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
       "source": "pixels",
-      "note": "endpoint 0.0207, ratio 4.51",
+      "note": "endpoint 0.0206, ratio 4.71",
       "shot": "S14"
     },
     {
@@ -481,10 +481,10 @@
       "probe_id": "S15_frame_delta_1",
       "kind": "frame_delta",
       "status": "pass",
-      "measured": 0.0287,
+      "measured": 0.0283,
       "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
       "source": "pixels",
-      "note": "endpoint 0.0287, ratio 5.14",
+      "note": "endpoint 0.0283, ratio 5.13",
       "shot": "S15"
     },
     {
@@ -524,7 +524,7 @@
       "measured": 0.0256,
       "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
       "source": "pixels",
-      "note": "endpoint 0.0256, ratio 3.34",
+      "note": "endpoint 0.0256, ratio 3.50",
       "shot": "S16"
     },
     {
@@ -541,10 +541,10 @@
       "probe_id": "S17_frame_delta_1",
       "kind": "frame_delta",
       "status": "pass",
-      "measured": 0.0087,
+      "measured": 0.0086,
       "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
       "source": "pixels",
-      "note": "endpoint 0.0087, ratio 2.69",
+      "note": "endpoint 0.0086, ratio 2.93",
       "shot": "S17"
     },
     {
@@ -571,10 +571,10 @@
       "probe_id": "S18_frame_delta_9",
       "kind": "frame_delta",
       "status": "pass",
-      "measured": 0.0126,
+      "measured": 0.0127,
       "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
       "source": "pixels",
-      "note": "endpoint 0.0126, ratio 3.36",
+      "note": "endpoint 0.0127, ratio 3.45",
       "shot": "S18"
     },
     {
@@ -601,10 +601,10 @@
       "probe_id": "S19_frame_delta_1",
       "kind": "frame_delta",
       "status": "pass",
-      "measured": 0.0131,
+      "measured": 0.013,
       "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
       "source": "pixels",
-      "note": "endpoint 0.0131, ratio 2.99",
+      "note": "endpoint 0.0130, ratio 3.16",
       "shot": "S19"
     },
     {
@@ -641,10 +641,10 @@
       "probe_id": "S20_frame_delta_2",
       "kind": "frame_delta",
       "status": "fail",
-      "measured": 0.0056,
+      "measured": 0.0055,
       "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
       "source": "pixels",
-      "note": "endpoint 0.0056 < 0.008 (barely moves)",
+      "note": "endpoint 0.0055 < 0.008 (barely moves)",
       "shot": "S20"
     },
     {
@@ -652,7 +652,7 @@
       "kind": "state_reached",
       "status": "pass",
       "measured": 3.2,
-      "requirement": "any >= 1.5 over the shot",
+      "requirement": "|d| >= 1.5 over the shot",
       "source": "trace",
       "note": "Beetle_Rig.loc_x 0.000 -> 3.200 (ends 3.200)",
       "shot": "S21"
@@ -661,10 +661,10 @@
       "probe_id": "S21_frame_delta_1",
       "kind": "frame_delta",
       "status": "fail",
-      "measured": 0.0053,
+      "measured": 0.0049,
       "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
       "source": "pixels",
-      "note": "endpoint 0.0053 < 0.008 (barely moves)",
+      "note": "endpoint 0.0049 < 0.008 (barely moves)",
       "shot": "S21"
     },
     {
@@ -691,10 +691,10 @@
       "probe_id": "S22_frame_delta_1",
       "kind": "frame_delta",
       "status": "fail",
-      "measured": 0.0059,
+      "measured": 0.0058,
       "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
       "source": "pixels",
-      "note": "endpoint 0.0059 < 0.008 (barely moves); gap ratio 1.59 < 1.6 (change does not grow with time \u2014 grain, not motion)",
+      "note": "endpoint 0.0058 < 0.008 (barely moves)",
       "shot": "S22"
     },
     {
@@ -721,10 +721,10 @@
       "probe_id": "S23_frame_delta_9",
       "kind": "frame_delta",
       "status": "pass",
-      "measured": 0.0271,
+      "measured": 0.0272,
       "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
       "source": "pixels",
-      "note": "endpoint 0.0271, ratio 4.48",
+      "note": "endpoint 0.0272, ratio 4.58",
       "shot": "S23"
     },
     {
