@@ -1,0 +1,85 @@
+type,frame,time_sec,cut_frame,start_frame,end_frame,event,label,note,ramp_start_frame,impact_frame,ramp_end_frame,speed_profile
+riser,,,,24,72,xray_peel_reveal,,2-second rise ends on reveal cut with impact,,,,
+whoosh_peak,69,2.875,72,,,,,peak 3 frames before S0_02 cut,,,,
+impact_hit,72,3,,,,xray_peel_reveal,,,60,72,84,250% approach -> 25% at reveal -> curved recovery
+riser,,,,120,168,tusk_contact_reveal,,2-second rise ends on reveal cut with impact,,,,
+whoosh_peak,165,6.875,168,,,,,peak 3 frames before S0_03 cut,,,,
+impact_hit,168,7,,,,tusk_contact_reveal,,,156,168,180,250% approach -> 25% at reveal -> curved recovery
+riser,,,,288,336,title_slam,,2-second rise ends on reveal cut with impact,,,,
+whoosh_peak,333,13.875,336,,,,,peak 3 frames before S0_04 cut,,,,
+impact_hit,336,14,,,,title_slam,,,324,336,348,250% approach -> 25% at reveal -> curved recovery
+riser,,,,432,480,tease_muscle,,2-second rise ends on reveal cut with impact,,,,
+whoosh_peak,477,19.875,480,,,,,peak 3 frames before S0_05 cut,,,,
+impact_hit,480,20,,,,tease_muscle,,,468,480,492,250% approach -> 25% at reveal -> curved recovery
+riser,,,,528,576,tease_wrong_food,,2-second rise ends on reveal cut with impact,,,,
+impact_hit,576,24,,,,tease_wrong_food,,,564,576,588,250% approach -> 25% at reveal -> curved recovery
+riser,,,,624,672,tease_smooth_brain,,2-second rise ends on reveal cut with impact,,,,
+impact_hit,672,28,,,,tease_smooth_brain,,,660,672,684,250% approach -> 25% at reveal -> curved recovery
+riser,,,,720,768,tease_flightless,,2-second rise ends on reveal cut with impact,,,,
+impact_hit,768,32,,,,tease_flightless,,,756,768,780,250% approach -> 25% at reveal -> curved recovery
+riser,,,,816,864,tease_tusks,,2-second rise ends on reveal cut with impact,,,,
+impact_hit,864,36,,,,tease_tusks,,,852,864,876,250% approach -> 25% at reveal -> curved recovery
+silence,,,,945,957,,S0 loop-open silence,silence ends before the mandatory pre-cut whoosh peak,,,,
+whoosh_peak,957,39.875,960,,,,,peak 3 frames before S0_06 cut,,,,
+whoosh_peak,1677,69.875,1680,,,,,peak 3 frames before S1_01 cut,,,,
+riser,,,,1968,2016,sloth_quarter_stat,,2-second rise ends on reveal cut with impact,,,,
+whoosh_peak,2013,83.875,2016,,,,,peak 3 frames before S1_02 cut,,,,
+impact_hit,2016,84,,,,sloth_quarter_stat,,,2004,2016,2028,250% approach -> 25% at reveal -> curved recovery
+riser,,,,2472,2520,moth_algae_macro,,2-second rise ends on reveal cut with impact,,,,
+whoosh_peak,2517,104.875,2520,,,,,peak 3 frames before S1_03 cut,,,,
+impact_hit,2520,105,,,,moth_algae_macro,,,2508,2520,2532,250% approach -> 25% at reveal -> curved recovery
+whoosh_peak,3117,129.875,3120,,,,,peak 3 frames before S1_04 cut,,,,
+silence,,,,3705,3717,,S1 rating-slam silence,silence ends before the mandatory pre-cut whoosh peak,,,,
+whoosh_peak,3717,154.875,3720,,,,,peak 3 frames before S1_05 cut,,,,
+impact_hit,3720,155,,,,sloth_rating,,,3708,3720,3732,250% approach -> 25% at reveal -> curved recovery
+whoosh_peak,4077,169.875,4080,,,,,peak 3 frames before S2_01 cut,,,,
+riser,,,,4560,4608,panda_rehook,,2-second rise ends on reveal cut with impact,,,,
+whoosh_peak,4605,191.875,4608,,,,,peak 3 frames before S2_02 cut,,,,
+impact_hit,4608,192,,,,panda_rehook,,,4596,4608,4620,250% approach -> 25% at reveal -> curved recovery
+silence,,,,5265,5277,,S2 baby-size stat silence,silence ends before the mandatory pre-cut whoosh peak,,,,
+whoosh_peak,5277,219.875,5280,,,,,peak 3 frames before S2_03 cut,,,,
+impact_hit,5280,220,,,,panda_birth_scale,,,5268,5280,5292,250% approach -> 25% at reveal -> curved recovery
+whoosh_peak,5805,241.875,5808,,,,,peak 3 frames before S2_04 cut,,,,
+riser,,,,6384,6432,panda_rating,,2-second rise ends on reveal cut with impact,,,,
+whoosh_peak,6429,267.875,6432,,,,,peak 3 frames before S2_05 cut,,,,
+impact_hit,6432,268,,,,panda_rating,,,6420,6432,6444,250% approach -> 25% at reveal -> curved recovery
+riser,,,,6672,6720,koala_rehook,,2-second rise ends on reveal cut with impact,,,,
+whoosh_peak,6717,279.875,6720,,,,,peak 3 frames before S3_01 cut,,,,
+impact_hit,6720,280,,,,koala_rehook,,,6708,6720,6732,250% approach -> 25% at reveal -> curved recovery
+silence,,,,7300,7317,,S3 brain-reveal silence,silence ends before the mandatory pre-cut whoosh peak,,,,
+whoosh_peak,7317,304.875,7320,,,,,peak 3 frames before S3_02 cut,,,,
+impact_hit,7320,305,,,,brain_morph_reveal,,,7308,7320,7332,250% approach -> 25% at reveal -> curved recovery
+riser,,,,7992,8040,koala_sleep_stat,,2-second rise ends on reveal cut with impact,,,,
+whoosh_peak,8037,334.875,8040,,,,,peak 3 frames before S3_03 cut,,,,
+impact_hit,8040,335,,,,koala_sleep_stat,,,8028,8040,8052,250% approach -> 25% at reveal -> curved recovery
+riser,,,,8712,8760,koala_rating,,2-second rise ends on reveal cut with impact,,,,
+whoosh_peak,8757,364.875,8760,,,,,peak 3 frames before S3_04 cut,,,,
+impact_hit,8760,365,,,,koala_rating,,,8748,8760,8772,250% approach -> 25% at reveal -> curved recovery
+riser,,,,9192,9240,kakapo_rehook,,2-second rise ends on reveal cut with impact,,,,
+whoosh_peak,9237,384.875,9240,,,,,peak 3 frames before S4_01 cut,,,,
+impact_hit,9240,385,,,,kakapo_rehook,,,9228,9240,9252,250% approach -> 25% at reveal -> curved recovery
+silence,,,,9825,9837,,S4 freeze-fall silence,silence ends before the mandatory pre-cut whoosh peak,,,,
+whoosh_peak,9837,409.875,9840,,,,,peak 3 frames before S4_02 cut,,,,
+impact_hit,9840,410,,,,freeze_fall_landing,,,9828,9840,9852,250% approach -> 25% at reveal -> curved recovery
+riser,,,,10392,10440,paradise_to_ship_turn,,2-second rise ends on reveal cut with impact,,,,
+whoosh_peak,10437,434.875,10440,,,,,peak 3 frames before S4_03 cut,,,,
+impact_hit,10440,435,,,,paradise_to_ship_turn,,,10428,10440,10452,250% approach -> 25% at reveal -> curved recovery
+riser,,,,11112,11160,kakapo_population,,2-second rise ends on reveal cut with impact,,,,
+whoosh_peak,11157,464.875,11160,,,,,peak 3 frames before S4_04 cut,,,,
+impact_hit,11160,465,,,,kakapo_population,,,11148,11160,11172,250% approach -> 25% at reveal -> curved recovery
+whoosh_peak,11877,494.875,11880,,,,,peak 3 frames before S5_01 cut,,,,
+whoosh_peak,12597,524.875,12600,,,,,peak 3 frames before S5_02 cut,,,,
+riser,,,,13392,13440,babirusa_exception_not_rule,,2-second rise ends on reveal cut with impact,,,,
+whoosh_peak,13437,559.875,13440,,,,,peak 3 frames before S5_03 cut,,,,
+impact_hit,13440,560,,,,babirusa_exception_not_rule,,,13428,13440,13452,250% approach -> 25% at reveal -> curved recovery
+riser,,,,13776,13824,rehook_90_percent,,2-second rise ends on reveal cut with impact,,,,
+impact_hit,13824,576,,,,rehook_90_percent,,,13812,13824,13836,250% approach -> 25% at reveal -> curved recovery
+riser,,,,14232,14280,main_loop_resolution,,2-second rise ends on reveal cut with impact,,,,
+whoosh_peak,14277,594.875,14280,,,,,peak 3 frames before S6_01 cut,,,,
+impact_hit,14280,595,,,,main_loop_resolution,,,14268,14280,14292,250% approach -> 25% at reveal -> curved recovery
+riser,,,,14832,14880,bombardier_tease,,2-second rise ends on reveal cut with impact,,,,
+whoosh_peak,14877,619.875,14880,,,,,peak 3 frames before S6_02 cut,,,,
+impact_hit,14880,620,,,,bombardier_tease,,,14868,14880,14892,250% approach -> 25% at reveal -> curved recovery
+riser,,,,15192,15240,end_card,,2-second rise ends on reveal cut with impact,,,,
+whoosh_peak,15237,634.875,15240,,,,,peak 3 frames before S6_03 cut,,,,
+impact_hit,15240,635,,,,end_card,,,15228,15240,15252,250% approach -> 25% at reveal -> curved recovery

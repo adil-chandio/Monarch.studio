@@ -1,0 +1,762 @@
+{
+  "source": "Monarch Cam Production Bible v1 (2026-12-07)",
+  "title": "5 Animals Evolution Clearly Gave Up On",
+  "delivery": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "duration_sec": 640.0,
+    "total_frames": 15360,
+    "aspect": "16:9",
+    "video_codec": "H.264 High, yuv420p, BT.709",
+    "audio_target": "EBU R128 -14 LUFS; supplied VO target -14 dB; music bed -32 dB"
+  },
+  "scenes": [
+    {
+      "id": "S0",
+      "name": "COLD OPEN",
+      "start": 0,
+      "end": 70,
+      "color_mode": "charcoal void -> amber hero -> clinical cyan X-ray -> title",
+      "impossible_move": "Orbit through the tusk, then match-zoom through it into the title plane.",
+      "start_sec": 0,
+      "end_sec": 70,
+      "start_frame": 0,
+      "end_frame": 1679,
+      "shots": [
+        {
+          "id": "S0_01",
+          "start_sec": 0,
+          "end_sec": 3,
+          "start_frame": 0,
+          "end_frame": 71,
+          "duration_frames": 72,
+          "camera": "Slow push-in (ease-out), black void",
+          "subject_animation": "Babirusa silhouette, amber rim, breathing jiggle",
+          "fx": "Dust motes, vignette",
+          "sound": "Sub drone + 60 bpm heartbeat",
+          "story_beat": "TEXT: THIS PIG... (mobile hook; before speech)",
+          "color_mode": "charcoal void -> amber hero -> clinical cyan X-ray -> title",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        },
+        {
+          "id": "S0_02",
+          "start_sec": 3,
+          "end_sec": 7,
+          "start_frame": 72,
+          "end_frame": 167,
+          "duration_frames": 96,
+          "camera": "SNAP zoom (2-frame punch)",
+          "subject_animation": "Clinical X-ray skin-peel sweep -> skull",
+          "fx": "Scanline, bone glow",
+          "sound": "Electric sweep + bass HIT exactly on peel",
+          "story_beat": "...IS GROWING ITS TUSKS INTO ITS OWN SKULL",
+          "color_mode": "charcoal void -> amber hero -> clinical cyan X-ray -> title",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        },
+        {
+          "id": "S0_03",
+          "start_sec": 7,
+          "end_sec": 14,
+          "start_frame": 168,
+          "end_frame": 335,
+          "duration_frames": 168,
+          "camera": "Orbit 60 degrees + push (impossible); dolly-zoom on realization",
+          "subject_animation": "Tusk-growth timelapse -> curves toward skull",
+          "fx": "Restrained red contact glow (clinical only)",
+          "sound": "Bone-creak riser -> sting exactly on contact",
+          "story_beat": "Shock peak; loop question is opened",
+          "color_mode": "charcoal void -> amber hero -> clinical cyan X-ray -> title",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        },
+        {
+          "id": "S0_04",
+          "start_sec": 14,
+          "end_sec": 20,
+          "start_frame": 336,
+          "end_frame": 479,
+          "duration_frames": 144,
+          "camera": "Match-zoom through tusk",
+          "subject_animation": "Title SLAM kinetic type",
+          "fx": "Shockwave ring, dust burst",
+          "sound": "BOOM exact on title + record scratch",
+          "story_beat": "TITLE: 5 ANIMALS EVOLUTION CLEARLY GAVE UP ON",
+          "color_mode": "charcoal void -> amber hero -> clinical cyan X-ray -> title",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        },
+        {
+          "id": "S0_05",
+          "start_sec": 20,
+          "end_sec": 40,
+          "start_frame": 480,
+          "end_frame": 959,
+          "duration_frames": 480,
+          "camera": "Five-beat whip montage; each 4-second beat contains a 1-second speed-ramp hit",
+          "subject_animation": "Five animal tease hits",
+          "fx": "Whip transitions",
+          "sound": "Custom whoosh peak 3 frames before each internal cut",
+          "story_beat": "TEXT: 25% MUSCLE / WRONG FOOD / SMOOTH BRAIN / CANNOT FLY / DEATH TUSKS",
+          "color_mode": "charcoal void -> amber hero -> clinical cyan X-ray -> title",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        },
+        {
+          "id": "S0_06",
+          "start_sec": 40,
+          "end_sec": 70,
+          "start_frame": 960,
+          "end_frame": 1679,
+          "duration_frames": 720,
+          "camera": "Wide void -> dolly-zoom at 'the reason why'",
+          "subject_animation": "Hero settle with continuous breathing",
+          "fx": "Vignette push; white flash at loop-open",
+          "sound": "Silence 0.5s at 0:40; white-flash hit on cut",
+          "story_beat": "END LOOP OPENED -> why are they still winning?",
+          "color_mode": "charcoal void -> amber hero -> clinical cyan X-ray -> title",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        }
+      ]
+    },
+    {
+      "id": "S1",
+      "name": "SLOTH",
+      "start": 70,
+      "end": 170,
+      "color_mode": "warm comedy / canopy gold",
+      "impossible_move": "Infinite zoom into a fur fiber, resolving into the moth-and-algae garden.",
+      "start_sec": 70,
+      "end_sec": 170,
+      "start_frame": 1680,
+      "end_frame": 4079,
+      "shots": [
+        {
+          "id": "S1_01",
+          "start_sec": 70,
+          "end_sec": 84,
+          "start_frame": 1680,
+          "end_frame": 2015,
+          "duration_frames": 336,
+          "camera": "Crane-down (canopy -> sloth)",
+          "subject_animation": "Sloth hang + branch-sway physics",
+          "fx": "Splat-forest option, sun shafts",
+          "sound": "Pizzicato staccato",
+          "story_beat": "Loop opens: spec sheet",
+          "color_mode": "warm comedy / canopy gold",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        },
+        {
+          "id": "S1_02",
+          "start_sec": 84,
+          "end_sec": 105,
+          "start_frame": 2016,
+          "end_frame": 2519,
+          "duration_frames": 504,
+          "camera": "Push -> X-ray peel; dolly-zoom at 1:24 realization",
+          "subject_animation": "Muscle compare: ghost vs actual 25%",
+          "fx": "Split-screen stat",
+          "sound": "Record-scratch at 'moths in fur'; HIT 'A QUARTER' on the reveal frame",
+          "story_beat": "The muscle budget is the first hard constraint",
+          "color_mode": "warm comedy / canopy gold",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        },
+        {
+          "id": "S1_03",
+          "start_sec": 105,
+          "end_sec": 130,
+          "start_frame": 2520,
+          "end_frame": 3119,
+          "duration_frames": 600,
+          "camera": "INFINITE-ZOOM into fur",
+          "subject_animation": "Moth + algae garden macro",
+          "fx": "Fiber parallax",
+          "sound": "Custom skitter foley + speed-ramp whoosh",
+          "story_beat": "Comedy peak; no claim that algae feeding is universal",
+          "color_mode": "warm comedy / canopy gold",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        },
+        {
+          "id": "S1_04",
+          "start_sec": 130,
+          "end_sec": 155,
+          "start_frame": 3120,
+          "end_frame": 3719,
+          "duration_frames": 600,
+          "camera": "Side X-ray transit",
+          "subject_animation": "30-day leaf journey counter",
+          "fx": "Path glow",
+          "sound": "Tick rhythm -> riser",
+          "story_beat": "A leaf takes up to 30 days to pass",
+          "color_mode": "warm comedy / canopy gold",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        },
+        {
+          "id": "S1_05",
+          "start_sec": 155,
+          "end_sec": 170,
+          "start_frame": 3720,
+          "end_frame": 4079,
+          "duration_frames": 360,
+          "camera": "DOLLY-ZOOM turn -> rating slam",
+          "subject_animation": "Too boring to kill",
+          "fx": "Warm gold",
+          "sound": "Silence -> HIT 'F / RESULTS A'",
+          "story_beat": "Loop resolved: invisibility / low-energy niche",
+          "color_mode": "warm comedy / canopy gold",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "name": "PANDA",
+      "start": 170,
+      "end": 280,
+      "color_mode": "warm comedy / bamboo green-gold",
+      "impossible_move": "Scale-shrink from mother's silhouette to a 1/900th newborn without changing the macro camera axis.",
+      "start_sec": 170,
+      "end_sec": 280,
+      "start_frame": 4080,
+      "end_frame": 6719,
+      "shots": [
+        {
+          "id": "S2_01",
+          "start_sec": 170,
+          "end_sec": 192,
+          "start_frame": 4080,
+          "end_frame": 4607,
+          "duration_frames": 528,
+          "camera": "Wide bamboo -> crunch close",
+          "subject_animation": "Eating comedy + bamboo flex physics",
+          "fx": "Green-warm",
+          "sound": "Crunch staccato",
+          "story_beat": "30% RE-HOOK: a bear on the wrong food",
+          "color_mode": "warm comedy / bamboo green-gold",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        },
+        {
+          "id": "S2_02",
+          "start_sec": 192,
+          "end_sec": 220,
+          "start_frame": 4608,
+          "end_frame": 5279,
+          "duration_frames": 672,
+          "camera": "Split X-ray compare; dolly-zoom at 3:12 re-hook",
+          "subject_animation": "Carnivore gut vs herbivore ghost",
+          "fx": "Anatomy callouts kept minimal",
+          "sound": "HIT 'NINETY-NINE PERCENT' on the stat reveal",
+          "story_beat": "99 percent bamboo; digestive limitation stays visible",
+          "color_mode": "warm comedy / bamboo green-gold",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        },
+        {
+          "id": "S2_03",
+          "start_sec": 220,
+          "end_sec": 242,
+          "start_frame": 5280,
+          "end_frame": 5807,
+          "duration_frames": 528,
+          "camera": "Scale-shrink; dolly-zoom on number",
+          "subject_animation": "Baby 'pink bean' (1/900th)",
+          "fx": "Size grid",
+          "sound": "Silence -> HIT the number",
+          "story_beat": "Birth-size contrast",
+          "color_mode": "warm comedy / bamboo green-gold",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        },
+        {
+          "id": "S2_04",
+          "start_sec": 242,
+          "end_sec": 268,
+          "start_frame": 5808,
+          "end_frame": 6431,
+          "duration_frames": 624,
+          "camera": "Macro orbit around wrist",
+          "subject_animation": "Pseudo-thumb bone highlight",
+          "fx": "Bone glow pulse",
+          "sound": "Warm acoustic turn",
+          "story_beat": "Spare wrist bone wraps around the problem",
+          "color_mode": "warm comedy / bamboo green-gold",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        },
+        {
+          "id": "S2_05",
+          "start_sec": 268,
+          "end_sec": 280,
+          "start_frame": 6432,
+          "end_frame": 6719,
+          "duration_frames": 288,
+          "camera": "Look-to-camera -> rating slam",
+          "subject_animation": "Panda holds bamboo; belly secondary motion",
+          "fx": "Dust burst",
+          "sound": "HIT 'D / SOMEHOW B'",
+          "story_beat": "Loop resolved: fake thumb",
+          "color_mode": "warm comedy / bamboo green-gold",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "name": "KOALA",
+      "start": 280,
+      "end": 385,
+      "color_mode": "warm comedy -> clinical cyan -> warm refuge",
+      "impossible_move": "Hero brain-morph zoom shifts from the smooth bean to its cortical comparison, then exits through eucalyptus leaves.",
+      "start_sec": 280,
+      "end_sec": 385,
+      "start_frame": 6720,
+      "end_frame": 9239,
+      "shots": [
+        {
+          "id": "S3_01",
+          "start_sec": 280,
+          "end_sec": 305,
+          "start_frame": 6720,
+          "end_frame": 7319,
+          "duration_frames": 600,
+          "camera": "Slow drift wide; dolly-zoom at 'be honest' beat",
+          "subject_animation": "Koala stillness + ear twitch",
+          "fx": "Toxin molecules in red",
+          "sound": "Music DROP at 'be honest'",
+          "story_beat": "Re-hook: the viewer suspected this one",
+          "color_mode": "warm comedy -> clinical cyan -> warm refuge",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        },
+        {
+          "id": "S3_02",
+          "start_sec": 305,
+          "end_sec": 335,
+          "start_frame": 7320,
+          "end_frame": 8039,
+          "duration_frames": 720,
+          "camera": "BRAIN MORPH zoom (hero); 0.7s silence before reveal",
+          "subject_animation": "Smooth <-> wrinkled morph",
+          "fx": "Comparison grid",
+          "sound": "Silence -> impact on reveal frame",
+          "story_beat": "Smooth brain comparison; no gore",
+          "color_mode": "warm comedy -> clinical cyan -> warm refuge",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        },
+        {
+          "id": "S3_03",
+          "start_sec": 335,
+          "end_sec": 365,
+          "start_frame": 8040,
+          "end_frame": 8759,
+          "duration_frames": 720,
+          "camera": "Clock + name slam",
+          "subject_animation": "20-hour sleep orbit",
+          "fx": "Zzz particles",
+          "sound": "Tick + HIT 'NO WATER'",
+          "story_beat": "Eucalyptus detox cost; 'no water' phrasing remains qualified",
+          "color_mode": "warm comedy -> clinical cyan -> warm refuge",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        },
+        {
+          "id": "S3_04",
+          "start_sec": 365,
+          "end_sec": 385,
+          "start_frame": 8760,
+          "end_frame": 9239,
+          "duration_frames": 480,
+          "camera": "Door-lock metaphor -> rating slam",
+          "subject_animation": "Koala occupies a food niche that excludes competitors",
+          "fx": "Warm",
+          "sound": "HIT 'F / B+... FOR NOW'",
+          "story_beat": "Loop resolved: monopoly food / poison fortress",
+          "color_mode": "warm comedy -> clinical cyan -> warm refuge",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "name": "KAKAPO",
+      "start": 385,
+      "end": 495,
+      "color_mode": "desaturated emergency / one red accent -> sunrise warmth",
+      "impossible_move": "Map timeline flips from island paradise to present-day threat while the camera passes through the same bird silhouette.",
+      "start_sec": 385,
+      "end_sec": 495,
+      "start_frame": 9240,
+      "end_frame": 11879,
+      "shots": [
+        {
+          "id": "S4_01",
+          "start_sec": 385,
+          "end_sec": 410,
+          "start_frame": 9240,
+          "end_frame": 9839,
+          "duration_frames": 600,
+          "camera": "Island wide -> waddle; dolly-zoom at 6:25 re-hook",
+          "subject_animation": "Walk + fat-jiggle physics",
+          "fx": "Desaturation begins",
+          "sound": "Soft -> tone-crash preparation",
+          "story_beat": "60% RE-HOOK: worst bird... and PERFECT",
+          "color_mode": "desaturated emergency / one red accent -> sunrise warmth",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        },
+        {
+          "id": "S4_02",
+          "start_sec": 410,
+          "end_sec": 435,
+          "start_frame": 9840,
+          "end_frame": 10439,
+          "duration_frames": 600,
+          "camera": "FREEZE-FALL slow motion (ramp hero)",
+          "subject_animation": "Freeze -> topple -> soft puff landing; no harm",
+          "fx": "Feather particles",
+          "sound": "Silence -> soft thud + feather settle",
+          "story_beat": "Viral-moment candidate; flightless behavior shown safely",
+          "color_mode": "desaturated emergency / one red accent -> sunrise warmth",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        },
+        {
+          "id": "S4_03",
+          "start_sec": 435,
+          "end_sec": 465,
+          "start_frame": 10440,
+          "end_frame": 11159,
+          "duration_frames": 720,
+          "camera": "Map timeline flip; impossible pass-through",
+          "subject_animation": "Predator-free paradise -> ship silhouette",
+          "fx": "Grey grade",
+          "sound": "Minor piano collapse",
+          "story_beat": "WE arrived; the environment changed",
+          "color_mode": "desaturated emergency / one red accent -> sunrise warmth",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        },
+        {
+          "id": "S4_04",
+          "start_sec": 465,
+          "end_sec": 495,
+          "start_frame": 11160,
+          "end_frame": 11879,
+          "duration_frames": 720,
+          "camera": "Counter slam -> portrait",
+          "subject_animation": "DOC reports 325 kākāpō in September 2026; some chicks still unnamed",
+          "fx": "Single red accent",
+          "sound": "One heartbeat + piano note",
+          "story_beat": "Dated population context; rescue, not design disaster",
+          "color_mode": "desaturated emergency / one red accent -> sunrise warmth",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "name": "BABIRUSA",
+      "start": 495,
+      "end": 595,
+      "color_mode": "charcoal + amber hero returns; clinical cyan X-ray; warm release",
+      "impossible_move": "Dolly-zoom through the curved tusk into a safe, clinical skull overlay; return through the same tusk into the wrestling tableau.",
+      "start_sec": 495,
+      "end_sec": 595,
+      "start_frame": 11880,
+      "end_frame": 14279,
+      "shots": [
+        {
+          "id": "S5_01",
+          "start_sec": 495,
+          "end_sec": 525,
+          "start_frame": 11880,
+          "end_frame": 12599,
+          "duration_frames": 720,
+          "camera": "Wallow hero (callback to 0:00 framing!)",
+          "subject_animation": "Babirusa turntable with breathing snout",
+          "fx": "Amber rim returns",
+          "sound": "Horror-light drone",
+          "story_beat": "Back to the pig; preserve 'some males' qualification",
+          "color_mode": "charcoal + amber hero returns; clinical cyan X-ray; warm release",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        },
+        {
+          "id": "S5_02",
+          "start_sec": 525,
+          "end_sec": 560,
+          "start_frame": 12600,
+          "end_frame": 13439,
+          "duration_frames": 840,
+          "camera": "Full tusk X-ray timelapse (hero); curved dolly-zoom",
+          "subject_animation": "Growth curve -> skull; intact exterior, no wound",
+          "fx": "Restrained red contact glow",
+          "sound": "Bone-creak riser -> light sting",
+          "story_beat": "Rare failure mode; not the typical outcome",
+          "color_mode": "charcoal + amber hero returns; clinical cyan X-ray; warm release",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        },
+        {
+          "id": "S5_03",
+          "start_sec": 560,
+          "end_sec": 595,
+          "start_frame": 13440,
+          "end_frame": 14279,
+          "duration_frames": 840,
+          "camera": "DOLLY-ZOOM on 'exception not rule' -> tusk-lock duel",
+          "subject_animation": "Tusk wear story + safe wrestling (no injury)",
+          "fx": "Warm",
+          "sound": "Relief chord + HIT 'E / STILL HERE'; 9:36 re-hook window opens",
+          "story_beat": "Loop resolved; next-tease window opens at 9:36",
+          "color_mode": "charcoal + amber hero returns; clinical cyan X-ray; warm release",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "name": "OUTRO",
+      "start": 595,
+      "end": 640,
+      "color_mode": "sunrise emotional / warm gold",
+      "impossible_move": "One continuous pull-back from the returning babirusa through the five-animal X-ray lineup into the final two-element end-card plane.",
+      "start_sec": 595,
+      "end_sec": 640,
+      "start_frame": 14280,
+      "end_frame": 15359,
+      "shots": [
+        {
+          "id": "S6_01",
+          "start_sec": 595,
+          "end_sec": 620,
+          "start_frame": 14280,
+          "end_frame": 14879,
+          "duration_frames": 600,
+          "camera": "Pull-back -> five X-ray lineup",
+          "subject_animation": "All five heroes; continuous breathing and appendage lag",
+          "fx": "Sunrise grade",
+          "sound": "Theme motif",
+          "story_beat": "MAIN LOOP RESOLVED: evolution does ENOUGH",
+          "color_mode": "sunrise emotional / warm gold",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        },
+        {
+          "id": "S6_02",
+          "start_sec": 620,
+          "end_sec": 635,
+          "start_frame": 14880,
+          "end_frame": 15239,
+          "duration_frames": 360,
+          "camera": "Dark chamber door crack",
+          "subject_animation": "Beetle + spray-pop teaser (no injury)",
+          "fx": "Muffled flash",
+          "sound": "POP + sub drop",
+          "story_beat": "NEXT LOOP: bombardier + subscribe",
+          "color_mode": "sunrise emotional / warm gold",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        },
+        {
+          "id": "S6_03",
+          "start_sec": 635,
+          "end_sec": 640,
+          "start_frame": 15240,
+          "end_frame": 15359,
+          "duration_frames": 120,
+          "camera": "End-card; return to S0 lens/subject silhouette",
+          "subject_animation": "Two elements + subscribe",
+          "fx": "None beyond sunrise rim",
+          "sound": "Theme tail",
+          "story_beat": "All loops closed",
+          "color_mode": "sunrise emotional / warm gold",
+          "motion_contract": {
+            "curved_easing": true,
+            "shutter_degrees": 180,
+            "micro_motion": true,
+            "impact_speed_ramp": "250% -> 25% where marked"
+          }
+        }
+      ]
+    }
+  ],
+  "rehooks_sec": [
+    192,
+    385,
+    576
+  ],
+  "safety": [
+    "Clinical X-ray visualization only; no gore, blood, or wounds.",
+    "No animal harm; kakapo fall is a soft, controlled comedic landing.",
+    "Tusk-lock duel is non-contact wrestling, not an injury sequence.",
+    "Design-rating cards are entertainment opinions, not scientific ratings."
+  ],
+  "voiceover": {
+    "status": "all seven clips freshly generated from the current script; exact 640-second assembly and mastered lossless audio complete; acoustic ASR review inconclusive",
+    "track_space_db": -14,
+    "language": "en",
+    "voice_id": "voice-00",
+    "generated_scene_clips": [
+      "S0",
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6"
+    ],
+    "missing_scene_clips": [],
+    "script_mismatch_scene_clips": [],
+    "script_text_source": "vo_script.md",
+    "transcript_qa_status": "audio generated from exact approved script text; local ASR was too inaccurate for word-for-word acoustic verification",
+    "outro_full_text_preserved": true,
+    "outro_tempo_fit_ratio": 1.02,
+    "voice_track_path": "production_audio/voice_track_48k.flac",
+    "master_path": "production_audio/evolution_master_audio.flac",
+    "master_integrated_lufs": -14.02,
+    "master_true_peak_db": -1.0,
+    "clip_sample_rate_hz": 24000,
+    "clip_channels": 1,
+    "clip_duration_sec": {
+      "S0": 44.32,
+      "S1": 63.12,
+      "S2": 67.08,
+      "S3": 64.28,
+      "S4": 77.0,
+      "S5": 47.84,
+      "S6": 44.84
+    },
+    "slot_overrun_sec_before_silence_trim": {}
+  }
+}

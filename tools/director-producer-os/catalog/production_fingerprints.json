@@ -99,6 +99,19 @@
       "hud_philosophy": "H0_PURE_CINEMA",
       "format": "9:16_short",
       "completed_date": "2026-11-29"
+    },
+    {
+      "project_id": "monarch-cam-5-animals-evolution-gave-up-2026",
+      "channel": "monarch-cam",
+      "archetype_id": "W05_RAINFOREST_CANOPY_UNDERSTORY",
+      "staging_topology": "in_situ_natural_biome",
+      "primary_prop_anchor": "breathing_babirusa_tusk_arc_reframed_as_clinical_skull_xray",
+      "palette_family": "charcoal_amber_clinical_cyan_warm_comedy_sunrise_gold_emergency_red",
+      "opening_hook_grammar": "cold_open_consequence_first",
+      "dominant_sequence_pattern": "five_species_constraint_to_workaround_to_ecological_reversal",
+      "hud_philosophy": "H0_PURE_CINEMA",
+      "format": "16:9_long",
+      "completed_date": "2026-12-07"
     }
   ]
 }

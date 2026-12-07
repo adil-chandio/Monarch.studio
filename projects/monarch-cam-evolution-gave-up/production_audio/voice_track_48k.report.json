@@ -1,0 +1,93 @@
+{
+  "status": "complete_scene_vo_conformed",
+  "voice_id": "voice-00",
+  "language": "en",
+  "sample_rate_hz": 48000,
+  "channels": 1,
+  "duration_sec": 640.0,
+  "total_frames": 15360,
+  "fps": 24,
+  "scene_clips": {
+    "S0": {
+      "path": "projects/monarch-cam-evolution-gave-up/production_audio/voiceover_clips/S0.wav",
+      "source_duration_sec": 44.32,
+      "slot_start_sec": 0,
+      "slot_end_sec": 70,
+      "slot_duration_sec": 70.0,
+      "active_end_sec_from_clip_start": 43.98,
+      "conformed_duration_sec": 44.32
+    },
+    "S1": {
+      "path": "projects/monarch-cam-evolution-gave-up/production_audio/voiceover_clips/S1.wav",
+      "source_duration_sec": 63.12,
+      "slot_start_sec": 70,
+      "slot_end_sec": 170,
+      "slot_duration_sec": 100.0,
+      "active_end_sec_from_clip_start": 62.74,
+      "conformed_duration_sec": 63.12
+    },
+    "S2": {
+      "path": "projects/monarch-cam-evolution-gave-up/production_audio/voiceover_clips/S2.wav",
+      "source_duration_sec": 67.08,
+      "slot_start_sec": 170,
+      "slot_end_sec": 280,
+      "slot_duration_sec": 110.0,
+      "active_end_sec_from_clip_start": 66.66,
+      "conformed_duration_sec": 67.08
+    },
+    "S3": {
+      "path": "projects/monarch-cam-evolution-gave-up/production_audio/voiceover_clips/S3.wav",
+      "source_duration_sec": 64.28,
+      "slot_start_sec": 280,
+      "slot_end_sec": 385,
+      "slot_duration_sec": 105.0,
+      "active_end_sec_from_clip_start": 63.98,
+      "conformed_duration_sec": 64.28
+    },
+    "S4": {
+      "path": "projects/monarch-cam-evolution-gave-up/production_audio/voiceover_clips/S4.wav",
+      "source_duration_sec": 77.0,
+      "slot_start_sec": 385,
+      "slot_end_sec": 495,
+      "slot_duration_sec": 110.0,
+      "active_end_sec_from_clip_start": 76.58,
+      "conformed_duration_sec": 77.0
+    },
+    "S5": {
+      "path": "projects/monarch-cam-evolution-gave-up/production_audio/voiceover_clips/S5.wav",
+      "source_duration_sec": 47.84,
+      "slot_start_sec": 495,
+      "slot_end_sec": 595,
+      "slot_duration_sec": 100.0,
+      "active_end_sec_from_clip_start": 47.56,
+      "conformed_duration_sec": 47.84
+    },
+    "S6": {
+      "path": "projects/monarch-cam-evolution-gave-up/production_audio/voiceover_clips/S6.wav",
+      "source_duration_sec": 44.8418,
+      "slot_start_sec": 595,
+      "slot_end_sec": 640,
+      "slot_duration_sec": 45.0,
+      "active_end_sec_from_clip_start": 44.54,
+      "conformed_duration_sec": 44.8418
+    }
+  },
+  "trimmed_silence_sec": {
+    "S0": 0.0,
+    "S1": 0.0,
+    "S2": 0.0,
+    "S3": 0.0,
+    "S4": 0.0,
+    "S5": 0.0,
+    "S6": 0.0
+  },
+  "script_mismatch_scene_clips": [],
+  "missing_scene_clips": [],
+  "target_voice_fader_db": -14,
+  "out_audio": "projects/monarch-cam-evolution-gave-up/production_audio/voice_track_48k.flac",
+  "format": "FLAC (lossless PCM_24, 48 kHz mono)",
+  "script_text_source": "vo_script.md; all seven clips regenerated directly from the current approved scene text",
+  "outro_full_text_preserved": true,
+  "outro_tempo_fit_ratio": 1.02,
+  "outro_tempo_fit_note": "The full approved 101-word outro was preserved; a 2% pitch-preserving tempo fit places it inside its locked 45-second slot. No words were removed."
+}

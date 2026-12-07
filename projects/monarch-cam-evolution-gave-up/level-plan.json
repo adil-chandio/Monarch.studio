@@ -1,0 +1,167 @@
+{
+  "film": {
+    "title": "5 Animals Evolution Clearly Gave Up On",
+    "topic": "Five apparent biological design failures and the local constraints that let each one persist",
+    "duration_sec": 640,
+    "fps": 24,
+    "aspect": "16:9",
+    "language": "en",
+    "source": "Monarch Cam Production Bible v1, received 2026-12-07"
+  },
+  "criteria": {
+    "physical_spine": {
+      "score": 2,
+      "evidence": "The spine is fitness under local constraint: energy budgets, food-processing limits, predator absence, and tusk wear decide what looks like a defect versus a workable compromise. The 25-percent muscle claim, 99-percent bamboo diet, 30-day digestion, 20-hour sleep, and the kakapo's predator-free island context are turns in one argument, not disconnected trivia."
+    },
+    "stakes_anchor": {
+      "score": 2,
+      "evidence": "Within the first 2 seconds, the viewer sees a tusk curve toward its own skull and the caption asks whether a design with a visible failure mode can still win. The engineering analogy is explicit in the supplied VO, and the 6:25 kakapo turn makes the consequence personal: changing the environment can turn a once-viable design into an emergency."
+    },
+    "scale_inversion": {
+      "score": 2,
+      "evidence": "The film makes constraints legible in human-scale units: roughly one quarter of expected muscle, a leaf taking up to 30 days to pass, 99 percent bamboo, a newborn near one nine-hundredth of maternal mass, 20 hours asleep, and 325 kākāpō counted by DOC in September 2026, with some chicks still unnamed. These are visualized as body-scale comparisons, not decorative trivia cards."
+    },
+    "one_image": {
+      "score": 2,
+      "evidence": "At 0:07, one breathing amber babirusa silhouette fills a charcoal void; the camera orbits through the rising tusk as a clinical cyan skull appears beneath intact skin, with only a restrained red contact glow where the tusk approaches bone. Dust and snout breath move through the beam, so the impossible anatomy reads before narration explains it."
+    },
+    "reversal": {
+      "score": 2,
+      "evidence": "The same kakapo first freezes and topples as if badly designed, then the same bird is shown on predator-free New Zealand islands where flightlessness and stillness fit the local conditions; the arrival of introduced predators changes the problem. This visible recontextualization lands around 7:15-7:45, about 68-73 percent of runtime."
+    },
+    "instrument": {
+      "score": 1,
+      "evidence": "Clinical cyan X-ray and comparative anatomy are specified in the visual bible and reveal internal structure without gore. The supplied scene tables do not name a dated, material-specific research instrument, so the implementation will not invent a scientist, instrument history, or measurement scene; CT-style imagery is treated as visualization rather than new evidence."
+    },
+    "truth_discipline": {
+      "score": 2,
+      "evidence": "Every factual beat is carried in a claim ledger with EV0, EV1, or EV2 status; qualified wording such as 'some males', 'often translated', and 'roughly' stays intact. Panda diet and pseudo-thumb claims, the koala ecology context, and the kakapo population framing are tied to named sources or an explicit pre-release verification flag; stylized X-ray contact is EV2, never presented as a wound."
+    },
+    "sound_identity": {
+      "score": 2,
+      "evidence": "Sound is custom-built from low walnut/wood knocks, silk-leather friction, warm 44-60 Hz heartbeats, filtered air, and a soft feather puff; stock orchestral braams and sharp metallic stingers are banned. A deliberate 0.5-second silence at 0:40 and the marked 0.7-second silence at 5:05 use the picture rather than a loud hit to carry the reveal."
+    },
+    "restraint": {
+      "score": 2,
+      "evidence": "There are no HUD panels, arrows, persistent labels, or subtitle pills. Only the bible's 2-3-word keyword captions and localized yellow-on-black stat slams appear in the lower safe zone; the 3D anatomy remains clean, and ratings are clearly entertainment-opinion cards rather than scientific scores."
+    },
+    "loop": {
+      "score": 2,
+      "evidence": "The outro returns to the opening babirusa/tusk silhouette, lens, breathing motion, and charcoal-to-amber lighting. The last frame also carries the required two-element subscribe end card, so the same object returns with a changed meaning: a dramatic failure mode that still belongs to a surviving animal."
+    },
+    "anti_clone": {
+      "score": 2,
+      "evidence": "The registered plan diverges from the latest studio fingerprint in world, staging topology, prop anchor, palette, opening grammar, sequence pattern, and HUD philosophy. This is a multi-biome animal-narrative progression with no single isolated mechanism pedestal, not a renamed version of the previous natural-history film."
+    },
+    "craft_density": {
+      "score": 1,
+      "evidence": "All seven requested scene durations and the 33 table beats are locked to integer 24 fps frames; each long table shot uses curved camera easing, breathing/lagged secondary motion, particles, moving light, counters, or a transition rather than a static hold. The supplied tables define long camera passages rather than a 1.7-2.4-second average cut rhythm, so no unrequested cuts are added."
+    }
+  },
+  "one_image": "At 0:07, one breathing amber babirusa silhouette fills a charcoal void; the camera orbits through the rising tusk as a clinical cyan skull appears beneath intact skin, with only a restrained red contact glow where the tusk approaches bone. Dust and snout breath move through the beam, so the impossible anatomy reads before narration explains it.",
+  "question": {
+    "first_3s": "If a tusk grows toward its own skull, is this animal truly badly designed, or are we judging it by the wrong rules?",
+    "answered_at_sec": 620
+  },
+  "reversal": {
+    "premise": "A flightless parrot that freezes when threatened appears to be the worst bird design.",
+    "flip": "The same kakapo fits predator-free island life; introduced mammals change the selection pressure, turning a once-viable strategy into an emergency.",
+    "same_prop": true,
+    "at_pct": 71
+  },
+  "claims": [
+    {
+      "text": "Giant pandas obtain the overwhelming majority of their food from bamboo; the narration's 99-percent figure must retain its source-specific qualifier.",
+      "tag": "EV0",
+      "source": "Schaller, G. B., Hu, J., Pan, W., and Zhu, J. (1985), The Giant Pandas of Wolong, University of Chicago Press; verify exact percentage against the final citation before upload."
+    },
+    {
+      "text": "The giant panda's opposable pseudo-thumb is an enlarged radial sesamoid, not a true digit.",
+      "tag": "EV0",
+      "source": "Davis, D. D. (1964), The Giant Panda: A Morphological Study of Evolutionary Mechanisms, Fieldiana: Zoology, Field Museum of Natural History."
+    },
+    {
+      "text": "Koalas have low-energy eucalyptus specialization and long daily rest periods; the exact 'up to 20 hours' phrase remains a qualified upper bound.",
+      "tag": "EV0",
+      "source": "Martin, R. and Handasyde, K. (1999), The Koala: Natural History, Conservation and Management, UNSW Press; verify exact sleep-duration wording against the final citation before upload."
+    },
+    {
+      "text": "New Zealand DOC reported 325 kākāpō in September 2026 after 90 chicks; some chicks were still to be named at the time of the release.",
+      "tag": "EV0",
+      "source": "New Zealand Department of Conservation, Kakapo population reaches new milestone (2026-09-01): https://www.doc.govt.nz/news/media-releases/2026-media-releases/kakapo-population-reaches-new-milestone/; verify status again on upload date."
+    },
+    {
+      "text": "A babirusa tusk may curve toward the skull in some males; the camera's X-ray contact is a clinical visualization, not an injury or a claim that this is typical.",
+      "tag": "EV1",
+      "source": "Qualified wording from the supplied Production Bible; visual treatment is EV2 and must not show a wound."
+    },
+    {
+      "text": "The X-ray peel, skull contact glow, anatomy overlays, and the five animals' staged camera moves are cinema visualizations, not direct scans or new measurements.",
+      "tag": "EV2",
+      "source": "Production treatment / visualization disclosure in this plan."
+    }
+  ],
+  "sound_palette": {
+    "chosen": [
+      "custom low walnut and rosewood knocks",
+      "silk-leather friction and feather puff",
+      "44-60 Hz heartbeat and filtered breath/air sweeps",
+      "soft pizzicato wood clicks and low D-Dorian pad"
+    ],
+    "banned": [
+      "stock cinematic braam",
+      "piercing metallic stinger in the 3-7 kHz band",
+      "orchestral epic bed"
+    ],
+    "silence_at_sec": 40,
+    "other_marked_silence_sec": [
+      155,
+      220,
+      305,
+      410
+    ]
+  },
+  "acts": [
+    {
+      "act": "I",
+      "start": 0,
+      "end": 4079,
+      "job": "S0 cold open and S1 sloth: state the design-failure question, then show an energy-saving workaround."
+    },
+    {
+      "act": "II",
+      "start": 4080,
+      "end": 9239,
+      "job": "S2 panda and S3 koala: show dietary compromises, anatomy workarounds, and a niche protected by toxicity."
+    },
+    {
+      "act": "III",
+      "start": 9240,
+      "end": 14279,
+      "job": "S4 kakapo and S5 babirusa: reframe success under changing predators, then resolve the tusk's failure mode without harm."
+    },
+    {
+      "act": "IV",
+      "start": 14280,
+      "end": 15359,
+      "job": "S6 outro: resolve the main loop, return to the babirusa, and leave the specified beetle teaser."
+    }
+  ],
+  "loop": {
+    "first_frame": 0,
+    "last_frame": 15359,
+    "object_returned": "The same breathing babirusa silhouette and tusk arc from the cold open, reframed behind the required two-element subscribe end card."
+  },
+  "anti_clone": {
+    "last_film": "Latest registered studio fingerprint (see production_fingerprints.json)",
+    "divergence_pct": 85,
+    "differences": [
+      "multi-biome natural-history locations rather than a single rig or indoor scene",
+      "five living animal designs rather than a single mechanical protagonist",
+      "charcoal/amber, clinical cyan, warm comedy, sunrise, and emergency-red color script",
+      "tusk-as-anchor and body-scale visual metaphors rather than a tabletop object",
+      "custom biological foley rather than the previous fingerprint's palette",
+      "species-by-species contrast and ecological reversal instead of a single-mechanism sequence"
+    ]
+  }
+}

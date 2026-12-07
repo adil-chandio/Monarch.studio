@@ -1,0 +1,10 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "duration_sec": 640.0,
+  "total_frames": 15360,
+  "aspect": "16:9",
+  "video_codec": "H.264 High, yuv420p, BT.709",
+  "audio_target": "EBU R128 -14 LUFS; supplied VO target -14 dB; music bed -32 dB"
+}

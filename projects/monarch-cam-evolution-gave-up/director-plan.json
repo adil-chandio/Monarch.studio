@@ -1,0 +1,1707 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "monarch-cam-5-animals-evolution-gave-up-2026",
+  "channel": "monarch-cam",
+  "format": "16:9_long",
+  "fps": 24,
+  "duration_s": 640.0,
+  "producer_brief": {
+    "one_sentence_premise": "A natural-history investigation revisits five animals branded badly designed and tests how each survives through a different ecological workaround.",
+    "target_audience_persona": "Curious adult viewers who enjoy animal biology, visual mechanisms, and engineering-style explanations, but need clear distinctions between evidence and metaphor.",
+    "core_viewer_feeling_at_end": "Reconsider what counts as a design failure and leave with humane curiosity rather than a ranking.",
+    "central_curiosity_paradox": "How do animals that appear poorly engineered persist, and which “failure” is a real observed mechanism rather than a dramatic shorthand?",
+    "opening_hook_grammar": "cold_open_consequence_first",
+    "hook_lands_within_s": 7.0,
+    "epistemic_ledger": {
+      "observed_evidence": [
+        "Smithsonian National Zoo describes giant panda cubs as about 1/900 the mother’s size as an educational approximation; individual examples vary materially (86 g and 138 g cubs in one update).",
+        "DOC’s 2026-09-01 release reports 325 kākāpō after 90 chicks; it also notes some chicks were still to be named.",
+        "DOC describes kākāpō freezing as camouflage against sight-hunting predators; this does not hide them from introduced mammals that hunt by smell.",
+        "Sloth muscle estimates around 25–30% of body mass versus roughly 40–45% in many mammals are comparative descriptions, not a measured “should-have” deficit.",
+        "The koala brain-size sample and the 2026 MRI case do not establish a species-wide brain-folding superlative or an intelligence ranking.",
+        "Wild koalas have been observed drinking rainwater running down tree trunks; they usually obtain water from foliage/dew but “never drink” is inaccurate.",
+        "Babirusa tusk use in combat is disputed: a 1981 paper proposes a protective/interlocking role for some forms, while San Diego Zoo describes boxing with forehooves and tusks as fragile.",
+        "Sloth digestion marker trials report a range of 11–30 days, averaging 16 in the reviewed source; the upper value needs measurement and species context.",
+        "The sloth top-speed number in the locked narration is not established by the peer-reviewed locomotion abstract reviewed; popular figures conflict."
+      ],
+      "scientific_inferences": [
+        "Low energy expenditure, diet specialization, and predator avoidance can help explain persistence, but the narration’s “too boring to kill” is a metaphor rather than a universal causal law.",
+        "Babirusa tusk overgrowth is a possible rare failure mode; do not infer typicality, combat success, or inevitable skull penetration from a dramatic specimen illustration.",
+        "The kākāpō freeze strategy makes sense in a visual-predator island context; introduced mammalian predators changed that selective environment."
+      ],
+      "illustrative_abstractions": [
+        "X-ray, skull section, digestive path, brain silhouette, counter, and body comparisons are constructed visual explanations, not scans or direct measurements.",
+        "The design-rating grades, “cheat codes,” “fortress,” and “enough” are editorial metaphors, not scientific classifications.",
+        "The 1/900 panda-birth graphic is explicitly approximate; do not animate a mathematically exact universal ratio.",
+        "Any tusk-lock tableau remains a non-contact hypothetical until the contested behavior is cleared; no animal harm is shown."
+      ]
+    },
+    "seamless_loop": false,
+    "source_script_policy": "On 2026-12-07, the user authorized conservative fact-safe narration edits within the existing story beats and selected synthetic English narrator voice-00. Preserve the 640-second runtime and all scene, shot, caption, chapter, music, and impact windows. Generate and check VO only against vo_script.md; resolve any clip/script mismatch and conform clip timing before final mix or master export."
+  },
+  "anti_clone_declaration": {
+    "selected_archetype_id": "W05_RAINFOREST_CANOPY_UNDERSTORY",
+    "staging_topology": "in_situ_natural_biome",
+    "primary_prop_anchor": "breathing_babirusa_tusk_arc_reframed_as_clinical_skull_xray",
+    "palette_family": "charcoal_amber_clinical_cyan_warm_comedy_sunrise_gold_emergency_red",
+    "dominant_sequence_pattern": "five_species_constraint_to_workaround_to_ecological_reversal",
+    "hud_philosophy": "H0_PURE_CINEMA",
+    "why_not_previous_template": "A seven-scene 16:9 natural-history film crosses five distinct biomes and returns to a living tusk silhouette; it has no single-object workshop, no repeated pedestal sequence, and no persistent scientific HUD.",
+    "user_explicit_template_override": false
+  },
+  "dramaturgy": {
+    "narrative_mode": "mystery",
+    "beats": [
+      {
+        "beat_id": "B1_COLD_OPEN",
+        "t0": 0.0,
+        "t1": 70.0,
+        "anchor_line": "This pig… is growing its own tusks. INTO. ITS. SKULL.",
+        "dominant_emotion": "astonishment turning to uneasy curiosity",
+        "intensity_0_to_100": 96,
+        "viewer_knows": "The visible tusk arc is real anatomy; the inward-growth event is a rare, qualified failure mode.",
+        "viewer_must_not_know_yet": "The full skull contact and the survival explanation must remain withheld until the X-ray reveal.",
+        "visual_route": "LITERAL_SPECIMEN"
+      },
+      {
+        "beat_id": "B2_SLOTH_BUDGET",
+        "t0": 70.0,
+        "t1": 170.0,
+        "anchor_line": "Spend almost NOTHING.",
+        "dominant_emotion": "wry recognition",
+        "intensity_0_to_100": 68,
+        "viewer_knows": "The sloth’s low-energy life is tied to a distinct, slow canopy niche.",
+        "viewer_must_not_know_yet": "The exact comparative muscle and sprint superlatives are not established by the sources reviewed.",
+        "visual_route": "PROCESS_MECHANISM"
+      },
+      {
+        "beat_id": "B3_PANDA_WORKAROUND",
+        "t0": 170.0,
+        "t1": 280.0,
+        "anchor_line": "It grabbed a spare bone and WRAPPED it around the problem.",
+        "dominant_emotion": "comic ingenuity",
+        "intensity_0_to_100": 74,
+        "viewer_knows": "The panda eats bamboo and uses an enlarged wrist bone in grasping.",
+        "viewer_must_not_know_yet": "The newborn-to-mother ratio is approximate, not a universal fixed number.",
+        "visual_route": "PHYSICAL_ANALOGY"
+      },
+      {
+        "beat_id": "B4_KOALA_NICHE",
+        "t0": 280.0,
+        "t1": 385.0,
+        "anchor_line": "That toxic leaf? It’s a fortress.",
+        "dominant_emotion": "suspicion turning into respect",
+        "intensity_0_to_100": 79,
+        "viewer_knows": "Eucalyptus is a specialized food niche with chemical and nutritional costs.",
+        "viewer_must_not_know_yet": "The superlative about brain smoothness, intelligence inference, and absolute water claims are not cleared.",
+        "visual_route": "PROCESS_MECHANISM"
+      },
+      {
+        "beat_id": "B5_KAKAPO_PARADISE",
+        "t0": 385.0,
+        "t1": 495.0,
+        "anchor_line": "For millions of years, it was PERFECT. WE brought the cats, the rats…",
+        "dominant_emotion": "grief and responsibility",
+        "intensity_0_to_100": 91,
+        "viewer_knows": "Flightlessness and freeze behavior fit an island context that lacked land mammals.",
+        "viewer_must_not_know_yet": "The 2026 population is 325, and not every chick was named at the time of the DOC release; do not repeat the stale count as current.",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
+      },
+      {
+        "beat_id": "B6_BABIRUSA_FAILURE_MODE",
+        "t0": 495.0,
+        "t1": 595.0,
+        "anchor_line": "It designed a fighting tool with a failure mode.",
+        "dominant_emotion": "horror resolving into nuance",
+        "intensity_0_to_100": 98,
+        "viewer_knows": "Upper tusks can overgrow inward in some males; tusk function in combat is contested.",
+        "viewer_must_not_know_yet": "Do not frame tusk-locking combat as settled or typical; distinguish observed wear, hypotheses, and illustration.",
+        "visual_route": "LITERAL_SPECIMEN"
+      },
+      {
+        "beat_id": "B7_ENOUGH_NOT_PERFECT",
+        "t0": 595.0,
+        "t1": 640.0,
+        "anchor_line": "Evolution doesn’t do perfect. It does ENOUGH.",
+        "dominant_emotion": "earned, humane perspective",
+        "intensity_0_to_100": 88,
+        "viewer_knows": "Different species persist through different ecological workarounds and conservation contexts.",
+        "viewer_must_not_know_yet": "The closing list is a metaphorical synthesis, not a scientific ranking.",
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS"
+      }
+    ],
+    "see_hide_pairs": [
+      {
+        "hidden_element": "The upper tusk’s inward path relative to the skull and the rarity of the failure mode.",
+        "hide_shot_id": "S0_01",
+        "hide_method": "shadow_or_silhouette",
+        "reveal_shot_id": "S0_02",
+        "reveal_method": "sagittal_or_xray_section"
+      },
+      {
+        "hidden_element": "The human-arrival and introduced-predator context that changes the kākāpō’s island environment.",
+        "hide_shot_id": "S4_02",
+        "hide_method": "frame_edge_crop",
+        "reveal_shot_id": "S4_03",
+        "reveal_method": "camera_pull_out_scale_reveal"
+      }
+    ],
+    "motifs": [
+      {
+        "motif_name": "Amber tusk arc / curved line",
+        "planted_shot_id": "S0_01",
+        "callback_shot_id": "S5_01",
+        "meaning_shift": "The opening silhouette first reads as a shocking weapon; its return is a qualified rare failure mode inside a living animal."
+      },
+      {
+        "motif_name": "Vertical path from canopy to ground",
+        "planted_shot_id": "S1_01",
+        "callback_shot_id": "S6_01",
+        "meaning_shift": "The sloth canopy line becomes one of five distinct habitats whose constraints shape survival."
+      }
+    ]
+  },
+  "production_design": {
+    "color_script": {
+      "base_hex": [
+        "#111318",
+        "#302217",
+        "#4B6338"
+      ],
+      "reserved_accent_hex": "#E64338",
+      "accent_meaning": "Emergency red belongs to the environmental-consequence and conservation pivot; clinical cyan stays a separate, lower-luminance anatomy cue.",
+      "motif_hex": "#D9A441",
+      "act_progression": "Charcoal and amber shock open into warm species-specific habitats; clinical cyan is reserved for intact anatomical sections; emergency red appears briefly at the kākāpō crisis; sunrise gold resolves the final lineup."
+    },
+    "bruce_block_visual_arc": {
+      "space_progression": "Charcoal void -> layered canopy and bamboo -> close clinical sections -> island horizon and human-arrival silhouette -> returning tusk stage -> sunrise lineup.",
+      "line_motif_progression": "Curved tusk arcs give way to branch and leaf paths, digestive routes, island horizon lines, and finally the curved amber callback.",
+      "shape_silhouette_code": "One tusk arc opens; each species receives a distinct massing silhouette; the final five-animal line separates their proportions without a scoreboard.",
+      "tone_contrast_progression": "High-contrast amber/charcoal opening; softer warm canopy comedy; cyan anatomical separation; one controlled red crisis accent; low-contrast sunrise resolution.",
+      "climax_beat_id": "B6_BABIRUSA_FAILURE_MODE",
+      "climax_visual_contrast_0_to_100": 86,
+      "resolution_visual_affinity_0_to_100": 74
+    }
+  },
+  "scene_geography": [
+    {
+      "scene_id": "S0",
+      "world_unit_scale": "One Blender unit is treated as one metre; ground plane is z=0 and animal eye-lines vary by species.",
+      "line_of_action_xz": [
+        -5.0,
+        1.5,
+        5.0,
+        1.5
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Camera remains on the positive side of the horizontal subject axis; animal gaze and travel generally resolve screen-left to screen-right unless a motivated return cut is named.",
+      "key_light_source_and_direction": "A soft canopy or sunrise key from upper camera-left, with amber rim and restrained cyan fill for anatomy; emergency red is used only at the conservation pivot.",
+      "scale_reference_object": "Babirusa head and tusk arc against a 1.5 m shoulder-height body silhouette."
+    },
+    {
+      "scene_id": "S1",
+      "world_unit_scale": "One Blender unit is treated as one metre; ground plane is z=0 and animal eye-lines vary by species.",
+      "line_of_action_xz": [
+        -5.0,
+        1.5,
+        5.0,
+        1.5
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Camera remains on the positive side of the horizontal subject axis; animal gaze and travel generally resolve screen-left to screen-right unless a motivated return cut is named.",
+      "key_light_source_and_direction": "A soft canopy or sunrise key from upper camera-left, with amber rim and restrained cyan fill for anatomy; emergency red is used only at the conservation pivot.",
+      "scale_reference_object": "Canopy branch and leaf cluster beside a suspended sloth."
+    },
+    {
+      "scene_id": "S2",
+      "world_unit_scale": "One Blender unit is treated as one metre; ground plane is z=0 and animal eye-lines vary by species.",
+      "line_of_action_xz": [
+        -5.0,
+        1.5,
+        5.0,
+        1.5
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Camera remains on the positive side of the horizontal subject axis; animal gaze and travel generally resolve screen-left to screen-right unless a motivated return cut is named.",
+      "key_light_source_and_direction": "A soft canopy or sunrise key from upper camera-left, with amber rim and restrained cyan fill for anatomy; emergency red is used only at the conservation pivot.",
+      "scale_reference_object": "Bamboo stalk and adult panda beside a newborn silhouette."
+    },
+    {
+      "scene_id": "S3",
+      "world_unit_scale": "One Blender unit is treated as one metre; ground plane is z=0 and animal eye-lines vary by species.",
+      "line_of_action_xz": [
+        -5.0,
+        1.5,
+        5.0,
+        1.5
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Camera remains on the positive side of the horizontal subject axis; animal gaze and travel generally resolve screen-left to screen-right unless a motivated return cut is named.",
+      "key_light_source_and_direction": "A soft canopy or sunrise key from upper camera-left, with amber rim and restrained cyan fill for anatomy; emergency red is used only at the conservation pivot.",
+      "scale_reference_object": "Eucalyptus leaves and koala head profile."
+    },
+    {
+      "scene_id": "S4",
+      "world_unit_scale": "One Blender unit is treated as one metre; ground plane is z=0 and animal eye-lines vary by species.",
+      "line_of_action_xz": [
+        -5.0,
+        1.5,
+        5.0,
+        1.5
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Camera remains on the positive side of the horizontal subject axis; animal gaze and travel generally resolve screen-left to screen-right unless a motivated return cut is named.",
+      "key_light_source_and_direction": "A soft canopy or sunrise key from upper camera-left, with amber rim and restrained cyan fill for anatomy; emergency red is used only at the conservation pivot.",
+      "scale_reference_object": "Kākāpō body beside moss ridge, fern, and island horizon."
+    },
+    {
+      "scene_id": "S5",
+      "world_unit_scale": "One Blender unit is treated as one metre; ground plane is z=0 and animal eye-lines vary by species.",
+      "line_of_action_xz": [
+        -5.0,
+        1.5,
+        5.0,
+        1.5
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Camera remains on the positive side of the horizontal subject axis; animal gaze and travel generally resolve screen-left to screen-right unless a motivated return cut is named.",
+      "key_light_source_and_direction": "A soft canopy or sunrise key from upper camera-left, with amber rim and restrained cyan fill for anatomy; emergency red is used only at the conservation pivot.",
+      "scale_reference_object": "Babirusa skull section beside intact cheek and tusk root."
+    },
+    {
+      "scene_id": "S6",
+      "world_unit_scale": "One Blender unit is treated as one metre; ground plane is z=0 and animal eye-lines vary by species.",
+      "line_of_action_xz": [
+        -5.0,
+        1.5,
+        5.0,
+        1.5
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Camera remains on the positive side of the horizontal subject axis; animal gaze and travel generally resolve screen-left to screen-right unless a motivated return cut is named.",
+      "key_light_source_and_direction": "A soft canopy or sunrise key from upper camera-left, with amber rim and restrained cyan fill for anatomy; emergency red is used only at the conservation pivot.",
+      "scale_reference_object": "Five-animal lineup against one shared sunrise horizon."
+    }
+  ],
+  "shots": [
+    {
+      "id": "S0_01",
+      "beat_id": "B1_COLD_OPEN",
+      "scene_id": "S0",
+      "t0": 0.0,
+      "t1": 3.0,
+      "dramatic_purpose": "Make the curved upper tusk read first as a threatening silhouette before its path is anatomically legible.",
+      "subject_id": "babirusa_tusk_arc",
+      "subject_width_m": 1.8,
+      "shot_size": "CU",
+      "camera_angle": "low_angle_hero",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -8,
+        3.2
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.5
+      ],
+      "lens_mm_equiv": 85,
+      "dof_mode": "medium",
+      "move": "push_in",
+      "motivation": "APPROACH",
+      "reason": "A restrained approach makes the tusk dominate before the viewer understands its direction.",
+      "start_frame_desc": "Amber-rimmed cheek and one tusk arc emerge from charcoal.",
+      "end_frame_desc": "The upper curve edges toward the skull silhouette; the eye remains visible.",
+      "layers_fg_mg_bg": {
+        "fg": "Soft foreground dust motes.",
+        "mg": "Babirusa head and upper tusk arc.",
+        "bg": "Unlit charcoal void."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "opening_frame",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected opening on a species lineup because the single unexplained tusk silhouette buys the first question.",
+      "ease": "easeOutCubic"
+    },
+    {
+      "id": "S0_02",
+      "beat_id": "B1_COLD_OPEN",
+      "scene_id": "S0",
+      "t0": 3.0,
+      "t1": 7.0,
+      "dramatic_purpose": "Reveal the upper tusk path as an anatomical cutaway, keeping the rare inward-growth event clean and non-gory.",
+      "subject_id": "babirusa_tusk_arc",
+      "subject_width_m": 1.8,
+      "shot_size": "BCU",
+      "camera_angle": "isometric_section",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -5,
+        2.8
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.5
+      ],
+      "lens_mm_equiv": 100,
+      "dof_mode": "shallow",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "A locked section lets the scan sweep reveal anatomy without making the camera itself compete with the fact.",
+      "start_frame_desc": "Opaque exterior shell conceals the skull contour.",
+      "end_frame_desc": "Cyan section shows the tusk approaching the intact skull; no wound or blood.",
+      "layers_fg_mg_bg": {
+        "fg": "Dark shell edge.",
+        "mg": "Tusk root, skull outline, and scan plane.",
+        "bg": "Charcoal void."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "Rejected a gore insert because the biology can be shown clinically with an intact exterior."
+    },
+    {
+      "id": "S0_03",
+      "beat_id": "B1_COLD_OPEN",
+      "scene_id": "S0",
+      "t0": 7.0,
+      "t1": 14.0,
+      "dramatic_purpose": "Trace the tusk arc around the exposed skull section as an illustrative, uncommon failure mode.",
+      "subject_id": "babirusa_tusk_arc",
+      "subject_width_m": 1.8,
+      "shot_size": "MACRO",
+      "camera_angle": "isometric_section",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        2,
+        -6,
+        3.1
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.5
+      ],
+      "lens_mm_equiv": 105,
+      "dof_mode": "shallow",
+      "move": "orbit_arc",
+      "motivation": "REVEAL",
+      "reason": "A short orbit separates tusk curvature from skull shape while keeping the clinical section readable.",
+      "start_frame_desc": "The section is seen almost edge-on; the growth arc is partly hidden.",
+      "end_frame_desc": "The skull plane resolves and the rare contact path becomes legible.",
+      "layers_fg_mg_bg": {
+        "fg": "A soft bone rim crossing frame.",
+        "mg": "Curved tusk and intact skull section.",
+        "bg": "Amber dust fading into black."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "match_cut_shape",
+      "murch_cut_driver": "spatial_3d_4",
+      "rejected_alternative": "Rejected a full gore close-up because the mechanism is more legible as a restrained anatomical overlay.",
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S0_04",
+      "beat_id": "B1_COLD_OPEN",
+      "scene_id": "S0",
+      "t0": 14.0,
+      "t1": 20.0,
+      "dramatic_purpose": "Land the three-part title as graphic punctuation, then leave a beat for the phrase to register.",
+      "subject_id": "five_species_title_plane",
+      "subject_width_m": 8.0,
+      "shot_size": "MWS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -17,
+        4
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.5
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "A still title plane preserves reading time after the visual shock.",
+      "start_frame_desc": "The tusk arc frames the left edge of the title plane.",
+      "end_frame_desc": "The title resolves in three lines against a clean dark field.",
+      "layers_fg_mg_bg": {
+        "fg": "Dust burst settling.",
+        "mg": "Title typography with a small amber tusk silhouette.",
+        "bg": "Charcoal void."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "screen_plane_5",
+      "rejected_alternative": "Rejected a moving title card because a stable reading surface gives the cold open contrast."
+    },
+    {
+      "id": "S0_05",
+      "beat_id": "B1_COLD_OPEN",
+      "scene_id": "S0",
+      "t0": 20.0,
+      "t1": 40.0,
+      "dramatic_purpose": "Compress five animal constraints into five unmistakable silhouettes before the explanation begins.",
+      "subject_id": "five_species_montage",
+      "subject_width_m": 9.0,
+      "shot_size": "MWS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -24,
+        4
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.5
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "deep",
+      "move": "whip_pan",
+      "motivation": "RHYTHM",
+      "reason": "One controlled lateral whip links five subjects while each reveal lands on its own impact beat.",
+      "start_frame_desc": "The first silhouette enters from the left in a charcoal field.",
+      "end_frame_desc": "Five distinct silhouettes settle into one balanced line.",
+      "layers_fg_mg_bg": {
+        "fg": "Whip-blurred leaf and dust edge.",
+        "mg": "Sloth, panda, koala, kākāpō, and babirusa silhouettes.",
+        "bg": "Black-to-amber transition field."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "rhythm_10",
+      "rejected_alternative": "Rejected five separate full introductions because the cold open needs a single compressed promise, not five mini-scenes.",
+      "ease": "easeOutQuint"
+    },
+    {
+      "id": "S0_06",
+      "beat_id": "B1_COLD_OPEN",
+      "scene_id": "S0",
+      "t0": 40.0,
+      "t1": 70.0,
+      "dramatic_purpose": "Hold on the returning babirusa profile while the question shifts from bad design to survival.",
+      "subject_id": "babirusa_hero_profile",
+      "subject_width_m": 4.5,
+      "shot_size": "EWS",
+      "camera_angle": "low_angle_hero",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -24,
+        4.5
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.5
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "deep",
+      "move": "pull_out",
+      "motivation": "WITHDRAW",
+      "reason": "The measured withdrawal opens negative space for the question without adding another graphic.",
+      "start_frame_desc": "The tusk fills the frame with the skull hidden.",
+      "end_frame_desc": "A breathing profile is isolated against an empty charcoal stage.",
+      "layers_fg_mg_bg": {
+        "fg": "Low drifting motes.",
+        "mg": "Babirusa profile and amber rim.",
+        "bg": "Deep charcoal negative space."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "match_cut_motion",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected another tusk close-up because the wider hold opens the story rather than repeating the shock.",
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S1_01",
+      "beat_id": "B2_SLOTH_BUDGET",
+      "scene_id": "S1",
+      "t0": 70.0,
+      "t1": 84.0,
+      "dramatic_purpose": "Establish a sloth hanging in a canopy pocket with a branch as the scale ruler.",
+      "subject_id": "sloth_canopy",
+      "subject_width_m": 3.5,
+      "shot_size": "WS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -15,
+        4
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.4
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "deep",
+      "move": "crane_arc",
+      "motivation": "ORIENT",
+      "reason": "A slow crane turns the canopy into a readable three-dimensional home before the spec-sheet beat.",
+      "start_frame_desc": "Canopy branch silhouettes occupy the upper frame.",
+      "end_frame_desc": "The sloth resolves beneath the branch with visible support and leaf context.",
+      "layers_fg_mg_bg": {
+        "fg": "Near leaf parallax.",
+        "mg": "Hanging sloth and branch.",
+        "bg": "Warm canopy layers."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "spatial_3d_4",
+      "rejected_alternative": "Rejected a detached studio portrait because the branch establishes the actual habitat and scale.",
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S1_02",
+      "beat_id": "B2_SLOTH_BUDGET",
+      "scene_id": "S1",
+      "t0": 84.0,
+      "t1": 105.0,
+      "dramatic_purpose": "Show the muscle comparison as an educational diagram, not a claim about what a mammal body should contain.",
+      "subject_id": "sloth_muscle_budget",
+      "subject_width_m": 1.5,
+      "shot_size": "MCU",
+      "camera_angle": "isometric_section",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -9,
+        3
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.4
+      ],
+      "lens_mm_equiv": 65,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "The static compare gives the anatomy time to read and avoids implying a universal ideal body.",
+      "start_frame_desc": "A translucent muscle silhouette holds beside the animal outline.",
+      "end_frame_desc": "The mass relation resolves without a normative label or deficit score.",
+      "layers_fg_mg_bg": {
+        "fg": "Soft branch edge.",
+        "mg": "Sloth shoulder and schematic muscle volume.",
+        "bg": "Warm canopy, low contrast."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "Rejected a red “missing muscle” meter because it would turn a disputed comparison into a false biological target."
+    },
+    {
+      "id": "S1_03",
+      "beat_id": "B2_SLOTH_BUDGET",
+      "scene_id": "S1",
+      "t0": 105.0,
+      "t1": 130.0,
+      "dramatic_purpose": "Reveal moths and algae among fur fibers as a microhabitat without claiming universal grazing behavior.",
+      "subject_id": "sloth_fur_microhabitat",
+      "subject_width_m": 0.25,
+      "shot_size": "MACRO",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -1.4,
+        2.2
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.4
+      ],
+      "lens_mm_equiv": 105,
+      "dof_mode": "shallow",
+      "move": "probe_macro_glide",
+      "motivation": "REVEAL",
+      "reason": "A short macro glide makes the fur garden tactile while preserving its illustrative scale.",
+      "start_frame_desc": "Individual fur fibers obscure the small organisms.",
+      "end_frame_desc": "Moth and algae forms separate into a miniature habitat.",
+      "layers_fg_mg_bg": {
+        "fg": "Out-of-focus fiber fringe.",
+        "mg": "Fur strands, moth, and algae-like forms.",
+        "bg": "Warm green bokeh."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "foreground_wipe",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a universal “sloth eats algae” animation because the interaction is not established for every sloth.",
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S1_04",
+      "beat_id": "B2_SLOTH_BUDGET",
+      "scene_id": "S1",
+      "t0": 130.0,
+      "t1": 155.0,
+      "dramatic_purpose": "Track a leaf marker through a digestive-path metaphor, with duration phrasing held for editorial fact clearance.",
+      "subject_id": "sloth_digestive_transit",
+      "subject_width_m": 1.5,
+      "shot_size": "MS",
+      "camera_angle": "isometric_section",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -13,
+        3.5
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.4
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "A fixed side section lets the leaf marker and path do the explanatory work.",
+      "start_frame_desc": "A leaf enters a simplified stomach silhouette.",
+      "end_frame_desc": "The leaf marker reaches the exit beside a counter, with no species-wide guarantee implied.",
+      "layers_fg_mg_bg": {
+        "fg": "Foreground leaf rim.",
+        "mg": "Simplified digestive path and moving marker.",
+        "bg": "Warm canopy-to-amber background."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "rhythm_10",
+      "rejected_alternative": "Rejected a realistic invasive camera move through organs because the section is explicitly a diagram."
+    },
+    {
+      "id": "S1_05",
+      "beat_id": "B2_SLOTH_BUDGET",
+      "scene_id": "S1",
+      "t0": 155.0,
+      "t1": 170.0,
+      "dramatic_purpose": "End the sloth beat on stillness so the comedy reads as shorthand, not biological certainty.",
+      "subject_id": "sloth_rating_portrait",
+      "subject_width_m": 2.0,
+      "shot_size": "MCU",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -10,
+        3
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.4
+      ],
+      "lens_mm_equiv": 65,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "A locked portrait lets the rating punctuation land after the ecological mechanism.",
+      "start_frame_desc": "The sloth hangs quietly with eye-line near center.",
+      "end_frame_desc": "A small rating card resolves while the animal remains still.",
+      "layers_fg_mg_bg": {
+        "fg": "Soft leaf silhouette.",
+        "mg": "Sloth face and shoulder.",
+        "bg": "Warm canopy."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a frantic punch-in because the character joke works through sustained calm."
+    },
+    {
+      "id": "S2_01",
+      "beat_id": "B3_PANDA_WORKAROUND",
+      "scene_id": "S2",
+      "t0": 170.0,
+      "t1": 192.0,
+      "dramatic_purpose": "Show a panda eating bamboo in a leafy setting, keeping the plant and the animal in one readable frame.",
+      "subject_id": "panda_bamboo_meal",
+      "subject_width_m": 4.0,
+      "shot_size": "WS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -15,
+        4
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.4
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "The static wide lets the viewer register the mismatch before the digestive explanation.",
+      "start_frame_desc": "Bamboo occupies the foreground edge.",
+      "end_frame_desc": "Panda, stalk, and mouth form a single clean silhouette.",
+      "layers_fg_mg_bg": {
+        "fg": "Crossing bamboo leaves.",
+        "mg": "Panda eating bamboo.",
+        "bg": "Layered bamboo grove."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a generic bear portrait because the selected food must be visible from the first beat."
+    },
+    {
+      "id": "S2_02",
+      "beat_id": "B3_PANDA_WORKAROUND",
+      "scene_id": "S2",
+      "t0": 192.0,
+      "t1": 220.0,
+      "dramatic_purpose": "Make carnivore-like digestive anatomy legible beside the bamboo volume without exaggerating incapacity.",
+      "subject_id": "panda_digestive_anatomy",
+      "subject_width_m": 1.8,
+      "shot_size": "CU",
+      "camera_angle": "isometric_section",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        1,
+        -10,
+        3
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.4
+      ],
+      "lens_mm_equiv": 65,
+      "dof_mode": "medium",
+      "move": "push_in",
+      "motivation": "APPROACH",
+      "reason": "A restrained push prioritizes anatomy and keeps the bamboo comparison in the same visual plane.",
+      "start_frame_desc": "A neutral digestive silhouette sits beside the bamboo stalk.",
+      "end_frame_desc": "The short-gut outline and volume cue resolve without a “cannot digest” alarm graphic.",
+      "layers_fg_mg_bg": {
+        "fg": "Soft bamboo stalk at frame edge.",
+        "mg": "Panda torso section and simplified gut path.",
+        "bg": "Muted green-gold grove."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "Rejected a grotesque gut close-up because the story is limitation and compensation, not disgust.",
+      "ease": "easeOutCubic"
+    },
+    {
+      "id": "S2_03",
+      "beat_id": "B3_PANDA_WORKAROUND",
+      "scene_id": "S2",
+      "t0": 220.0,
+      "t1": 242.0,
+      "dramatic_purpose": "Scale an illustrative newborn beside an adult and use 1/900 only as an approximate educational shorthand.",
+      "subject_id": "panda_newborn_scale",
+      "subject_width_m": 2.5,
+      "shot_size": "WS",
+      "camera_angle": "high_angle_vulnerable",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -14,
+        3.2
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.4
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "deep",
+      "move": "pull_out",
+      "motivation": "REVEAL",
+      "reason": "The withdrawal reveals mother and cub together so the size relation has a stable physical reference.",
+      "start_frame_desc": "A small pink-bean silhouette sits on a neutral scale plane.",
+      "end_frame_desc": "The adult enters the composition; the ratio remains qualified as approximate.",
+      "layers_fg_mg_bg": {
+        "fg": "Scale-plane grid fading at edges.",
+        "mg": "Panda mother and newborn silhouette.",
+        "bg": "Bamboo grove in soft focus."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "match_cut_shape",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "Rejected a mathematically exact 1:900 shrink animation because reported individual ratios vary.",
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S2_04",
+      "beat_id": "B3_PANDA_WORKAROUND",
+      "scene_id": "S2",
+      "t0": 242.0,
+      "t1": 268.0,
+      "dramatic_purpose": "Show the enlarged radial sesamoid wrapping around bamboo as a functional wrist-bone workaround.",
+      "subject_id": "panda_wrist_bone_grasp",
+      "subject_width_m": 0.18,
+      "shot_size": "MACRO",
+      "camera_angle": "isometric_section",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -1.2,
+        2
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.4
+      ],
+      "lens_mm_equiv": 105,
+      "dof_mode": "shallow",
+      "move": "probe_macro_glide",
+      "motivation": "REVEAL",
+      "reason": "A close probe follows the grasp path from the wrist out to bamboo without calling the structure a true thumb.",
+      "start_frame_desc": "Bamboo passes the paw with the extra bone concealed.",
+      "end_frame_desc": "The radial sesamoid outline and grasping contact become clear.",
+      "layers_fg_mg_bg": {
+        "fg": "Soft bamboo leaf fringe.",
+        "mg": "Wrist joint, enlarged sesamoid, and stalk.",
+        "bg": "Green-gold macro field."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "spatial_3d_4",
+      "rejected_alternative": "Rejected a human-like thumb pose because the structure is an enlarged wrist bone, not a digit.",
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S2_05",
+      "beat_id": "B3_PANDA_WORKAROUND",
+      "scene_id": "S2",
+      "t0": 268.0,
+      "t1": 280.0,
+      "dramatic_purpose": "Let the bamboo grasp serve as the panda punchline before the rating card.",
+      "subject_id": "panda_rating_portrait",
+      "subject_width_m": 2.2,
+      "shot_size": "MCU",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -10,
+        3.2
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.4
+      ],
+      "lens_mm_equiv": 65,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "A stable portrait supports the comedic rating and keeps the grasp visible.",
+      "start_frame_desc": "The paw holds bamboo at chest height.",
+      "end_frame_desc": "The face and paw remain in frame as the rating resolves.",
+      "layers_fg_mg_bg": {
+        "fg": "Soft leaf crossing the lower edge.",
+        "mg": "Panda face, paw, and bamboo.",
+        "bg": "Layered bamboo background."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a full-screen score table because the animal’s workaround is the actual payoff."
+    },
+    {
+      "id": "S3_01",
+      "beat_id": "B4_KOALA_NICHE",
+      "scene_id": "S3",
+      "t0": 280.0,
+      "t1": 305.0,
+      "dramatic_purpose": "Return to the koala in eucalyptus and let the viewer register stillness before any brain comparison.",
+      "subject_id": "koala_eucalyptus_portrait",
+      "subject_width_m": 2.5,
+      "shot_size": "WS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -15,
+        4
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.5
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "The held wide lets the koala’s familiar appearance invite suspicion without an immediate verdict.",
+      "start_frame_desc": "Eucalyptus leaves frame a quiet koala silhouette.",
+      "end_frame_desc": "The face settles into a centered portrait with no scientific label.",
+      "layers_fg_mg_bg": {
+        "fg": "Near eucalyptus leaf.",
+        "mg": "Koala on branch.",
+        "bg": "Muted green canopy."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected an immediate “smooth brain” graphic because the factual superlative has not been cleared."
+    },
+    {
+      "id": "S3_02",
+      "beat_id": "B4_KOALA_NICHE",
+      "scene_id": "S3",
+      "t0": 305.0,
+      "t1": 335.0,
+      "dramatic_purpose": "Use unlabelled anatomical silhouettes only; do not infer intelligence from brain folding or claim a species-wide superlative.",
+      "subject_id": "koala_brain_morphology",
+      "subject_width_m": 0.35,
+      "shot_size": "CU",
+      "camera_angle": "isometric_section",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -6,
+        2.7
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.5
+      ],
+      "lens_mm_equiv": 85,
+      "dof_mode": "shallow",
+      "move": "probe_macro_glide",
+      "motivation": "REVEAL",
+      "reason": "A short close move reveals morphology as a specimen study, not an intelligence scale.",
+      "start_frame_desc": "An unlabelled brain silhouette floats beside the koala profile.",
+      "end_frame_desc": "No ranking, comparative scale, or intelligence icon appears before clearance.",
+      "layers_fg_mg_bg": {
+        "fg": "Soft silhouette edge.",
+        "mg": "Unlabelled anatomical form and koala profile.",
+        "bg": "Clinical cyan fading to warm green."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "foreground_wipe",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "Rejected a smooth-versus-smart meter because cortical folding does not establish intelligence.",
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S3_03",
+      "beat_id": "B4_KOALA_NICHE",
+      "scene_id": "S3",
+      "t0": 335.0,
+      "t1": 365.0,
+      "dramatic_purpose": "Show rest under eucalyptus as a cost-of-diet metaphor, avoiding an exact universal sleep maximum.",
+      "subject_id": "koala_rest_and_leaves",
+      "subject_width_m": 2.0,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -12,
+        3
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.5
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "A still clock-and-leaf composition makes the tradeoff legible without needing a speculative brain gag.",
+      "start_frame_desc": "Eucalyptus leaves bracket the resting animal.",
+      "end_frame_desc": "The animal remains in repose as the clock hand completes a short arc.",
+      "layers_fg_mg_bg": {
+        "fg": "Leaf silhouettes in the foreground.",
+        "mg": "Resting koala and clock motif.",
+        "bg": "Low-contrast eucalyptus grove."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "rhythm_10",
+      "rejected_alternative": "Rejected a literal toxin stream because the visual would suggest a measured pharmacological process not shown."
+    },
+    {
+      "id": "S3_04",
+      "beat_id": "B4_KOALA_NICHE",
+      "scene_id": "S3",
+      "t0": 365.0,
+      "t1": 385.0,
+      "dramatic_purpose": "Frame the eucalyptus niche as a competitive refuge without implying immunity to toxins or an absolute absence of water.",
+      "subject_id": "koala_food_niche",
+      "subject_width_m": 2.5,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -12,
+        3.2
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.5
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "A still branch tableau clarifies the niche metaphor while leaving biological qualification to the narration.",
+      "start_frame_desc": "A leaf cluster fills a doorway-like opening.",
+      "end_frame_desc": "The koala occupies the leaf space; the “fortress” remains visibly metaphorical.",
+      "layers_fg_mg_bg": {
+        "fg": "Foreground leaf edge.",
+        "mg": "Koala and eucalyptus cluster.",
+        "bg": "Warm refuge beyond cool leaves."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "match_cut_shape",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected an armored literal fortress because it would suggest a physical defense rather than a food niche."
+    },
+    {
+      "id": "S4_01",
+      "beat_id": "B5_KAKAPO_PARADISE",
+      "scene_id": "S4",
+      "t0": 385.0,
+      "t1": 410.0,
+      "dramatic_purpose": "Introduce the flightless kākāpō within island foliage and establish scale before the human-arrival turn.",
+      "subject_id": "kakapo_island_walk",
+      "subject_width_m": 2.8,
+      "shot_size": "WS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -16,
+        4.2
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.3
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "deep",
+      "move": "crane_arc",
+      "motivation": "ORIENT",
+      "reason": "The slow crane establishes the island geography and the bird’s relationship to the ground.",
+      "start_frame_desc": "Moss ridge and fern silhouettes open the frame.",
+      "end_frame_desc": "A kākāpō waddles across the island foreground; no predator appears.",
+      "layers_fg_mg_bg": {
+        "fg": "Fern fronds.",
+        "mg": "Kākāpō and mossy ground.",
+        "bg": "Soft island horizon."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "spatial_3d_4",
+      "rejected_alternative": "Rejected a caricatured “bad bird” entrance because habitat context is essential to the reveal.",
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S4_02",
+      "beat_id": "B5_KAKAPO_PARADISE",
+      "scene_id": "S4",
+      "t0": 410.0,
+      "t1": 435.0,
+      "dramatic_purpose": "Stage freeze and a soft, controlled ground-level topple with no fall from a tree and no harm.",
+      "subject_id": "kakapo_freeze_behavior",
+      "subject_width_m": 2.5,
+      "shot_size": "MWS",
+      "camera_angle": "high_angle_vulnerable",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -14,
+        3.5
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.2
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "A fixed camera makes the freeze legible and permits a safe, low-height comedic landing.",
+      "start_frame_desc": "The bird pauses on a broad, padded ground plane.",
+      "end_frame_desc": "A small controlled lean resolves into a soft seated landing.",
+      "layers_fg_mg_bg": {
+        "fg": "Loose feather at frame edge.",
+        "mg": "Kākāpō on safe ground.",
+        "bg": "Desaturated island plants."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected an actual tree fall because the behavior can be conveyed without risking or depicting harm."
+    },
+    {
+      "id": "S4_03",
+      "beat_id": "B5_KAKAPO_PARADISE",
+      "scene_id": "S4",
+      "t0": 435.0,
+      "t1": 465.0,
+      "dramatic_purpose": "Move from predator-free island silhouette to human arrival; use environmental evidence instead of an attack scene.",
+      "subject_id": "kakapo_arrival_timeline",
+      "subject_width_m": 9.0,
+      "shot_size": "EWS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -28,
+        4
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.3
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "deep",
+      "move": "pull_out",
+      "motivation": "WITHDRAW",
+      "reason": "The withdrawal reveals the island and ship silhouette as a temporal change, not a predator chase.",
+      "start_frame_desc": "An empty island horizon holds in subdued color.",
+      "end_frame_desc": "A distant vessel silhouette enters while the bird remains safe in the foreground.",
+      "layers_fg_mg_bg": {
+        "fg": "Fern and ridge layers.",
+        "mg": "Kākāpō and small arriving vessel.",
+        "bg": "Grey-blue island horizon."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "match_cut_motion",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "Rejected a predator-attack montage because it would sensationalize the conservation history.",
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S4_04",
+      "beat_id": "B5_KAKAPO_PARADISE",
+      "scene_id": "S4",
+      "t0": 465.0,
+      "t1": 495.0,
+      "dramatic_purpose": "Hold a conservation portrait; suppress population and naming graphics until current DOC figures are reconciled.",
+      "subject_id": "kakapo_conservation_portrait",
+      "subject_width_m": 1.8,
+      "shot_size": "MCU",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -14,
+        3.4
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.3
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "The held portrait gives the rescue context emotional weight while the stale counter is kept off-screen.",
+      "start_frame_desc": "A single bird is framed against subdued island foliage.",
+      "end_frame_desc": "The portrait holds without an outdated population total or universal naming claim.",
+      "layers_fg_mg_bg": {
+        "fg": "One restrained red accent in the far background.",
+        "mg": "Kākāpō face and body.",
+        "bg": "Desaturated island field."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected an undated 250/name counter; use the DOC's dated September 2026 count of 325 and note that some chicks were still unnamed."
+    },
+    {
+      "id": "S5_01",
+      "beat_id": "B6_BABIRUSA_FAILURE_MODE",
+      "scene_id": "S5",
+      "t0": 495.0,
+      "t1": 525.0,
+      "dramatic_purpose": "Return to the opening babirusa silhouette and amber rim, now understood as a rare failure mode rather than a universal outcome.",
+      "subject_id": "babirusa_return_profile",
+      "subject_width_m": 2.8,
+      "shot_size": "MS",
+      "camera_angle": "low_angle_hero",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -14,
+        3.5
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.5
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "medium",
+      "move": "push_in",
+      "motivation": "APPROACH",
+      "reason": "The measured push recalls the opening frame but gives the viewer more context and breathing room.",
+      "start_frame_desc": "The same amber tusk arc crosses the frame.",
+      "end_frame_desc": "The babirusa’s full profile and eye settle into view.",
+      "layers_fg_mg_bg": {
+        "fg": "Low dust and ripple edge.",
+        "mg": "Living babirusa profile.",
+        "bg": "Charcoal wallow stage."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "match_cut_motion",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected an unqualified “back to the pig” repeat because the callback should carry the new exception-not-rule context.",
+      "ease": "easeOutCubic"
+    },
+    {
+      "id": "S5_02",
+      "beat_id": "B6_BABIRUSA_FAILURE_MODE",
+      "scene_id": "S5",
+      "t0": 525.0,
+      "t1": 560.0,
+      "dramatic_purpose": "Show an intact skull and tusk overlay; avoid an injury image or implication that all males experience overgrowth.",
+      "subject_id": "babirusa_skull_section",
+      "subject_width_m": 1.4,
+      "shot_size": "CU",
+      "camera_angle": "isometric_section",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -8,
+        2.8
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.5
+      ],
+      "lens_mm_equiv": 85,
+      "dof_mode": "medium",
+      "move": "dolly_zoom",
+      "motivation": "REVEAL",
+      "reason": "A restrained dolly-zoom isolates the growth path while the outer animal remains intact.",
+      "start_frame_desc": "The tusk root and skull are held in an opaque exterior silhouette.",
+      "end_frame_desc": "A clean clinical section shows the rare inward path with no contact wound.",
+      "layers_fg_mg_bg": {
+        "fg": "Amber tusk rim.",
+        "mg": "Intact skull overlay and curved tusk.",
+        "bg": "Dark clinical cyan field."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "spatial_3d_4",
+      "rejected_alternative": "Rejected a horror close-up because the failure mode is rare and the story needs qualification, not gore.",
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S5_03",
+      "beat_id": "B6_BABIRUSA_FAILURE_MODE",
+      "scene_id": "S5",
+      "t0": 560.0,
+      "t1": 595.0,
+      "dramatic_purpose": "Use a non-contact dominance tableau and foraging-wear inserts; keep tusk-locking combat framed as contested.",
+      "subject_id": "babirusa_dominance_behavior",
+      "subject_width_m": 3.4,
+      "shot_size": "MWS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -16,
+        4
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.5
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "A static, non-contact tableau avoids turning a disputed function into a literalized fact.",
+      "start_frame_desc": "Two animals remain separated with no tusk contact.",
+      "end_frame_desc": "The sequence resolves to wear-and-foraging imagery rather than a duel.",
+      "layers_fg_mg_bg": {
+        "fg": "Reeds at frame edge.",
+        "mg": "Two babirusa profiles and a worn tusk insert.",
+        "bg": "Warm charcoal habitat."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "Rejected a tusk-lock duel because available zoological sources disagree about tusk combat function."
+    },
+    {
+      "id": "S6_01",
+      "beat_id": "B7_ENOUGH_NOT_PERFECT",
+      "scene_id": "S6",
+      "t0": 595.0,
+      "t1": 620.0,
+      "dramatic_purpose": "Pull back to five distinct living silhouettes for the enough-not-perfect synthesis.",
+      "subject_id": "five_species_resolution_lineup",
+      "subject_width_m": 12.0,
+      "shot_size": "EWS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -30,
+        4.5
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.5
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "deep",
+      "move": "pull_out",
+      "motivation": "WITHDRAW",
+      "reason": "The pullback restores the film’s full ecological scale and gives each animal a readable silhouette.",
+      "start_frame_desc": "The babirusa begins as the nearest figure.",
+      "end_frame_desc": "All five species settle into one line under a sunrise edge.",
+      "layers_fg_mg_bg": {
+        "fg": "Near dust motes.",
+        "mg": "Five distinct animal silhouettes.",
+        "bg": "Warm sunrise horizon."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "match_cut_shape",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a final ranked scoreboard because the synthesis is ecological rather than a competition.",
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S6_02",
+      "beat_id": "B7_ENOUGH_NOT_PERFECT",
+      "scene_id": "S6",
+      "t0": 620.0,
+      "t1": 635.0,
+      "dramatic_purpose": "Introduce the beetle as a next-episode question using a safe silhouette rather than an injury demonstration.",
+      "subject_id": "bombardier_beetle_teaser",
+      "subject_width_m": 0.7,
+      "shot_size": "CU",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -8,
+        3
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.5
+      ],
+      "lens_mm_equiv": 85,
+      "dof_mode": "shallow",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "A held silhouette creates curiosity without showing thermal injury or graphic prey harm.",
+      "start_frame_desc": "A beetle silhouette appears behind a dim door crack.",
+      "end_frame_desc": "A brief warm spray-shaped light cue hints at the next story.",
+      "layers_fg_mg_bg": {
+        "fg": "Door edge in foreground.",
+        "mg": "Bombardier beetle silhouette.",
+        "bg": "Dark chamber with a warm rim."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a graphic spray impact because the next-week hook should open a question, not imply harm."
+    },
+    {
+      "id": "S6_03",
+      "beat_id": "B7_ENOUGH_NOT_PERFECT",
+      "scene_id": "S6",
+      "t0": 635.0,
+      "t1": 640.0,
+      "dramatic_purpose": "Close on the two-element end card and an amber tusk-arc callback without promising a pixel-perfect loop seam.",
+      "subject_id": "outro_end_card",
+      "subject_width_m": 5.0,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        -14,
+        3
+      ],
+      "look_at_xyz": [
+        0,
+        0,
+        1.5
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "A stable end card leaves room for the spoken call to action and the next-film promise.",
+      "start_frame_desc": "The subscribe element and small teaser remain separated.",
+      "end_frame_desc": "The amber arc echoes the first frame as the picture fades.",
+      "layers_fg_mg_bg": {
+        "fg": "No extra foreground graphics.",
+        "mg": "Two restrained end-card elements and tusk-arc motif.",
+        "bg": "Sunrise gold field."
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "match_cut_shape",
+      "murch_cut_driver": "screen_plane_5",
+      "rejected_alternative": "Rejected a forced exact-loop cut because the end-card and spoken CTA are part of the locked outro."
+    }
+  ],
+  "sound_dramaturgy": {
+    "acoustic_world_signature": "A restrained, bespoke natural-history score: low charcoal drone and single heartbeat in the cold open, species-specific light foley, soft canopy air, then an island piano collapse and warm sunrise resolution.",
+    "pre_twist_silence_window_s": [
+      39.5,
+      40.0
+    ],
+    "protected_hud_free_climax_windows_s": [
+      [
+        12.0,
+        14.0
+      ],
+      [
+        492.0,
+        495.0
+      ]
+    ],
+    "ticking_clock_or_pulse": "One low heartbeat is used only in the opening and the kākāpō rescue portrait; digestive and sleep counters use sparse ticks that stop before spoken reveals.",
+    "j_l_cut_bridges": [
+      "Begin canopy air under the last cold-open question before the sloth chapter cut.",
+      "Carry bamboo crunch into the panda digestive comparison, then remove it for the newborn scale reveal.",
+      "Introduce the island wind before the human-arrival silhouette; keep all predator sound non-attack and distant.",
+      "Carry the babirusa low drone back under the five-animal synthesis, then let the subscribe CTA sit over a clean theme tail."
+    ]
+  }
+}

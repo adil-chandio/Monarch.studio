@@ -1,0 +1,31 @@
+;FFMETADATA1
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=70000
+title=The pig piercing its own skull
+[CHAPTER]
+TIMEBASE=1/1000
+START=70000
+END=170000
+title=The laziest build ever
+[CHAPTER]
+TIMEBASE=1/1000
+START=170000
+END=280000
+title=The bear that chose wrong
+[CHAPTER]
+TIMEBASE=1/1000
+START=280000
+END=385000
+title=The brain that gave up
+[CHAPTER]
+TIMEBASE=1/1000
+START=385000
+END=495000
+title=The bird that freezes instead of flying
+[CHAPTER]
+TIMEBASE=1/1000
+START=495000
+END=640000
+title=Why 'bad design' keeps winning
