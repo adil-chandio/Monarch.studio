@@ -1,6 +1,8 @@
 ---
 name: 01-director-plan-and-voice-lock
 description: Lock voiceover audition, sentence-aligned beat timestamps, 18-20s pilot boundary, and -14 LUFS 48kHz broadcast audio master before 3D scene construction.
+metadata:
+  status: prose-only
 ---
 
 # Skill 01 — Director Plan, Pilot Cut & Broadcast Voice Lock

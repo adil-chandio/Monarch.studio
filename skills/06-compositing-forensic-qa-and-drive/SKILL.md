@@ -1,6 +1,6 @@
 ---
 name: 06-compositing-forensic-qa-and-drive
-description: Upscale Cycles plates to 1080x1920, render Tofu-free Montserrat/JetBrainsMono documentary HUD & captions, mux float-safe -14 LUFS audio, verify via forensic gate, and publish to Google Drive.
+description: Upscale Cycles plates to 1080x1920, render Tofu-free Montserrat/JetBrainsMono documentary HUD & captions, mux float-safe -14 LUFS audio, verify via forensic gate, and publish to Google Drive. Use before publishing any cut to Drive.
 ---
 
 # Skill 06 — 1080p Broadcast Compositing, Forensic Gate & Google Drive Delivery

@@ -1,3 +1,10 @@
+---
+name: 07-autonomous-ultra-monarch
+description: Kinetic-cinema and physics pass for a sequence: camera as narrator, Newtonian impact, real shutter motion blur, 3-layer binaural Foley at -14 LUFS. Use when a cut looks flat or floaty.
+metadata:
+  status: prose-only
+---
+
 # Stage 07 — V17 "Autonomous Ultra Monarch" Kinetic Cinema, Physics & Eargasm SFX (`SKILL.md`)
 
 > **Benchmark Standard:** Every shot produced in `Monarch.studio` must go beyond static photorealism into **hypnotic viewer retention** — where the camera acts as an active physical narrator, every impact obeys Newton's 3rd Law, every moving frame renders real Cycles 3D shutter motion blur + linear optical halation, and every micro-action is paired with 3-layer binaural Foley mastered via Spotify `pedalboard` to `-14.0 LUFS`.

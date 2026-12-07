@@ -1,3 +1,10 @@
+---
+name: 10-series-arc-and-season-planning
+description: Series arc and season planning: one bench, one lens, one ear, one quantity that grows each episode. Use when starting episode 2 or later.
+metadata:
+  status: prose-only
+---
+
 # Stage 10 — Series Arc & Season Planning (`SKILL.md`)
 
 > **Benchmark Standard:** A season is not the same film six times. It is one bench, one lens,

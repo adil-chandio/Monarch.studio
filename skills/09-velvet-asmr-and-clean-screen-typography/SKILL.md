@@ -1,3 +1,10 @@
+---
+name: 09-velvet-asmr-and-clean-screen-typography
+description: Velvet ASMR mix and clean-screen kinetic typography: the sound never hurts, the frame is never cluttered. Use before delivery, when retention or legibility is in doubt.
+metadata:
+  status: prose-only
+---
+
 # Stage 09 — Velvet ASMR Audio & Clean-Screen Kinetic Typography (`SKILL.md`)
 
 > **Mission:** the two things that decide whether a viewer watches to the end: **the sound never hurts**, and **the frame is never cluttered**. Everything else is cinematography; these two are retention physics.

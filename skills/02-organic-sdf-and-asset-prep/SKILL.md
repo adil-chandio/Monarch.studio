@@ -1,6 +1,8 @@
 ---
 name: 02-organic-sdf-and-asset-prep
-description: Build watertight organic Smooth-SDF sculptures, concentric-capped precision gears, micro-setae bristles, and sanitized grounded glTF assets.
+description: Build watertight organic Smooth-SDF sculptures, concentric-capped precision gears, micro-setae bristles, and sanitized grounded glTF assets. Use when a creature, gear or set has to be built from scratch rather than reused.
+metadata:
+  status: prose-only
 ---
 
 # Skill 02 — Smooth-SDF Organic Sculpting & glTF Asset Sanitization

@@ -1,3 +1,10 @@
+---
+name: 08-full-length-four-act-production
+description: Take an approved ~18 s pilot to a 60-90 s four-act film without re-rendering the pilot or breaking continuity. Use when a pilot is signed off and the full length is next.
+metadata:
+  status: prose-only
+---
+
 # Stage 08 — Full-Length 4-Act Production (Pilot -> `2,298`-Frame Film) (`SKILL.md`)
 
 > **Mission:** turn an approved `~18s` pilot into a complete `60–90s` multi-act film **without re-rendering the approved pilot, without breaking continuity, and without blowing the bash timeout**. This is the exact playbook used to take the V17 pilot (`0..551`) to the V17.1 `76.60s` full film (`0..2297`).

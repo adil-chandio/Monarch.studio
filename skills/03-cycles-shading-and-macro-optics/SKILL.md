@@ -1,6 +1,8 @@
 ---
 name: 03-cycles-shading-and-macro-optics
-description: Configure Blender 4.5 Principled BSDF v2 materials (Burley SSS, SEM secondary-electron shaders, brushed 18k gold) and millimeter-accurate macro DOF optics at 6-8s/frame.
+description: Configure Blender 4.5 Principled BSDF v2 materials (Burley SSS, SEM secondary-electron shaders, brushed 18k gold) and millimeter-accurate macro DOF optics at 6-8s/frame. Use when a material or a lens reads wrong in look-dev.
+metadata:
+  status: prose-only
 ---
 
 # Skill 03 — Cycles Shading, HDRI Lighting & Macro DOF Optics
