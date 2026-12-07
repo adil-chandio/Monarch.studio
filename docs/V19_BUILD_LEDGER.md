@@ -14,9 +14,9 @@ item could not be run in this environment, it says so instead of claiming a resu
 | 5 | `craft/compile_card.py` | **done** | card → keyframes → standalone bpy script; 23 scripts, all compile |
 | 6 | `craft/judge.py` (dual judge) | **done** | film 0.63, rubric coverage 49 %, variants compared on measured evidence |
 | 7 | executable skills | **partial** | 3 skills runnable (04, 06, 11), 8 declared `status: prose-only` and counted |
-| 8 | Flamenco split | not started | — |
-| 9 | splat plates | not started | — |
-| 10 | TRELLIS.2 assets | not started | — |
+| 8 | Flamenco split | **partial** | `craft/split_jobs.py`: contiguous, gapless, cost-balanced — 4 workers, 1.23× cost spread. No worker pool in this sandbox. |
+| 9 | splat plates | **blocked** | needs photographed plates + COLMAP/GLOMAP; none in the repo, no GPU here |
+| 10 | TRELLIS.2 assets | **blocked** | needs 24 GB GPU + weights; neither available in this environment |
 
 ## Commands
 

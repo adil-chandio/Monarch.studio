@@ -260,6 +260,29 @@ for skill in ("04-lookdev-visual-gate", "06-compositing-forensic-qa-and-drive", 
     problems = SV.check_skill(SV.ROOT / "skills" / skill, run=False)
     check(f"{skill} satisfies the Agent Skills rules", not problems, str(problems))
 
+# ------------------------------------------------------------- job splitter
+print("job splitter")
+SJ = load("craft/split_jobs.py", "split_jobs")
+film_demo = {"slug": "demo", "shots": {
+    f"S{i:02d}": {"start": i * 48, "end": i * 48 + 47} for i in range(1, 11)}}
+set_of = {f"S{i:02d}": ("cutaway" if i % 3 == 0 else "card" if i % 3 == 2 else "leaf")
+          for i in range(1, 11)}
+for label, jobs in (("chunked", SJ.split_by_frames(film_demo, 144, set_of)),
+                    ("balanced", SJ.split_balanced(film_demo, 4, set_of))):
+    spans = [(j["frames"][0], j["frames"][1]) for j in jobs]
+    covered = sum(b - a + 1 for a, b in spans)
+    contiguous = all(spans[i][1] + 1 == spans[i + 1][0] for i in range(len(spans) - 1))
+    check(f"{label} split covers every frame exactly once", covered == 480, str(covered))
+    check(f"{label} split is contiguous with no gaps or overlaps", contiguous, str(spans))
+jobs4 = SJ.split_balanced(film_demo, 4, set_of)
+costs = [j["cost"] for j in jobs4]
+# makespan, not spread: a light worker is idle capacity, not a late delivery
+check("balanced split finishes within 25 % of perfect balance",
+      max(costs) / (sum(costs) / 4) < 1.25, f"{max(costs) / (sum(costs) / 4):.2f}x ideal")
+check("the cheap cards let one worker take far more frames",
+      max(j["frames"][1] - j["frames"][0] + 1 for j in SJ.split_balanced(film_demo, 4, set_of))
+      > 1.4 * min(j["frames"][1] - j["frames"][0] + 1 for j in SJ.split_balanced(film_demo, 4, set_of)))
+
 # ------------------------------------------------------------- integration
 print("integration")
 rep = ROOT / "films/cards/wet-leaf/probe-report.json"
