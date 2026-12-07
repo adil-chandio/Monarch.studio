@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "id": "wet-leaf",
+  "title": "Wet Leaf \u2014 The Animal That Boils Itself On Purpose",
+  "fps": 24,
+  "frames": 2160,
+  "duration_sec": 90.0,
+  "aspect": "16:9",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "render": {
+    "resolution": [
+      720,
+      405
+    ],
+    "engine": "CYCLES",
+    "denoiser": "OPENIMAGEDENOISE",
+    "denoising_passes": "RGB_ALBEDO",
+    "denoising_prefilter": "FAST",
+    "motion_blur": false
+  },
+  "engines": {
+    "wetleaf": "projects/bombardier-beetle/wetleaf_engine.py"
+  },
+  "build": {
+    "frames_3d": "/tmp/wetleaf_final",
+    "frames_1080p": "/tmp/wetleaf/frames_1080p",
+    "lookdev": "/tmp/wetleaf/lookdev",
+    "master_wav": "/tmp/wetleaf/mix.wav",
+    "audio_builder": "projects/bombardier-beetle/craft/sound_bed.py",
+    "compositor": "projects/bombardier-beetle/compose_wetleaf.py"
+  },
+  "acts": [
+    {
+      "id": "I",
+      "title": "Hook and mechanism",
+      "shots": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10"
+      ]
+    },
+    {
+      "id": "II",
+      "title": "The claim, and the test that kills it",
+      "shots": [
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15"
+      ]
+    },
+    {
+      "id": "III",
+      "title": "Evidence and engineering",
+      "shots": [
+        "S16",
+        "S17",
+        "S18",
+        "S19"
+      ]
+    },
+    {
+      "id": "IV",
+      "title": "The reversal and the loop",
+      "shots": [
+        "S20",
+        "S21",
+        "S22",
+        "S23"
+      ]
+    }
+  ],
+  "shots": {
+    "S01": {
+      "start": 0,
+      "end": 215,
+      "engine": "wetleaf",
+      "scene": "leaf",
+      "shutter": 0.0,
+      "spp": 3
+    },
+    "S02": {
+      "start": 216,
+      "end": 335,
+      "engine": "wetleaf",
+      "scene": "leaf",
+      "shutter": 0.0,
+      "spp": 3
+    },
+    "S03": {
+      "start": 336,
+      "end": 397,
+      "engine": "wetleaf",
+      "scene": "gut",
+      "shutter": 0.0,
+      "spp": 3
+    },
+    "S04": {
+      "start": 398,
+      "end": 455,
+      "engine": "wetleaf",
+      "scene": "gut",
+      "shutter": 0.0,
+      "spp": 3
+    },
+    "S05": {
+      "start": 456,
+      "end": 545,
+      "engine": "wetleaf",
+      "scene": "cutaway",
+      "shutter": 0.0,
+      "spp": 3
+    },
+    "S06": {
+      "start": 546,
+      "end": 581,
+      "engine": "wetleaf",
+      "scene": "cutaway",
+      "shutter": 0.0,
+      "spp": 3
+    },
+    "S07": {
+      "start": 582,
+      "end": 647,
+      "engine": "wetleaf",
+      "scene": "cutaway",
+      "shutter": 0.0,
+      "spp": 3
+    },
+    "S08": {
+      "start": 648,
+      "end": 679,
+      "engine": "wetleaf",
+      "scene": "cutaway",
+      "shutter": 0.0,
+      "spp": 3
+    },
+    "S09": {
+      "start": 680,
+      "end": 701,
+      "engine": "wetleaf",
+      "scene": "cutaway",
+      "shutter": 0.0,
+      "spp": 3
+    },
+    "S10": {
+      "start": 702,
+      "end": 801,
+      "engine": "wetleaf",
+      "scene": "jet",
+      "shutter": 0.0,
+      "spp": 3
+    },
+    "S11": {
+      "start": 802,
+      "end": 833,
+      "engine": "wetleaf",
+      "scene": "cutaway",
+      "shutter": 0.0,
+      "spp": 3
+    },
+    "S12": {
+      "start": 834,
+      "end": 965,
+      "engine": "wetleaf",
+      "scene": "lab",
+      "shutter": 0.0,
+      "spp": 3
+    },
+    "S13": {
+      "start": 966,
+      "end": 1049,
+      "engine": "wetleaf",
+      "scene": "lab",
+      "shutter": 0.0,
+      "spp": 3
+    },
+    "S14": {
+      "start": 1050,
+      "end": 1105,
+      "engine": "wetleaf",
+      "scene": "foam",
+      "shutter": 0.0,
+      "spp": 3
+    },
+    "S15": {
+      "start": 1106,
+      "end": 1177,
+      "engine": "wetleaf",
+      "scene": "foam",
+      "shutter": 0.0,
+      "spp": 3
+    },
+    "S16": {
+      "start": 1178,
+      "end": 1255,
+      "engine": "wetleaf",
+      "scene": "tray",
+      "shutter": 0.0,
+      "spp": 3
+    },
+    "S17": {
+      "start": 1256,
+      "end": 1351,
+      "engine": "wetleaf",
+      "scene": "gut",
+      "shutter": 0.0,
+      "spp": 3
+    },
+    "S18": {
+      "start": 1352,
+      "end": 1459,
+      "engine": "wetleaf",
+      "scene": "card",
+      "shutter": 0.0,
+      "spp": 3
+    },
+    "S19": {
+      "start": 1460,
+      "end": 1615,
+      "engine": "wetleaf",
+      "scene": "blueprint",
+      "shutter": 0.0,
+      "spp": 3
+    },
+    "S20": {
+      "start": 1616,
+      "end": 1727,
+      "engine": "wetleaf",
+      "scene": "cutaway",
+      "shutter": 0.0,
+      "spp": 3
+    },
+    "S21": {
+      "start": 1728,
+      "end": 1835,
+      "engine": "wetleaf",
+      "scene": "leaf",
+      "shutter": 0.0,
+      "spp": 3
+    },
+    "S22": {
+      "start": 1836,
+      "end": 2039,
+      "engine": "wetleaf",
+      "scene": "leaf",
+      "shutter": 0.0,
+      "spp": 3
+    },
+    "S23": {
+      "start": 2040,
+      "end": 2159,
+      "engine": "wetleaf",
+      "scene": "card",
+      "shutter": 0.0,
+      "spp": 3
+    }
+  },
+  "cards": "films/cards/wet-leaf",
+  "audio": {
+    "target_lufs": -14.0,
+    "lufs_tolerance": 2.0,
+    "max_true_peak_dbtp": -1.0,
+    "master_ceiling_dbtp": -1.5,
+    "sample_rate": 48000,
+    "vo_dir": "",
+    "vo_lines": [],
+    "silence_at_sec": 26.9
+  },
+  "typography": {
+    "mode": "card-only-clean-screen",
+    "cards": 2,
+    "narrated_words": 9,
+    "max_words_per_card": 6
+  },
+  "gates": {
+    "max_static_hold_sec": 3.0,
+    "min_cuts_per_min": 12,
+    "level_plan": "films/plans/wet-leaf-plan.json",
+    "visual_ssim_min": 0.85
+  },
+  "deliverable": {
+    "filename": "media_tmp/wet-leaf-90s-share.mp4",
+    "sha256": "973f4ebe7a57f6581e87a5a1693f595af8131a52f56442ef7b3161b87cafd3a1",
+    "faststart": true,
+    "drive_file_id": "1_yJWShMYbjUimFcctrPlxMCdcPK-_wWP"
+  },
+  "plan": "films/plans/wet-leaf-plan.json"
+}

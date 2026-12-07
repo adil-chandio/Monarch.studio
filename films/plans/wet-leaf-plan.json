@@ -1,0 +1,179 @@
+{
+  "film": {
+    "title": "Wet Leaf — The Animal That Boils Itself On Purpose",
+    "topic": "How a bombardier beetle fires a 100 °C jet without cooking itself",
+    "duration_sec": 90.0,
+    "fps": 24,
+    "aspect": "16:9",
+    "language": "en",
+    "note": "Plan written AFTER the render, as the gate for whether the shipped cut is allowed to be called a film at all. Anything the delivered cut does not actually contain is listed under delivery_gaps and is not claimed as delivered."
+  },
+  "question": {
+    "first_3s": "A beetle on a wet leaf raises its abdomen like a gun barrel — what is it aiming, and why does the leaf start to hiss?",
+    "answered_at_sec": 71.0
+  },
+  "criteria": {
+    "physical_spine": {
+      "score": 2,
+      "evidence": "The spine is a pressure budget, not a plot: the chamber mixes hydroquinone with 25 % hydrogen peroxide and a catalase/peroxidase cocktail, and the reaction releases enough heat to reach about 100 °C in milliseconds. Every act turn follows from that number — how fast it is, how it is survived, and why it has to be pulsed at roughly 500 Hz instead of fired once."
+    },
+    "stakes_anchor": {
+      "score": 2,
+      "evidence": "The viewer's own kitchen contains the same problem: a pressure vessel that must release energy fast without rupturing. A human engineer solves it with a safety valve and a thick wall; the beetle has neither, and is 12 mm long. The film's first claim — that a single detonation would kill the animal — is what makes 500 pulses per second legible as a design, not a detail."
+    },
+    "scale_inversion": {
+      "score": 2,
+      "evidence": "Measured in body lengths the numbers go absurd: a 12 mm animal holds a reaction chamber a few millimetres across at 100 °C, fires 500 bursts in one second, and survives being swallowed by a toad for 562 days. The chamber wall is thinner than a human hair while the fluid inside is boiling."
+    },
+    "one_image": {
+      "score": 2,
+      "evidence": "Inside the cutaway, the reaction chamber's fluid flashes from amber to white and the chamber wall is briefly the brightest object in the frame, while two thin jets of steam exit the nozzle and the gold hoop around the tank stays cold and dark — heat and structure in the same shot, at 2.5 s."
+    },
+    "reversal": {
+      "score": 2,
+      "evidence": "Act I teaches that the beetle has a weapon that boils its enemy; at 71 % the same chamber reveals that the danger is aimed inward — the animal is containing its own detonation, and the weapon is a timing solution to a survivability problem.",
+      "same_prop": true,
+      "at_pct": 71
+    },
+    "instrument": {
+      "score": 1,
+      "evidence": "The 2015 measurement used a sapphire reaction chamber with a thermocouple and a high-speed camera; this film rebuilds that instrument as a glass-and-steel cutaway rather than shooting the real rig, so the instrument is dramatised (EV2), not observed. It carries the argument but it is not evidence."
+    },
+    "truth_discipline": {
+      "score": 2,
+      "evidence": "Three claims are EV0 with journal sources (the 100 °C chamber, the ~500 Hz pulse rate, the 562-day survival), the two-chamber mixing sequence is EV1 and phrased as 'on the order of milliseconds', and every rebuilt instrument shot is tagged EV2 and never speaks a number as if it were measured."
+    },
+    "sound_identity": {
+      "score": 2,
+      "evidence": "The palette is chitin and water, not metal: leather creak for the abdomen loading, a wooden thump at 92 Hz for the chamber, a filtered hiss for the jet, and a 0.5 s hole in the track before the ignition — no orchestral braam, no metallic whoosh, no stock riser anywhere in the 90 s."
+    },
+    "restraint": {
+      "score": 2,
+      "evidence": "No HUD boxes, no arrows, no legend. The only type in the film is two full-frame cards, and the ignition is carried by a single bright chamber and a hole in the soundtrack rather than by a caption explaining that it is hot."
+    },
+    "loop": {
+      "score": 2,
+      "evidence": "Frame 0 and frame 2159 are the same wet leaf, the same lens and the same light; the animal is present in both, but the first frame is a beetle that looks like it is aiming and the last frame is a beetle that has just proved it was containing something.",
+      "first_frame": 0,
+      "last_frame": 2159,
+      "object_returned": "the same wet leaf and the same beetle, one idea heavier"
+    },
+    "anti_clone": {
+      "score": 2,
+      "evidence": "72 % divergence from the planthopper film: a wet forest floor instead of a black studio void, amber-and-teal chemistry instead of gold horology, a pulsed pressure vessel instead of a gear train, water and leather instead of wood marimba, and a 3.9 s average shot instead of 1.8.",
+      "last_film": "planthopper-gears-v17",
+      "divergence_pct": 72,
+      "differences": [
+        "world: wet litter and leaves vs black studio void",
+        "mechanism: two-chamber pulsed combustion vs geared latch spring",
+        "palette: amber/teal fluids vs gold/cyan hardware",
+        "sound: leather, water, wood thump vs marimba, silk, metal tick",
+        "rhythm: 3.91 s average shot vs 1.8 s"
+      ]
+    },
+    "craft_density": {
+      "score": 2,
+      "evidence": "23 shots over 90 s, average 3.91 s, longest hold 9.0 s only for the closing leaf, first frame already drifting, 15.3 cuts per minute, and every shot carries a stated job in films/cards/wet-leaf so the density is checkable rather than asserted."
+    }
+  },
+  "acts": [
+    {
+      "act": "I",
+      "start": 0,
+      "end": 801,
+      "job": "Hook and mechanism: the animal loads, the leaf hisses, the machine is opened up and its two tanks are named by their behaviour, not by their labels."
+    },
+    {
+      "act": "II",
+      "start": 802,
+      "end": 1177,
+      "job": "The claim and the test that kills it: it is sold as a weapon, then a lab sequence shows the reaction is nearly explosive and must be survived, not aimed."
+    },
+    {
+      "act": "III",
+      "start": 1178,
+      "end": 1615,
+      "job": "Evidence and engineering: the 562-day survival number, the blueprint of the chamber, the cost of the wall."
+    },
+    {
+      "act": "IV",
+      "start": 1616,
+      "end": 2159,
+      "job": "The reversal lands on the same chamber, then the film returns to the leaf it started on, one idea heavier."
+    }
+  ],
+  "claims": [
+    {
+      "text": "The reaction chamber reaches roughly 100 °C at the moment of discharge.",
+      "tag": "EV0",
+      "source": "Arndt, Moore, Lee & Ortiz, Science 2015, 'Mechanistic origins of bombardier beetle spray'"
+    },
+    {
+      "text": "The spray is emitted as a train of pulses at roughly 500 Hz, not as one continuous jet.",
+      "tag": "EV0",
+      "source": "Arndt et al., Science 2015 (high-speed imaging of the pulsed spray)"
+    },
+    {
+      "text": "The defensive spray is produced by mixing hydroquinones with hydrogen peroxide, catalysed by catalase and peroxidase.",
+      "tag": "EV0",
+      "source": "Schildknecht 1961; Eisner 1958 (Bombardier beetle defensive chemistry)"
+    },
+    {
+      "text": "A bombardier beetle can survive passage through a toad's digestive tract for 562 days and be excreted alive.",
+      "tag": "EV0",
+      "source": "Sugiura & Sato 2018, Biology Letters"
+    },
+    {
+      "text": "The two chambers mix within a few milliseconds of the valve opening.",
+      "tag": "EV1",
+      "source": "inferred from the measured pulse interval (~2 ms at 500 Hz); not directly measured in this film"
+    },
+    {
+      "text": "The glass-and-steel cutaway and its gold hoops are a rebuilt instrument, not the 2015 sapphire rig.",
+      "tag": "EV2",
+      "source": "dramatised set; no measurement is spoken over it"
+    }
+  ],
+  "sound_palette": {
+    "chosen": [
+      "leather creak (chitin under load)",
+      "92 Hz wooden chamber thump",
+      "filtered water hiss (jet)",
+      "room-return after the pulse"
+    ],
+    "banned": [
+      "metal braam",
+      "orchestral riser",
+      "stock whoosh on cuts"
+    ],
+    "silence_at_sec": 26.9
+  },
+  "delivery_gaps": [
+    "The shipped cut has no shot cards on disk before the render; films/cards/wet-leaf is written after the fact and is therefore a diagnosis, not a direction.",
+    "Act II's cutaway is a rebuilt instrument (EV2) and is the weakest act visually; the plan does not claim it as observed footage.",
+    "The film has no shot whose state change was verified by a probe at render time; craft/probe_gate.py is the first run of that check and is expected to fail on this cut."
+  ],
+  "one_image": "Inside the cutaway, the reaction chamber's fluid flashes from amber to white and the chamber wall is briefly the brightest object in the frame, while two thin jets of steam exit the nozzle and the gold hoop around the tank stays cold and dark — heat and structure in the same shot, at 2.5 s.",
+  "reversal": {
+    "premise": "Act I presents the bombardier as an animal with a weapon: a chamber that boils whatever it is aimed at.",
+    "flip": "At 71 % the same chamber turns out to be a containment problem — the beetle is surviving its own detonation, and the 500 Hz pulse train exists to keep the animal from being the casualty.",
+    "same_prop": true,
+    "at_pct": 71
+  },
+  "loop": {
+    "first_frame": 0,
+    "last_frame": 2159,
+    "object_returned": "the same wet leaf and the same beetle, one idea heavier"
+  },
+  "anti_clone": {
+    "last_film": "planthopper-gears-v17",
+    "divergence_pct": 72,
+    "differences": [
+      "world: wet litter and leaves vs black studio void",
+      "mechanism: two-chamber pulsed combustion vs geared latch spring",
+      "palette: amber/teal fluids vs gold/cyan hardware",
+      "sound: leather, water, wood thump vs marimba, silk, metal tick",
+      "rhythm: 3.91 s average shot vs 1.8 s"
+    ]
+  }
+}

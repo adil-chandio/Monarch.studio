@@ -1,0 +1,741 @@
+{
+  "video": "media_tmp/wet-leaf-90s.mp4",
+  "frames": 2160,
+  "summary": {
+    "total": 70,
+    "pass": 36,
+    "fail": 7,
+    "skip": 27,
+    "verified": 43,
+    "verified_share": 0.614,
+    "by_source": {
+      "engine": {
+        "pass": 18,
+        "fail": 0,
+        "skip": 0
+      },
+      "pixels": {
+        "pass": 18,
+        "fail": 6,
+        "skip": 0
+      },
+      "trace": {
+        "pass": 0,
+        "fail": 0,
+        "skip": 25
+      },
+      "?": {
+        "pass": 0,
+        "fail": 0,
+        "skip": 2
+      },
+      "audio": {
+        "pass": 0,
+        "fail": 1,
+        "skip": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "probe_id": "S01_camera_distance_0",
+      "kind": "camera_distance",
+      "status": "pass",
+      "measured": 8.5,
+      "requirement": ">= 6.0 units",
+      "source": "engine",
+      "note": "radius 26.0 -> 17.5 (the path the renderer executed)",
+      "shot": "S01"
+    },
+    {
+      "probe_id": "S01_frame_delta_1",
+      "kind": "frame_delta",
+      "status": "pass",
+      "measured": 0.014,
+      "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
+      "source": "pixels",
+      "note": "endpoint 0.0140, ratio 1.80",
+      "shot": "S01"
+    },
+    {
+      "probe_id": "S01_subject_coverage_2",
+      "kind": "subject_coverage",
+      "status": "skip",
+      "measured": null,
+      "requirement": "0.02..0.3 of frame",
+      "source": "trace",
+      "note": "no coverage trace \u2014 the subject was never measured against the frame",
+      "shot": "S01"
+    },
+    {
+      "probe_id": "S02_state_reached_0",
+      "kind": "state_reached",
+      "status": "skip",
+      "measured": null,
+      "requirement": "Beetle_Rig.rot_x reaches its value",
+      "source": "trace",
+      "note": "no scene trace for this render \u2014 declared on the card as 0.0 -> -0.593, never measured",
+      "shot": "S02"
+    },
+    {
+      "probe_id": "S02_frame_delta_1",
+      "kind": "frame_delta",
+      "status": "pass",
+      "measured": 0.0165,
+      "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
+      "source": "pixels",
+      "note": "endpoint 0.0165, ratio 3.98",
+      "shot": "S02"
+    },
+    {
+      "probe_id": "S02_focus_plane_hits_2",
+      "kind": "focus_plane_hits",
+      "status": "skip",
+      "measured": null,
+      "requirement": "needs data this pass does not have",
+      "source": "",
+      "note": "probe type has no measurement source in this pass",
+      "shot": "S02"
+    },
+    {
+      "probe_id": "S03_camera_distance_0",
+      "kind": "camera_distance",
+      "status": "pass",
+      "measured": 8.0,
+      "requirement": ">= 5.0 units",
+      "source": "engine",
+      "note": "radius 26.0 -> 18.0 (the path the renderer executed)",
+      "shot": "S03"
+    },
+    {
+      "probe_id": "S03_frame_delta_1",
+      "kind": "frame_delta",
+      "status": "fail",
+      "measured": 0.0029,
+      "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
+      "source": "pixels",
+      "note": "endpoint 0.0029 < 0.008 (barely moves)",
+      "shot": "S03"
+    },
+    {
+      "probe_id": "S03_coverage_2",
+      "kind": "subject_coverage",
+      "status": "skip",
+      "measured": null,
+      "requirement": "0.01..0.45 of frame",
+      "source": "trace",
+      "note": "no coverage trace \u2014 the subject was never measured against the frame",
+      "shot": "S03"
+    },
+    {
+      "probe_id": "S04_camera_arc_0",
+      "kind": "camera_arc",
+      "status": "pass",
+      "measured": 57.27,
+      "requirement": ">= 30.0 deg",
+      "source": "engine",
+      "note": "az -40.0->16.0, el 0.0->12.0",
+      "shot": "S04"
+    },
+    {
+      "probe_id": "S04_frame_delta_1",
+      "kind": "frame_delta",
+      "status": "fail",
+      "measured": 0.006,
+      "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
+      "source": "pixels",
+      "note": "endpoint 0.0060 < 0.008 (barely moves)",
+      "shot": "S04"
+    },
+    {
+      "probe_id": "S04_coverage_2",
+      "kind": "subject_coverage",
+      "status": "skip",
+      "measured": null,
+      "requirement": "0.01..0.45 of frame",
+      "source": "trace",
+      "note": "no coverage trace \u2014 the subject was never measured against the frame",
+      "shot": "S04"
+    },
+    {
+      "probe_id": "S05_state_reached_0",
+      "kind": "state_reached",
+      "status": "skip",
+      "measured": null,
+      "requirement": "TankFluidA.scale_z reaches its value",
+      "source": "trace",
+      "note": "no scene trace for this render \u2014 declared on the card as 1.0 -> 0.55, never measured",
+      "shot": "S05"
+    },
+    {
+      "probe_id": "S05_camera_distance_1",
+      "kind": "camera_distance",
+      "status": "pass",
+      "measured": 13.0,
+      "requirement": ">= 6.0 units",
+      "source": "engine",
+      "note": "radius 33.0 -> 20.0 (the path the renderer executed)",
+      "shot": "S05"
+    },
+    {
+      "probe_id": "S05_frame_delta_9",
+      "kind": "frame_delta",
+      "status": "pass",
+      "measured": 0.01,
+      "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
+      "source": "pixels",
+      "note": "endpoint 0.0100, ratio 3.28",
+      "shot": "S05"
+    },
+    {
+      "probe_id": "S06_state_reached_0",
+      "kind": "state_reached",
+      "status": "skip",
+      "measured": null,
+      "requirement": "Valve.rot_norm reaches its value",
+      "source": "trace",
+      "note": "no scene trace for this render \u2014 declared on the card as 0.0 -> 1.2, never measured",
+      "shot": "S06"
+    },
+    {
+      "probe_id": "S06_focus_plane_hits_1",
+      "kind": "focus_plane_hits",
+      "status": "skip",
+      "measured": null,
+      "requirement": "needs data this pass does not have",
+      "source": "",
+      "note": "probe type has no measurement source in this pass",
+      "shot": "S06"
+    },
+    {
+      "probe_id": "S06_frame_delta_9",
+      "kind": "frame_delta",
+      "status": "pass",
+      "measured": 0.0458,
+      "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
+      "source": "pixels",
+      "note": "endpoint 0.0458, ratio 6.69",
+      "shot": "S06"
+    },
+    {
+      "probe_id": "S07_emission_curve_0",
+      "kind": "emission_curve",
+      "status": "skip",
+      "measured": null,
+      "requirement": "emission peaks >= 4.0",
+      "source": "trace",
+      "note": "no scene trace \u2014 the emission curve was never sampled",
+      "shot": "S07"
+    },
+    {
+      "probe_id": "S07_frame_delta_1",
+      "kind": "frame_delta",
+      "status": "pass",
+      "measured": 0.0331,
+      "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
+      "source": "pixels",
+      "note": "endpoint 0.0331, ratio 4.66",
+      "shot": "S07"
+    },
+    {
+      "probe_id": "S07_coverage_2",
+      "kind": "subject_coverage",
+      "status": "skip",
+      "measured": null,
+      "requirement": "0.01..0.45 of frame",
+      "source": "trace",
+      "note": "no coverage trace \u2014 the subject was never measured against the frame",
+      "shot": "S07"
+    },
+    {
+      "probe_id": "S08_emission_curve_0",
+      "kind": "emission_curve",
+      "status": "skip",
+      "measured": null,
+      "requirement": "emission peaks >= 8.0",
+      "source": "trace",
+      "note": "no scene trace \u2014 the emission curve was never sampled",
+      "shot": "S08"
+    },
+    {
+      "probe_id": "S08_emission_curve_1",
+      "kind": "emission_curve",
+      "status": "skip",
+      "measured": null,
+      "requirement": "emission peaks >= None",
+      "source": "trace",
+      "note": "no scene trace \u2014 the emission curve was never sampled",
+      "shot": "S08"
+    },
+    {
+      "probe_id": "S08_sound_hole_2",
+      "kind": "sound_hole",
+      "status": "fail",
+      "measured": -3.47,
+      "requirement": "<= -12.0 dBFS (a hole, not a dip)",
+      "source": "audio",
+      "note": "frames 648-655",
+      "shot": "S08"
+    },
+    {
+      "probe_id": "S08_frame_delta_3",
+      "kind": "frame_delta",
+      "status": "pass",
+      "measured": 0.0148,
+      "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
+      "source": "pixels",
+      "note": "endpoint 0.0148, ratio 5.03",
+      "shot": "S08"
+    },
+    {
+      "probe_id": "S09_state_reached_0",
+      "kind": "state_reached",
+      "status": "skip",
+      "measured": null,
+      "requirement": "Valve.rot_norm reaches its value",
+      "source": "trace",
+      "note": "no scene trace for this render \u2014 declared on the card as 0.0 -> 1.5, never measured",
+      "shot": "S09"
+    },
+    {
+      "probe_id": "S09_frame_delta_1",
+      "kind": "frame_delta",
+      "status": "fail",
+      "measured": 0.0007,
+      "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
+      "source": "pixels",
+      "note": "endpoint 0.0007 < 0.008 (barely moves); gap ratio 1.09 < 1.6 (change does not grow with time \u2014 grain, not motion)",
+      "shot": "S09"
+    },
+    {
+      "probe_id": "S09_coverage_2",
+      "kind": "subject_coverage",
+      "status": "skip",
+      "measured": null,
+      "requirement": "0.01..0.45 of frame",
+      "source": "trace",
+      "note": "no coverage trace \u2014 the subject was never measured against the frame",
+      "shot": "S09"
+    },
+    {
+      "probe_id": "S10_state_reached_0",
+      "kind": "state_reached",
+      "status": "skip",
+      "measured": null,
+      "requirement": "Jet.scale_z reaches its value",
+      "source": "trace",
+      "note": "no scene trace for this render \u2014 declared on the card as 0.001 -> 1.0, never measured",
+      "shot": "S10"
+    },
+    {
+      "probe_id": "S10_camera_distance_1",
+      "kind": "camera_distance",
+      "status": "pass",
+      "measured": 5.0,
+      "requirement": ">= 4.0 units",
+      "source": "engine",
+      "note": "radius 16.0 -> 21.0 (the path the renderer executed)",
+      "shot": "S10"
+    },
+    {
+      "probe_id": "S10_frame_delta_9",
+      "kind": "frame_delta",
+      "status": "pass",
+      "measured": 0.0242,
+      "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
+      "source": "pixels",
+      "note": "endpoint 0.0242, ratio 1.93",
+      "shot": "S10"
+    },
+    {
+      "probe_id": "S11_state_reached_0",
+      "kind": "state_reached",
+      "status": "skip",
+      "measured": null,
+      "requirement": "Chamber.loc_y reaches its value",
+      "source": "trace",
+      "note": "no scene trace for this render \u2014 declared on the card as -4.7 -> -7.5, never measured",
+      "shot": "S11"
+    },
+    {
+      "probe_id": "S11_camera_distance_1",
+      "kind": "camera_distance",
+      "status": "pass",
+      "measured": 9.0,
+      "requirement": ">= 8.0 units",
+      "source": "engine",
+      "note": "radius 34.0 -> 25.0 (the path the renderer executed)",
+      "shot": "S11"
+    },
+    {
+      "probe_id": "S11_frame_delta_9",
+      "kind": "frame_delta",
+      "status": "pass",
+      "measured": 0.0377,
+      "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
+      "source": "pixels",
+      "note": "endpoint 0.0377, ratio 3.53",
+      "shot": "S11"
+    },
+    {
+      "probe_id": "S12_camera_distance_0",
+      "kind": "camera_distance",
+      "status": "pass",
+      "measured": 6.0,
+      "requirement": ">= 5.0 units",
+      "source": "engine",
+      "note": "radius 20.0 -> 14.0 (the path the renderer executed)",
+      "shot": "S12"
+    },
+    {
+      "probe_id": "S12_frame_delta_1",
+      "kind": "frame_delta",
+      "status": "pass",
+      "measured": 0.0153,
+      "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
+      "source": "pixels",
+      "note": "endpoint 0.0153, ratio 4.51",
+      "shot": "S12"
+    },
+    {
+      "probe_id": "S12_coverage_2",
+      "kind": "subject_coverage",
+      "status": "skip",
+      "measured": null,
+      "requirement": "0.01..0.45 of frame",
+      "source": "trace",
+      "note": "no coverage trace \u2014 the subject was never measured against the frame",
+      "shot": "S12"
+    },
+    {
+      "probe_id": "S13_camera_distance_0",
+      "kind": "camera_distance",
+      "status": "pass",
+      "measured": 4.0,
+      "requirement": ">= 3.0 units",
+      "source": "engine",
+      "note": "radius 12.0 -> 8.0 (the path the renderer executed)",
+      "shot": "S13"
+    },
+    {
+      "probe_id": "S13_colour_key_1",
+      "kind": "colour_key",
+      "status": "pass",
+      "measured": 0.484,
+      "requirement": ">= 0.18 mean saturation",
+      "source": "pixels",
+      "note": "palette:amber over 84 frames",
+      "shot": "S13"
+    },
+    {
+      "probe_id": "S13_frame_delta_9",
+      "kind": "frame_delta",
+      "status": "pass",
+      "measured": 0.0315,
+      "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
+      "source": "pixels",
+      "note": "endpoint 0.0315, ratio 5.43",
+      "shot": "S13"
+    },
+    {
+      "probe_id": "S14_camera_distance_0",
+      "kind": "camera_distance",
+      "status": "pass",
+      "measured": 4.5,
+      "requirement": ">= 3.5 units",
+      "source": "engine",
+      "note": "radius 14.0 -> 9.5 (the path the renderer executed)",
+      "shot": "S14"
+    },
+    {
+      "probe_id": "S14_frame_delta_1",
+      "kind": "frame_delta",
+      "status": "pass",
+      "measured": 0.0207,
+      "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
+      "source": "pixels",
+      "note": "endpoint 0.0207, ratio 4.51",
+      "shot": "S14"
+    },
+    {
+      "probe_id": "S14_coverage_2",
+      "kind": "subject_coverage",
+      "status": "skip",
+      "measured": null,
+      "requirement": "0.01..0.45 of frame",
+      "source": "trace",
+      "note": "no coverage trace \u2014 the subject was never measured against the frame",
+      "shot": "S14"
+    },
+    {
+      "probe_id": "S15_camera_distance_0",
+      "kind": "camera_distance",
+      "status": "pass",
+      "measured": 3.0,
+      "requirement": ">= 2.5 units",
+      "source": "engine",
+      "note": "radius 9.5 -> 6.5 (the path the renderer executed)",
+      "shot": "S15"
+    },
+    {
+      "probe_id": "S15_frame_delta_1",
+      "kind": "frame_delta",
+      "status": "pass",
+      "measured": 0.0287,
+      "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
+      "source": "pixels",
+      "note": "endpoint 0.0287, ratio 5.14",
+      "shot": "S15"
+    },
+    {
+      "probe_id": "S15_coverage_2",
+      "kind": "subject_coverage",
+      "status": "skip",
+      "measured": null,
+      "requirement": "0.01..0.45 of frame",
+      "source": "trace",
+      "note": "no coverage trace \u2014 the subject was never measured against the frame",
+      "shot": "S15"
+    },
+    {
+      "probe_id": "S16_camera_distance_0",
+      "kind": "camera_distance",
+      "status": "pass",
+      "measured": 7.0,
+      "requirement": ">= 6.0 units",
+      "source": "engine",
+      "note": "radius 24.0 -> 17.0 (the path the renderer executed)",
+      "shot": "S16"
+    },
+    {
+      "probe_id": "S16_subject_coverage_1",
+      "kind": "subject_coverage",
+      "status": "skip",
+      "measured": null,
+      "requirement": "0.02..0.35 of frame",
+      "source": "trace",
+      "note": "no coverage trace \u2014 the subject was never measured against the frame",
+      "shot": "S16"
+    },
+    {
+      "probe_id": "S16_frame_delta_9",
+      "kind": "frame_delta",
+      "status": "pass",
+      "measured": 0.0256,
+      "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
+      "source": "pixels",
+      "note": "endpoint 0.0256, ratio 3.34",
+      "shot": "S16"
+    },
+    {
+      "probe_id": "S17_camera_distance_0",
+      "kind": "camera_distance",
+      "status": "pass",
+      "measured": 10.0,
+      "requirement": ">= 6.0 units",
+      "source": "engine",
+      "note": "radius 22.0 -> 12.0 (the path the renderer executed)",
+      "shot": "S17"
+    },
+    {
+      "probe_id": "S17_frame_delta_1",
+      "kind": "frame_delta",
+      "status": "pass",
+      "measured": 0.0087,
+      "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
+      "source": "pixels",
+      "note": "endpoint 0.0087, ratio 2.69",
+      "shot": "S17"
+    },
+    {
+      "probe_id": "S17_coverage_2",
+      "kind": "subject_coverage",
+      "status": "skip",
+      "measured": null,
+      "requirement": "0.01..0.45 of frame",
+      "source": "trace",
+      "note": "no coverage trace \u2014 the subject was never measured against the frame",
+      "shot": "S17"
+    },
+    {
+      "probe_id": "S18_camera_distance_0",
+      "kind": "camera_distance",
+      "status": "pass",
+      "measured": 1.9,
+      "requirement": ">= 1.5 units",
+      "source": "engine",
+      "note": "radius 12.4 -> 10.5 (the path the renderer executed)",
+      "shot": "S18"
+    },
+    {
+      "probe_id": "S18_frame_delta_9",
+      "kind": "frame_delta",
+      "status": "pass",
+      "measured": 0.0126,
+      "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
+      "source": "pixels",
+      "note": "endpoint 0.0126, ratio 3.36",
+      "shot": "S18"
+    },
+    {
+      "probe_id": "S18_coverage_2",
+      "kind": "subject_coverage",
+      "status": "skip",
+      "measured": null,
+      "requirement": "0.01..0.45 of frame",
+      "source": "trace",
+      "note": "no coverage trace \u2014 the subject was never measured against the frame",
+      "shot": "S18"
+    },
+    {
+      "probe_id": "S19_camera_distance_0",
+      "kind": "camera_distance",
+      "status": "pass",
+      "measured": 3.5,
+      "requirement": ">= 3.0 units",
+      "source": "engine",
+      "note": "radius 15.0 -> 11.5 (the path the renderer executed)",
+      "shot": "S19"
+    },
+    {
+      "probe_id": "S19_frame_delta_1",
+      "kind": "frame_delta",
+      "status": "pass",
+      "measured": 0.0131,
+      "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
+      "source": "pixels",
+      "note": "endpoint 0.0131, ratio 2.99",
+      "shot": "S19"
+    },
+    {
+      "probe_id": "S19_coverage_2",
+      "kind": "subject_coverage",
+      "status": "skip",
+      "measured": null,
+      "requirement": "0.01..0.45 of frame",
+      "source": "trace",
+      "note": "no coverage trace \u2014 the subject was never measured against the frame",
+      "shot": "S19"
+    },
+    {
+      "probe_id": "S20_camera_arc_0",
+      "kind": "camera_arc",
+      "status": "pass",
+      "measured": 46.49,
+      "requirement": ">= 30.0 deg",
+      "source": "engine",
+      "note": "az 96.0->140.0, el 28.0->13.0",
+      "shot": "S20"
+    },
+    {
+      "probe_id": "S20_camera_distance_1",
+      "kind": "camera_distance",
+      "status": "pass",
+      "measured": 18.0,
+      "requirement": ">= 8.0 units",
+      "source": "engine",
+      "note": "radius 41.0 -> 23.0 (the path the renderer executed)",
+      "shot": "S20"
+    },
+    {
+      "probe_id": "S20_frame_delta_2",
+      "kind": "frame_delta",
+      "status": "fail",
+      "measured": 0.0056,
+      "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
+      "source": "pixels",
+      "note": "endpoint 0.0056 < 0.008 (barely moves)",
+      "shot": "S20"
+    },
+    {
+      "probe_id": "S21_state_reached_0",
+      "kind": "state_reached",
+      "status": "skip",
+      "measured": null,
+      "requirement": "Beetle_Rig.loc_x reaches its value",
+      "source": "trace",
+      "note": "no scene trace for this render \u2014 declared on the card as 0.0 -> 3.2, never measured",
+      "shot": "S21"
+    },
+    {
+      "probe_id": "S21_frame_delta_1",
+      "kind": "frame_delta",
+      "status": "fail",
+      "measured": 0.0053,
+      "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
+      "source": "pixels",
+      "note": "endpoint 0.0053 < 0.008 (barely moves)",
+      "shot": "S21"
+    },
+    {
+      "probe_id": "S21_coverage_2",
+      "kind": "subject_coverage",
+      "status": "skip",
+      "measured": null,
+      "requirement": "0.01..0.45 of frame",
+      "source": "trace",
+      "note": "no coverage trace \u2014 the subject was never measured against the frame",
+      "shot": "S21"
+    },
+    {
+      "probe_id": "S22_camera_distance_0",
+      "kind": "camera_distance",
+      "status": "pass",
+      "measured": 10.0,
+      "requirement": ">= 6.0 units",
+      "source": "engine",
+      "note": "radius 34.0 -> 44.0 (the path the renderer executed)",
+      "shot": "S22"
+    },
+    {
+      "probe_id": "S22_frame_delta_1",
+      "kind": "frame_delta",
+      "status": "fail",
+      "measured": 0.0059,
+      "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
+      "source": "pixels",
+      "note": "endpoint 0.0059 < 0.008 (barely moves); gap ratio 1.59 < 1.6 (change does not grow with time \u2014 grain, not motion)",
+      "shot": "S22"
+    },
+    {
+      "probe_id": "S22_coverage_2",
+      "kind": "subject_coverage",
+      "status": "skip",
+      "measured": null,
+      "requirement": "0.01..0.45 of frame",
+      "source": "trace",
+      "note": "no coverage trace \u2014 the subject was never measured against the frame",
+      "shot": "S22"
+    },
+    {
+      "probe_id": "S23_camera_distance_0",
+      "kind": "camera_distance",
+      "status": "pass",
+      "measured": 2.0,
+      "requirement": ">= 1.0 units",
+      "source": "engine",
+      "note": "radius 12.0 -> 10.0 (the path the renderer executed)",
+      "shot": "S23"
+    },
+    {
+      "probe_id": "S23_frame_delta_9",
+      "kind": "frame_delta",
+      "status": "pass",
+      "measured": 0.0271,
+      "requirement": "endpoint >= 0.008 and gap ratio >= 1.6",
+      "source": "pixels",
+      "note": "endpoint 0.0271, ratio 4.48",
+      "shot": "S23"
+    },
+    {
+      "probe_id": "S23_coverage_2",
+      "kind": "subject_coverage",
+      "status": "skip",
+      "measured": null,
+      "requirement": "0.01..0.45 of frame",
+      "source": "trace",
+      "note": "no coverage trace \u2014 the subject was never measured against the frame",
+      "shot": "S23"
+    }
+  ]
+}
