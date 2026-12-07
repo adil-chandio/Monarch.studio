@@ -291,10 +291,25 @@
     "visual_ssim_min": 0.85
   },
   "deliverable": {
-    "filename": "media_tmp/wet-leaf-90s-share.mp4",
-    "sha256": "973f4ebe7a57f6581e87a5a1693f595af8131a52f56442ef7b3161b87cafd3a1",
+    "filename": "media_tmp/wet-leaf-90s-audit.mp4",
+    "sha256": "4ce446bf40f0579cd4933eb8cac8104f25bfc7fa68050ff1a1552990da09071f",
+    "bytes": 30339996,
     "faststart": true,
-    "drive_file_id": "1_yJWShMYbjUimFcctrPlxMCdcPK-_wWP"
+    "mastered": {
+      "lufs": -14.08,
+      "true_peak_dbtp": -2.85,
+      "lra_lu": 5.7,
+      "method": "two-pass loudnorm (dynamic) + alimiter -3 dB + AAC-LC 256k",
+      "picture": "bit-identical to the previous cut (frame MD5 checked at 0/240/900/2100)"
+    },
+    "drive_file_id": "1LDyvPMgCLiW2gL81FafmvRdXvf9S_pNn",
+    "drive_url": "https://drive.google.com/file/d/1LDyvPMgCLiW2gL81FafmvRdXvf9S_pNn/view",
+    "audit_doc_drive_id": "1EHAqF8ruX7jmnfcU2K7720MKxZ38Ad3u",
+    "superseded": {
+      "filename": "media_tmp/wet-leaf-90s-share.mp4",
+      "sha256": "973f4ebe7a57f6581e87a5a1693f595af8131a52f56442ef7b3161b87cafd3a1",
+      "why": "shipped mix measured -11.30 LUFS / +1.67 dBTP, outside the delivery spec"
+    }
   },
   "plan": "films/plans/wet-leaf-plan.json"
 }
