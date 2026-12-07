@@ -81,9 +81,11 @@ def main() -> int:
     video = Path(a.video)
     rgb = decode_rgb(video)
     audio = decode_audio(video)
-    trace = json.loads(Path(a.trace).read_text()) if a.trace else None
-    if trace:
-        trace = {int(k): v for k, v in trace.items()}
+    trace = None
+    if a.trace:
+        raw = json.loads(Path(a.trace).read_text())
+        raw = raw.get("store", raw)                  # trace_engine.py wraps it with a report
+        trace = {int(k): v for k, v in raw.items()}
     ctx = build_ctx(rgb, audio, trace)
 
     results: list[P.Result] = []

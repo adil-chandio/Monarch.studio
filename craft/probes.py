@@ -134,19 +134,30 @@ def trace_series(ctx: Ctx, target: str, channel: str, a: int, b: int) -> list[fl
 
 
 def p_state_reached(ctx: Ctx, p: dict, a: int, b: int) -> Result:
+    """Did the object get where the card said it would, in the direction it said?"""
     pid, kind = p["id"], p["type"]
-    series = trace_series(ctx, p.get("target", ""), p.get("channel", ""), card_start(ctx), b)
+    target, channel = p.get("target", ""), p.get("channel", "")
+    series = trace_series(ctx, target, channel, card_start(ctx), b)
     if series is None:
         sc = ctx.card.get("state_change") or {}
         return Result(pid, kind, SKIP, None,
-                      f"{p.get('target')}.{p.get('channel')} reaches its value",
-                      "trace", "no scene trace for this render — declared on the card as "
+                      f"{target}.{channel} reaches its value", "trace",
+                      "no scene trace for this render — declared on the card as "
                       f"{sc.get('from')} -> {sc.get('to')}, never measured")
-    reached = max(abs(v - series[0]) for v in series)
-    ok = reached >= float(p.get("min", 0))
-    return Result(pid, kind, PASS if ok else FAIL, round(reached, 4),
-                  f">= {p.get('min')} change from first sample", "trace",
-                  "sampled from the live scene during render")
+    # the excursion, not the endpoint: a part that rises and settles has still risen,
+    # and the card promises the state is *reached*, not that it stays there
+    v0 = series[0]
+    peak = max(series, key=lambda v: abs(v - v0))
+    delta = peak - v0
+    want = p.get("direction")
+    need = float(p.get("min", 0))
+    wrong_way = (want == "up" and delta < 0) or (want == "down" and delta > 0)
+    ok = abs(delta) >= need and not wrong_way
+    note = (f"{target}.{channel} {v0:.3f} -> {peak:.3f} (ends {series[-1]:.3f})")
+    if wrong_way:
+        note += f" — moved {('up' if delta > 0 else 'down')}, the card asked for {want}"
+    return Result(pid, kind, PASS if ok else FAIL, round(delta, 4),
+                  f"{('|d|' if not want else want)} >= {need} over the shot", "trace", note)
 
 
 def p_emission_curve(ctx: Ctx, p: dict, a: int, b: int) -> Result:

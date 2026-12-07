@@ -3,11 +3,11 @@
   "frames": 2160,
   "summary": {
     "total": 70,
-    "pass": 36,
-    "fail": 7,
-    "skip": 27,
-    "verified": 43,
-    "verified_share": 0.614,
+    "pass": 43,
+    "fail": 10,
+    "skip": 17,
+    "verified": 53,
+    "verified_share": 0.757,
     "by_source": {
       "engine": {
         "pass": 18,
@@ -20,9 +20,9 @@
         "skip": 0
       },
       "trace": {
-        "pass": 0,
-        "fail": 0,
-        "skip": 25
+        "pass": 7,
+        "fail": 3,
+        "skip": 15
       },
       "?": {
         "pass": 0,
@@ -70,11 +70,11 @@
     {
       "probe_id": "S02_state_reached_0",
       "kind": "state_reached",
-      "status": "skip",
-      "measured": null,
-      "requirement": "Beetle_Rig.rot_x reaches its value",
+      "status": "pass",
+      "measured": 0.656,
+      "requirement": "any >= 0.45 over the shot",
       "source": "trace",
-      "note": "no scene trace for this render \u2014 declared on the card as 0.0 -> -0.593, never measured",
+      "note": "Beetle_Rig.rot_x -0.593 -> 0.063 (ends -0.504)",
       "shot": "S02"
     },
     {
@@ -160,11 +160,11 @@
     {
       "probe_id": "S05_state_reached_0",
       "kind": "state_reached",
-      "status": "skip",
-      "measured": null,
-      "requirement": "TankFluidA.scale_z reaches its value",
+      "status": "fail",
+      "measured": 0.3,
+      "requirement": "down >= 0.3 over the shot",
       "source": "trace",
-      "note": "no scene trace for this render \u2014 declared on the card as 1.0 -> 0.55, never measured",
+      "note": "tank_a_fluid.scale_z 0.620 -> 0.920 (ends 0.920) \u2014 moved up, the card asked for down",
       "shot": "S05"
     },
     {
@@ -190,11 +190,11 @@
     {
       "probe_id": "S06_state_reached_0",
       "kind": "state_reached",
-      "status": "skip",
-      "measured": null,
-      "requirement": "Valve.rot_norm reaches its value",
+      "status": "pass",
+      "measured": 0.7778,
+      "requirement": "any >= 0.6 over the shot",
       "source": "trace",
-      "note": "no scene trace for this render \u2014 declared on the card as 0.0 -> 1.2, never measured",
+      "note": "Valve.rot_norm 0.000 -> 0.778 (ends 0.778)",
       "shot": "S06"
     },
     {
@@ -220,11 +220,11 @@
     {
       "probe_id": "S07_emission_curve_0",
       "kind": "emission_curve",
-      "status": "skip",
-      "measured": null,
-      "requirement": "emission peaks >= 4.0",
+      "status": "fail",
+      "measured": 2.5,
+      "requirement": "peak >= 4.0",
       "source": "trace",
-      "note": "no scene trace \u2014 the emission curve was never sampled",
+      "note": "sampled during render",
       "shot": "S07"
     },
     {
@@ -250,21 +250,21 @@
     {
       "probe_id": "S08_emission_curve_0",
       "kind": "emission_curve",
-      "status": "skip",
-      "measured": null,
-      "requirement": "emission peaks >= 8.0",
+      "status": "pass",
+      "measured": 16.6,
+      "requirement": "peak >= 8.0",
       "source": "trace",
-      "note": "no scene trace \u2014 the emission curve was never sampled",
+      "note": "sampled during render",
       "shot": "S08"
     },
     {
       "probe_id": "S08_emission_curve_1",
       "kind": "emission_curve",
-      "status": "skip",
-      "measured": null,
-      "requirement": "emission peaks >= None",
+      "status": "pass",
+      "measured": 6.381,
+      "requirement": "peak >= None",
       "source": "trace",
-      "note": "no scene trace \u2014 the emission curve was never sampled",
+      "note": "sampled during render",
       "shot": "S08"
     },
     {
@@ -290,11 +290,11 @@
     {
       "probe_id": "S09_state_reached_0",
       "kind": "state_reached",
-      "status": "skip",
-      "measured": null,
-      "requirement": "Valve.rot_norm reaches its value",
+      "status": "pass",
+      "measured": 0.9444,
+      "requirement": "any >= 0.8 over the shot",
       "source": "trace",
-      "note": "no scene trace for this render \u2014 declared on the card as 0.0 -> 1.5, never measured",
+      "note": "Valve.rot_norm 0.000 -> 0.944 (ends 0.944)",
       "shot": "S09"
     },
     {
@@ -320,11 +320,11 @@
     {
       "probe_id": "S10_state_reached_0",
       "kind": "state_reached",
-      "status": "skip",
-      "measured": null,
-      "requirement": "Jet.scale_z reaches its value",
+      "status": "fail",
+      "measured": -0.2493,
+      "requirement": "up >= 0.5 over the shot",
       "source": "trace",
-      "note": "no scene trace for this render \u2014 declared on the card as 0.001 -> 1.0, never measured",
+      "note": "Jet.scale_x 0.700 -> 0.451 (ends 0.700) \u2014 moved down, the card asked for up",
       "shot": "S10"
     },
     {
@@ -350,11 +350,11 @@
     {
       "probe_id": "S11_state_reached_0",
       "kind": "state_reached",
-      "status": "skip",
-      "measured": null,
-      "requirement": "Chamber.loc_y reaches its value",
+      "status": "pass",
+      "measured": 1.71,
+      "requirement": "up >= 1.0 over the shot",
       "source": "trace",
-      "note": "no scene trace for this render \u2014 declared on the card as -4.7 -> -7.5, never measured",
+      "note": "Chamber.loc_x 0.000 -> 1.710 (ends 1.710)",
       "shot": "S11"
     },
     {
@@ -650,11 +650,11 @@
     {
       "probe_id": "S21_state_reached_0",
       "kind": "state_reached",
-      "status": "skip",
-      "measured": null,
-      "requirement": "Beetle_Rig.loc_x reaches its value",
+      "status": "pass",
+      "measured": 3.2,
+      "requirement": "any >= 1.5 over the shot",
       "source": "trace",
-      "note": "no scene trace for this render \u2014 declared on the card as 0.0 -> 3.2, never measured",
+      "note": "Beetle_Rig.loc_x 0.000 -> 3.200 (ends 3.200)",
       "shot": "S21"
     },
     {

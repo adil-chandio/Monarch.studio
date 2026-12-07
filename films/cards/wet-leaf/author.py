@@ -64,8 +64,8 @@ CARD_TABLE = {
          ("two glass chambers and a cold bench",
           "the amber chamber's fill line starts to fall",
           "one chamber is visibly emptier and the bench has a warm spill on it"),
-         ("TankFluidA", "scale_z", 1.0, 0.55, 520), ["dolly_in", "arc_left"],
-         [("state_reached", {"target": "TankFluidA", "channel": "scale_z", "min": 0.30, "within": [500, 545]}),
+         ("tank_a_fluid", "scale_z", 0.92, 0.35, 520), ["dolly_in", "arc_left"],
+         [("state_reached", {"target": "tank_a_fluid", "channel": "scale_z", "min": 0.30, "within": [500, 545], "direction": "down"}),
           ("camera_distance", {"min": 6.0})],
          "EV1"),
 
@@ -73,7 +73,7 @@ CARD_TABLE = {
          ("the barrel sits square, closed",
           "it rotates a quarter turn and the seam opens",
           "fluid is past the valve and the barrel is no longer aligned with its seat"),
-         ("Valve", "rot_norm", 0.0, 1.2, 570), ["dolly_in"],
+         ("Valve", "rot_norm", 0.0, 1.0, 570), ["dolly_in"],
          [("state_reached", {"target": "Valve", "channel": "rot_norm", "min": 0.6, "within": [560, 581]}),
           ("focus_plane_hits", {"max": 1.0})],
          "EV1"),
@@ -102,7 +102,7 @@ CARD_TABLE = {
          ("the chamber is still bright",
           "the barrel snaps back to its seat",
           "the light is gone and only the metal edge is visible"),
-         ("Valve", "rot_norm", 0.0, 1.5, 695), ["dolly_out"],
+         ("Valve", "rot_norm", 0.0, 0.94, 695), ["dolly_out"],
          [("state_reached", {"target": "Valve", "channel": "rot_norm", "min": 0.8, "within": [690, 701]}),
           ("frame_delta", {"min": 0.008, "ratio_min": 1.6})],
          "EV1"),
@@ -111,8 +111,8 @@ CARD_TABLE = {
          ("a thin hard line leaves the nozzle",
           "the line breaks into discrete slugs",
           "the slugs are countable and the camera is tracking them out of frame"),
-         ("Jet", "scale_z", 0.001, 1.0, 760), ["lead_tracking", "dolly_in"],
-         [("state_reached", {"target": "Jet", "channel": "scale_z", "min": 0.5, "within": [740, 801]}),
+         ("Jet", "scale_x", 0.001, 1.0, 760), ["lead_tracking", "dolly_in"],
+         [("state_reached", {"target": "Jet", "channel": "scale_x", "min": 0.5, "within": [740, 801], "direction": "up"}),
           ("camera_distance", {"min": 4.0})],
          "EV0"),
 
@@ -120,8 +120,8 @@ CARD_TABLE = {
          ("the assembled instrument, whole",
           "the parts separate along their real seams",
           "the chamber floats away from its tank and the bench is empty in the middle"),
-         ("Chamber", "loc_y", -4.7, -7.5, 815), ["arc_right", "dolly_out"],
-         [("state_reached", {"target": "Chamber", "channel": "loc_y", "min": 1.5, "within": [805, 833]}),
+         ("Chamber", "loc_x", 0.0, 1.71, 815), ["arc_right", "dolly_out"],
+         [("state_reached", {"target": "Chamber", "channel": "loc_x", "min": 1.0, "within": [805, 833], "direction": "up"}),
           ("camera_distance", {"min": 8.0})],
          "EV2"),
 
@@ -280,6 +280,7 @@ def derived_state_probe(sid: str, obj: str, channel: str, before, after, at: int
     win = [max(lo, at - 4), min(hi, at + 8)]
     span = abs(float(after) - float(before))
     p = {"id": f"{sid}_state_0", "type": kind, "within": win,
+         "direction": "up" if float(after) > float(before) else "down",
          "note": f"{obj}.{channel} {before} -> {after} at {at}"}
     if kind == "state_reached":
         p.update({"target": obj, "channel": channel, "min": round(span * 0.6, 4)})

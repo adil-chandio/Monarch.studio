@@ -92,17 +92,58 @@ That is why a film without a scene trace can be *rejected* but never *certified*
 `scripts/probe_pass.py` exits 2 ("too little was measured to certify anything") when fewer
 than half the probes were actually verified.
 
-## 6. Result on the delivered film
+## 6. The scene trace, so the state probes stop skipping
 
-70 probes on 23 cards: **36 pass, 7 fail, 27 skip** (verified 61.4 %).
+Pixel probes can only say "something moved". They cannot say *what* moved, and they are
+blind to a brightness flicker. The load-bearing probe reads the scene: the emission of
+`ReactionCore`, the rotation of `Valve`, the fill of `tank_a_fluid`.
 
-Failing: `S03`, `S04`, `S09`, `S20`, `S21`, `S22` on the motion floor — measured endpoint
-0.0029 / 0.0060 / 0.0007 / 0.0056 / 0.0053 / 0.0059, i.e. between a third and a seventh of a
-6 % push — and `S08` on sound: the card asks for a hole of at most −12 dBFS before the
-ignition and the delivered mix sits at **−3.47 dBFS**, which is not a hole at all.
+`craft/engine_trace.py` gets those numbers without Blender. The engine's animation is plain
+Python assigning numbers and calling `keyframe_insert`, so the tracer hands it stand-in
+objects that record what they are told and runs the **unmodified source** — the functions
+are extracted with `ast` and compiled from the file, never copied. `animate_section` lives
+in the Act II kit, so it is pulled from there too; `--also` names it explicitly.
 
-The 27 skips are the scene-state probes (emission curve, tank fill, valve rotation, subject
-coverage): the delivered frames were rendered before any trace existed, so those claims
-were *never measured*. The film's most important promises — the ignition, the drain, the
-valve — are in that skip list. That is the real finding, and it is why the next build item
-is the trace, not another pass of look-dev.
+```
+.venv/bin/python3 scripts/trace_engine.py --film films/wet-leaf.json \
+    --engine projects/bombardier-beetle/wetleaf_engine.py \
+    --also projects/bombardier-beetle/blender_bombardier_act2.py \
+    --out films/cards/wet-leaf/trace.json
+```
+
+1776 frames sampled, **20 of 23 shots traced**. The three untraced ones are `S18`, `S19`,
+`S23` — card and blueprint screens that animate nothing in the scene because they are
+compositing. They are reported as untraced rather than filled in.
+
+What the trace found, against what the cards promised:
+
+| shot | card promised | engine actually did | verdict |
+|---|---|---|---|
+| S02 abdomen | rises −34° | reaches −34°, settles to −29° | pass (excursion) |
+| S05 tanks | tank A **drains** 0.92 → 0.35 | `0.62 → 0.92`, both tanks, same curve | **fail — it fills** |
+| S06 valve | opens to 1.0 of a quarter turn | 1.0 after t = 0.35 | pass |
+| S07 mix | chamber glows to 6.0 | `1.5 + sin` → peak **2.5** | **fail** |
+| S08 ignition | 0.6 → 16.0 | 0.6 → **16.6** by frame 668 | pass |
+| S09 slam | 0.94 | 0.944 | pass |
+| S10 jet | trains to 1.0 | oscillates 0.45–0.70, never extends | **fail** |
+| S11 explode | chamber steps 1.71 m | +1.71 m on x | pass |
+| S21 walk-out | 3.2 m of travel | 3.2 m | pass |
+
+## 7. Result on the delivered film
+
+70 probes on 23 cards: **43 pass, 10 fail, 17 skip** (verified 75.7 %).
+
+Failing shots: `S03 S04 S09 S20 S21 S22` on the motion floor (endpoint 0.0007–0.0060, i.e.
+a seventh of a 6 % push, and `S09`/`S22` also fail the gap ratio — the change does not grow
+with time, so it is grain); `S05` because the tank fills when the shot needs it to drain;
+`S07` because the mix peaks at 2.5 where the shot needs 4; `S10` because the jet pulses
+between 0.45 and 0.70 and never becomes a train; `S08` because the promised silence
+measures **−3.47 dBFS** instead of at most −12.
+
+The 17 remaining skips are `subject_coverage` and two probe types with no measurement in
+this pass. Coverage needs a camera projection of the subject's bounding box, which needs the
+scene, not the file — `scripts/probe_pass.py` will not guess it.
+
+`scripts/selftest.py`: **21/21 checks**, each asserting both directions — a card with
+`from == to` is rejected, a push passes while grain does not, a rising channel passes while
+a flat one fails, a trace-less state probe skips instead of passing.
