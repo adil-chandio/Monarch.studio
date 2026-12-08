@@ -29,6 +29,7 @@ from monarch_blender_v16.eargasm_sfx_engine import (  # noqa: E402
     SR, add_clip, bpf_sos, hpf_sos, lpf_sos, pan_stereo, synth_asmr_heartbeat,
     synth_macro_dive_whoosh, synth_matchcut_shimmer, synth_chitin_gear_click,
     synth_tarsal_landing, synth_asmr_dewdrop, synth_resilin_tension_riser,
+    synth_asmr_silk_molt_peel,
     synth_400g_ballistic_launch, synth_binaural_spoke_doppler,
     master_v17_soundtrack,
 )
@@ -39,20 +40,24 @@ VO = HERE / "build" / "vo"
 OUT = HERE / "build" / "short_bomb_mix.wav"
 
 # frames of the cut -> seconds (24 fps)
-CUTS = [0.0, 4.5, 12.0, 20.5, 25.5, 32.5, 36.5, 41.0, 45.0]
+CUTS = [0.00, 2.29, 4.58, 7.38, 9.96, 12.17, 14.96, 17.17, 19.38, 21.38,
+        22.96, 24.54, 26.33, 28.92, 31.50, 33.92, 36.33, 39.33, 42.33, 45.00]
+# 19 beats, 18 cuts: the cut is the loudest event in the film, so every one of
+# them gets a whoosh that peaks on the frame and a sub under it
 
 # line : (file, anchor_sec, text). The anchor is where the line WANTS to start -
 # the cut or the event it belongs to. Placement is then forced forward if the
 # previous line is still speaking, so nothing overlaps and nothing is padded.
 VO_ANCHORS = [
-    ("L1", 0.28, "POV: you just swallowed a beetle."),
-    ("L2", 3.05, "Bad idea. Really bad idea."),
-    ("L3", 4.90, "Not a normal beetle. A bombardier. And inside your stomach, it is armed."),
-    ("L4", 12.20, "Two tanks. Peroxide and hydroquinone. A chamber lined with enzymes. One valve."),
-    ("L5", 19.60, "It fires. A boiling explosion, five hundred times a second. Inside your body."),
-    ("L6", 25.95, "Your stomach turns inside out, and launches it back into the world. Alive."),
-    ("L7", 33.10, "Forty three percent of the time. One survived five hundred and sixty two days."),
-    ("L8", 40.55, "Full story this week. Subscribe."),
+    ("L1", 0.22, "POV: you just swallowed a beetle."),
+    ("L2", 2.42, "Bad idea. Really bad idea."),
+    ("L3", 4.66, "Not a normal beetle. A bombardier. And inside your stomach, it is armed."),
+    ("L4", 12.28, "Two tanks. Peroxide and hydroquinone. A chamber lined with enzymes. One valve."),
+    ("L5", 20.05, "It fires. A boiling explosion, five hundred times a second. Inside your body."),
+    ("L6", 26.44, "Your stomach turns inside out, and launches it back into the world. Alive."),
+    ("L7", 33.20, "Forty three percent of the time. One survived five hundred and sixty two days."),
+    ("L8", 39.46, "Full story this week."),
+    ("L9", 42.30, "Subscribe. Rate your survival chances, one to ten."),
 ]
 MIN_GAP = 0.10
 SIDE_GAIN = 2.35
@@ -229,116 +234,142 @@ def ambience(rng):
 
 
 def build_sfx(rng):
+    """Every beat gets its own events; nothing here is a bed with a whoosh on top."""
     bus = np.zeros((N, 2))
 
     def put(clip, at, gain=1.0):
         add_clip(bus, clip, at, gain)
 
-    # --- S01 the swallow (0.0-4.5)
-    put(gulp(rng), 0.02, 1.15)
-    put(synth_macro_dive_whoosh(rng, dur=1.4, pan_dir=1.0), 0.18, 0.75)
-    put(sub_drop(90, 38, 1.6), 0.05, 0.55)
-    for k, at in enumerate((0.95, 1.65, 2.35, 3.05, 3.75)):
-        put(synth_macro_dive_whoosh(rng, dur=0.55, pan_dir=-1.0 if k % 2 else 1.0),
-            at, 0.34 + 0.05 * k)
-    put(pan_stereo(noise(rng, 0.25, lo=200, hi=1800) * env(int(0.25 * SR), 0.002, 0.09), 0.0),
-        1.92, 0.22)
+    # --- B01/B02 the swallow and the dive (0.00-4.58)
+    put(gulp(rng), 0.02, 1.20)
+    put(sub_drop(92, 36, 1.8), 0.04, 0.60)
+    put(synth_macro_dive_whoosh(rng, dur=1.5, pan_dir=1.0), 0.16, 0.80)
+    for k, at in enumerate((0.62, 1.28, 1.94, 2.42, 3.10, 3.72, 4.22)):
+        put(synth_macro_dive_whoosh(rng, dur=0.5, pan_dir=-1.0 if k % 2 else 1.0),
+            at, 0.34 + 0.04 * k)
+    put(pan_stereo(noise(rng, 0.28, lo=180, hi=1900) * env(int(0.28 * SR), 0.002, 0.10), 0.0), 1.55, 0.24)
+    put(gurgle(rng, 1.1), 3.30, 0.28)
 
-    # --- S02 inside (4.5-12.0): heartbeat is the clock of the shot
-    put(synth_macro_dive_whoosh(rng, dur=0.7, pan_dir=1.0), 4.42, 0.55)
-    put(synth_matchcut_shimmer(rng, dur=0.9), 4.52, 0.32)
-    for k in range(7):
-        at = 5.30 + k * 0.86
-        if at > 11.9:
-            break
-        put(synth_asmr_heartbeat(gain_scale=1.0), at, 0.52 - 0.03 * k)
-    # the drop and the landing, frame-exact with the animation (drops at 4.5-6.2)
-    put(pan_stereo(noise(rng, 1.7, lo=60, hi=520) * np.linspace(0.03, 0.9, int(1.7 * SR)), 0.0),
-        4.55, 0.30)
-    put(synth_tarsal_landing(rng, pan=0.10), 6.15, 0.85)
-    put(sub_drop(72, 34, 0.55), 6.15, 0.55)
-    put(synth_asmr_dewdrop(rng, base_hz=430.0, pan=-0.2), 4.96, 0.34)
-    put(sub_drop(74.0, 40.0, 0.30), 5.22, 0.40)
-    for at in (7.4, 9.3, 10.6):
-        put(gurgle(rng, 1.2), at, 0.30)
+    # --- B03 the drop and the landing (4.58-7.38)
+    put(pan_stereo(noise(rng, 1.8, lo=55, hi=560) * np.linspace(0.03, 0.95, int(1.8 * SR)), 0.0), 4.62, 0.34)
+    put(synth_tarsal_landing(rng, pan=0.10), 6.22, 0.90)
+    put(sub_drop(74, 32, 0.60), 6.22, 0.60)
+    put(gurgle(rng, 0.9), 5.10, 0.26)
 
-    # --- S03 armed (12.0-20.5): the machine is audible, part by part
-    put(synth_matchcut_shimmer(rng, dur=1.0), 12.02, 0.40)
-    put(synth_400g_ballistic_launch(rng, intensity=0.5, pan=-0.1), 12.10, 0.32)
-    for k, at in enumerate((12.9, 13.35, 13.8, 14.25)):
-        put(synth_asmr_dewdrop(rng, base_hz=320 + 40 * k, pan=-0.4 + 0.2 * k), at, 0.30)
-    put(scan_sweep(1.2), 15.30, 0.40)
-    put(synth_chitin_gear_click(rng, freq_base=240.0), 16.05, 0.55)
-    put(synth_chitin_gear_click(rng, freq_base=200.0), 16.62, 0.50)
-    put(sweep_rise(rng, dur=2.4, f0=160, f1=1800), 17.9, 0.42)
-    put(synth_resilin_tension_riser(dur=1.9), 18.45, 0.55)
-    for at in (19.1, 19.55, 19.95):
-        put(synth_chitin_gear_click(rng, freq_base=300.0), at, 0.42)
+    # --- B04 the animal under the lens (7.38-9.96): heartbeat is the clock
+    for k in range(4):
+        put(synth_asmr_heartbeat(gain_scale=1.0), 7.55 + k * 0.62, 0.54)
+    for k, at in enumerate((7.70, 8.15, 8.62, 9.05, 9.48)):
+        put(synth_chitin_gear_click(rng, freq_base=float(rng.uniform(360, 780)),
+                                    pan=float(rng.uniform(-0.4, 0.4))), at, 0.30)
+    put(gurgle(rng, 1.2), 8.80, 0.30)
 
-    # --- S04 fire (20.5-25.5): silence, then three hits
-    put(synth_macro_dive_whoosh(rng, dur=0.5, pan_dir=-1.0), 20.05, 0.40)
-    # the rule from the doc: 0.3 s of silence before the pop
-    for at, gain, punch in ((20.86, 1.55, 1.15), (21.62, 1.10, 0.95), (22.40, 0.95, 0.85)):
-        put(muffled_pop(rng, 0.6, 900.0, punch), at, gain)
-        put(sub_drop(88, 30, 0.8), at, 0.85)
-    put(synth_matchcut_shimmer(rng, dur=1.4), 20.88, 0.45)
-    put(gurgle(rng, 1.8), 23.15, 0.34)
-    put(sweep_rise(rng, dur=2.0, f0=120, f1=2400), 23.4, 0.38)
+    # --- B05 it stands up (9.96-12.17)
+    put(synth_asmr_heartbeat(gain_scale=1.0), 10.05, 0.50)
+    put(synth_asmr_silk_molt_peel(rng, dur=1.1), 10.30, 0.34)
+    for at in (10.90, 11.35, 11.80):
+        put(synth_chitin_gear_click(rng, freq_base=280.0, pan=0.25), at, 0.42)
+    put(synth_asmr_heartbeat(gain_scale=1.0), 11.70, 0.46)
 
-    # --- S05 everted (25.5-32.5)
-    put(synth_binaural_spoke_doppler(rng, dur=2.4), 25.55, 0.55)
-    put(gurgle(rng, 2.6), 25.7, 0.42)
-    put(synth_resilin_tension_riser(dur=4.4), 26.6, 0.70)
-    put(sweep_rise(rng, dur=4.6, f0=90, f1=3000), 27.2, 0.46)
-    # the release: out of the mouth
-    put(synth_macro_dive_whoosh(rng, dur=1.5, pan_dir=1.0), 31.25, 1.05)
-    put(synth_400g_ballistic_launch(rng, intensity=1.0, pan=0.20), 31.35, 0.72)
-    put(sub_drop(70, 28, 1.4), 31.38, 0.80)
+    # --- B06 the machine comes apart (12.17-14.96)
+    for k, at in enumerate((12.24, 12.62, 12.98, 13.36, 13.74, 14.12)):
+        put(synth_chitin_gear_click(rng, freq_base=float(180 + 26 * k), pan=-0.4 + 0.16 * k), at, 0.50)
+    put(synth_matchcut_shimmer(rng, dur=1.2), 12.20, 0.40)
+    put(sweep_rise(rng, dur=1.6, f0=180, f1=1400), 13.20, 0.30)
+    put(synth_resilin_tension_riser(dur=1.3), 13.62, 0.42)
 
-    # --- S06 alive (32.5-36.5): relief, and one wet step
-    put(chord(2.4, 110.0), 32.55, 0.62)
-    put(synth_matchcut_shimmer(rng, dur=1.6), 32.60, 0.42)
-    for k, at in enumerate((33.55, 34.35, 35.15)):
-        put(synth_tarsal_landing(rng, pan=-0.3 + 0.3 * k), at, 0.40)
-    put(synth_asmr_dewdrop(rng, base_hz=520.0, pan=0.35), 35.6, 0.30)
+    # --- B07 the tank fills (14.96-17.17)
+    for k, at in enumerate((15.10, 15.34, 15.58, 15.84, 16.10, 16.38, 16.66, 16.94)):
+        put(synth_asmr_dewdrop(rng, base_hz=float(300 + 44 * k), pan=-0.45 + 0.11 * k), at, 0.34)
+    put(sweep_rise(rng, dur=1.9, f0=140, f1=900), 15.10, 0.24)
 
-    # --- S07/S08 the numbers (36.5-45.0)
-    for at, gain, freq in ((36.52, 1.0, 46.0), (41.02, 1.2, 40.0)):
-        put(sub_drop(freq * 1.6, freq, 1.1), at, gain)
-        put(synth_chitin_gear_click(rng, freq_base=180.0), at, 0.55)
-        put(synth_matchcut_shimmer(rng, dur=1.2), at, 0.40)
-    put(chord(2.4, 82.0), 41.05, 0.40)
-    put(sub_drop(60, 26, 1.6), 44.30, 0.50)
-    put(synth_matchcut_shimmer(rng, dur=1.6), 44.32, 0.34)
+    # --- B08 the valve cracks (17.17-19.38)
+    put(synth_chitin_gear_click(rng, freq_base=210.0), 17.22, 0.80)
+    put(sub_drop(86, 44, 0.34), 17.22, 0.55)
+    put(synth_chitin_gear_click(rng, freq_base=260.0), 17.86, 0.55)
+    put(scan_sweep(1.0), 18.30, 0.40)
+    put(synth_resilin_tension_riser(dur=1.2), 18.02, 0.50)
 
-    # --- detail layer. Measured, not guessed: these are the seconds whose onset
-    # count came back lowest on the first pass (compare_craft counts 0.5 s windows).
-    weak = [1.0, 4.0, 6.0, 9.0, 11.0, 15.0, 18.0, 24.0, 34.0, 37.0, 39.0, 43.0, 44.0]
-    for sec in weak:
-        for k in range(3):
-            at = sec + 0.16 + k * 0.29 + float(rng.uniform(-0.05, 0.05))
-            kind = (k + int(sec)) % 4
-            if kind == 0:
-                put(synth_chitin_gear_click(rng, freq_base=float(rng.uniform(420, 900)),
-                                            pan=float(rng.uniform(-0.45, 0.45))), at, 0.30)
-            elif kind == 1:
-                put(synth_asmr_dewdrop(rng, base_hz=float(rng.uniform(360, 780)),
-                                       pan=float(rng.uniform(-0.5, 0.5))), at, 0.26)
-            elif kind == 2:
-                put(sub_drop(float(rng.uniform(88, 120)), 52.0, 0.22), at, 0.34)
-            else:
-                put(gurgle(rng, 0.42), at, 0.22)
+    # --- B09 the chamber mixes (19.38-21.38)
+    put(synth_binaural_spoke_doppler(rng, dur=1.5), 19.44, 0.50)
+    put(gurgle(rng, 1.6), 19.60, 0.44)
+    put(sweep_rise(rng, dur=1.7, f0=120, f1=2600), 19.62, 0.42)
 
-    # every cut gets a whoosh that peaks ON the frame, like the 38 s cut: a cut
-    # the ear cannot hear is a cut the eye has to explain
+    # --- B10/B11/B12 the three pulses - 0.30 s of silence, then the hit
+    for k, (at, gain, punch) in enumerate(((21.40, 1.60, 1.20),
+                                           (22.98, 1.15, 0.98),
+                                           (24.56, 1.00, 0.88))):
+        put(muffled_pop(rng, 0.62, 900.0, punch), at, gain)
+        put(sub_drop(90, 30, 0.85), at, 0.90)
+        put(synth_matchcut_shimmer(rng, dur=1.1), at, 0.40 - 0.06 * k)
+        if k < 2:
+            put(gurgle(rng, 1.0), at + 0.55, 0.26)
+
+    # --- B13 the cavity collapses (26.33-28.92)
+    put(synth_binaural_spoke_doppler(rng, dur=1.8), 26.36, 0.55)
+    put(gurgle(rng, 2.2), 26.45, 0.46)
+    put(synth_resilin_tension_riser(dur=2.2), 26.55, 0.70)
+    put(sweep_rise(rng, dur=2.4, f0=90, f1=2800), 26.60, 0.44)
+
+    # --- B14 fired out (28.92-31.50)
+    put(synth_macro_dive_whoosh(rng, dur=1.6, pan_dir=1.0), 28.95, 1.05)
+    put(synth_400g_ballistic_launch(rng, intensity=1.0, pan=0.20), 29.02, 0.78)
+    put(sub_drop(70, 26, 1.5), 29.04, 0.85)
+    put(gurgle(rng, 1.4), 30.10, 0.30)
+
+    # --- B15/B16 wet landing, then the walk (31.50-36.33)
+    put(synth_tarsal_landing(rng, pan=-0.15), 31.56, 0.95)
+    put(sub_drop(78, 34, 0.55), 31.56, 0.60)
+    put(chord(2.2, 110.0), 31.60, 0.52)
+    put(synth_matchcut_shimmer(rng, dur=1.4), 31.62, 0.40)
+    for k, at in enumerate((32.40, 32.95, 33.50, 34.10, 34.70, 35.30, 35.85)):
+        put(synth_tarsal_landing(rng, pan=-0.35 + 0.12 * k), at, 0.34)
+    put(synth_asmr_dewdrop(rng, base_hz=520.0, pan=0.35), 35.10, 0.28)
+
+    # --- B17/B18/B19 the two numbers and the button (36.33-45.00)
+    for at, gain, freq in ((36.36, 1.00, 46.0), (39.36, 1.25, 40.0)):
+        put(sub_drop(freq * 1.7, freq, 1.2), at, gain)
+        put(synth_chitin_gear_click(rng, freq_base=180.0), at, 0.62)
+        put(synth_matchcut_shimmer(rng, dur=1.3), at, 0.42)
+    put(chord(2.2, 82.0), 39.40, 0.36)
+    put(sub_drop(58, 24, 1.8), 42.35, 0.55)
+    put(synth_matchcut_shimmer(rng, dur=1.8), 42.38, 0.36)
+    put(chord(2.0, 110.0), 42.40, 0.34)
+
+    # --- the cut layer: 18 cuts, whoosh peaking on the frame, sub underneath
     for k, c in enumerate(CUTS[1:-1]):
-        put(synth_macro_dive_whoosh(rng, dur=0.42, pan_dir=1.0 if k % 2 else -1.0), c - 0.02, 0.55)
-        # and a sub exactly on the frame: a cut with no onset under it is a cut
-        # the ear has to discover
-        put(sub_drop(96.0, 44.0, 0.55), c, 0.60)
+        put(synth_macro_dive_whoosh(rng, dur=0.44, pan_dir=1.0 if k % 2 else -1.0), c - 0.02, 0.58)
+        put(sub_drop(96.0, 44.0, 0.50), c, 0.62)
+
+    # --- detail layer, placed by measurement: these are the seconds the onset
+    # detector found empty on this cut. Two events per weak second, quiet enough
+    # to sit under the read and sharp enough to be heard on a phone.
+    weak = [6, 11, 21, 23, 25, 35, 36, 38, 41, 2, 5, 21, 2, 5]
+    for sec in weak:
+        for k, off in enumerate((0.18, 0.62, 0.44)):
+            at = sec + off + float(rng.uniform(-0.04, 0.04))
+            if (k + sec) % 3 == 0:
+                put(synth_chitin_gear_click(rng, freq_base=float(rng.uniform(460, 880)),
+                                            pan=float(rng.uniform(-0.4, 0.4))), at, 0.42)
+            elif (k + sec) % 3 == 1:
+                put(synth_asmr_dewdrop(rng, base_hz=float(rng.uniform(380, 760)),
+                                       pan=float(rng.uniform(-0.45, 0.45))), at, 0.36)
+            else:
+                put(sub_drop(float(rng.uniform(90, 120)), 52.0, 0.26), at, 0.46)
+
+    # --- surface texture: the mix measured 3.2 % in 800-2k and 1.5 % in 2-5k,
+    # which is why it read as a low rumble with words on it. Sharp ticks, 1-3 kHz,
+    # panned, every ~0.45 s, following the shot they belong to.
+    for k in range(112):
+        at = 0.30 + k * 0.400 + float(rng.uniform(-0.09, 0.09))
+        if at > 44.5:
+            break
+        put(synth_chitin_gear_click(rng, freq_base=float(rng.uniform(900, 2400)),
+                                    pan=float(np.sin(k * 1.7) * 0.55)), at, 0.46)
+        put(synth_asmr_dewdrop(rng, base_hz=float(rng.uniform(600, 1100)),
+                               pan=float(-np.sin(k * 1.3) * 0.5)), at + 0.22, 0.30)
+
     bus *= SFX_GAIN
-    # the delivery measured 0.114 side/mid at first: a stereo file that is mono
-    # in practice. Side gets its own gain before the master bus.
     mid = bus.mean(axis=1, keepdims=True)
     side = (bus - mid) * SIDE_GAIN
     out = np.empty_like(bus)
@@ -348,11 +379,7 @@ def build_sfx(rng):
 
 
 def tempo_stretch(m, factor):
-    """Pitch-preserving time compression, used only if the read runs long.
-
-    A 45 s film has no room for a 49 s read, and cutting words to fit would cost
-    the story. `atempo` is WSOLA: the consonants stay where they were.
-    """
+    """Pitch-preserving time compression, used only if the read runs long."""
     if abs(factor - 1.0) < 0.01:
         return m
     import subprocess, tempfile, os
@@ -370,6 +397,18 @@ def tempo_stretch(m, factor):
             from scipy.signal import resample_poly
             y = resample_poly(y, SR, sr)
         return y
+
+
+def trim_silence(m, thresh=0.004, pad=0.02):
+    """TTS pads both ends. Left in, that padding is the silence the brief bans."""
+    win = int(0.010 * SR)
+    e = np.sqrt(np.convolve(m * m, np.ones(win) / win, mode="same"))
+    idx = np.flatnonzero(e > thresh)
+    if not len(idx):
+        return m
+    a = max(0, idx[0] - int(pad * SR))
+    b = min(len(m), idx[-1] + int(pad * SR))
+    return m[a:b]
 
 
 def build_vo():

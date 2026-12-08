@@ -42,26 +42,31 @@ MIX = HERE / "build" / "short_bomb_mix.wav"
 VIGNETTE = build_vignette(W, H, strength=0.20)   # kept for reference; film_finish grades
 
 # hard cuts of the picture, in seconds - the exposure punches land here
-CUTS = [4.5, 12.0, 20.5, 25.5, 32.5, 36.5, 41.0]
+CUTS = [2.29, 4.58, 7.38, 9.96, 12.17, 14.96, 17.17, 19.38, 21.38, 22.96,
+        24.54, 26.33, 28.92, 31.50, 33.92, 36.33, 39.33, 42.33]
 
 # the cards are NOT the script: 2-3 words, mute-proof, each one a claim
 CAPTIONS = [
-    (0.30, 2.45, "SWALLOWED A BEETLE"),
-    (2.55, 4.40, "BAD IDEA"),
-    (4.85, 8.10, "IT IS ARMED"),
-    (8.30, 11.90, "INSIDE YOU"),
-    (12.55, 15.40, "TWO TANKS"),
-    (15.55, 17.45, "ONE VALVE"),
-    (17.60, 20.30, "500 TIMES A SECOND"),
-    (20.86, 22.30, "IT FIRED"),
-    (22.45, 25.35, "INSIDE YOUR BODY"),
-    (25.90, 28.60, "INSIDE OUT"),
-    (28.75, 31.30, "LAUNCHED"),
-    (32.60, 36.35, "COVERED IN SLIME"),
+    (0.24, 2.24, "SWALLOWED A BEETLE"),
+    (2.38, 4.48, "BAD IDEA"),
+    (4.72, 7.28, "IT IS ARMED"),
+    (7.46, 9.90, "INSIDE YOU"),
+    (10.04, 12.10, "NO WAY OUT"),
+    (12.30, 14.88, "TWO TANKS"),
+    (15.04, 17.10, "ONE VALVE"),
+    (17.26, 19.30, "IT OPENS"),
+    (19.46, 21.28, "500 TIMES A SECOND"),
+    (21.44, 22.90, "IT FIRED"),
+    (23.02, 24.48, "INSIDE YOU"),
+    (24.62, 26.22, "STILL FIRING"),
+    (26.42, 28.84, "INSIDE OUT"),
+    (29.02, 31.44, "LAUNCHED"),
+    (31.62, 33.84, "COVERED IN SLIME"),
+    (34.02, 36.24, "WALKS AWAY"),
 ]
 # the two number plates carry their own words in 3D; captioning them again
 # double-prints the type, which is exactly what the contact sheet showed.
-CTA = [(42.40, 44.60, "SUBSCRIBE")]
+CTA = [(42.50, 44.62, "SUBSCRIBE")]
 
 
 def caption_cards(entries=None, tag="c"):
@@ -110,7 +115,7 @@ def plate(idx: int) -> Image.Image:
     return im.resize((W, H), Image.LANCZOS)
 
 
-WHIP = (638, 660)      # the evert passes through the wall: smear, never black
+WHIP = (638, 647)      # one plate (f642) renders black inside the collapse: smear it
 
 
 def whip_plate(idx: int) -> Image.Image:

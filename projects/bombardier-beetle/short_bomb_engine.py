@@ -51,46 +51,139 @@ TOTAL_F = 1080
 
 # --------------------------------------------------------------------- the cut
 PLAN = {
-    "S01": dict(set="throat", start=0, end=107, lens=(30.0, 16.0), fstop=2.4,
-                cam=dict(r=(30.0, 2.6), az=(92.0, 97.0), el=(11.0, 3.0),
-                         roll=(0.0, 78.0), ease="in"),
-                target=(0.0, -4.4, 0.6), action="dive", optics=(0.60, 0.72),
-                shake=0.0040, res="405x720", blur=True),
-    "S02": dict(set="gut", start=108, end=287, lens=(42.0, 50.0), fstop=2.6,
-                cam=dict(r=(20.0, 15.0), az=(40.0, 78.0), el=(9.0, 15.0),
-                         roll=(0.0, -4.0), ease="out"),
-                target=(0.0, 0.0, -1.4), action="land", optics=(0.40, 0.90),
-                shake=0.0022, res="405x720"),
-    "S03": dict(set="cutaway", start=288, end=491, lens=(48.0, 44.0), fstop=5.0,
-                cam=dict(r=(20.0, 15.0), az=(8.0, 18.0), el=(8.0, 4.0),
-                         roll=(0.0, 2.0), ease="out"),
-                target=(0.0, -1.4, 2.90), action="explode", optics=(0.30, 1.0),
-                shake=0.0016),
-    "S04": dict(set="jet", start=492, end=611, lens=(52.0, 66.0), fstop=2.8,
-                cam=dict(r=(16.0, 12.6), az=(152.0, 163.0), el=(6.0, 3.5),
-                         roll=(0.0, 4.0), ease="out"),
-                target=(0.0, -2.0, 2.62), action="pulses", optics=(0.70, 0.66),
-                shake=0.0035),
-    "S05": dict(set="gut", start=612, end=779, lens=(30.0, 40.0), fstop=2.6,
-                cam=dict(r=(9.5, 23.0), az=(-38.0, 26.0), el=(3.0, 15.0),
-                         roll=(0.0, 168.0), ease="out"),
-                target=(0.0, 0.0, -1.4), action="evert", optics=(0.48, 0.84),
-                shake=0.0075, res="405x720", blur=True),
-    "S06": dict(set="leaf", start=780, end=875, lens=(50.0, 58.0), fstop=3.2,
-                cam=dict(r=(24.0, 18.0), az=(40.0, 58.0), el=(12.0, 8.0),
-                         roll=(0.0, -2.0), ease="out"),
-                target=(0.4, 0.0, 0.5), action="walk", optics=(0.32, 0.98),
-                shake=0.0020, res="405x720"),
-    "S07": dict(set="card", start=876, end=983, lens=(54.0, 60.0), fstop=8.0,
-                cam=dict(r=(15.4, 11.4), az=(90.0, 93.0), el=(1.0, 2.5),
-                         roll=(0.0, 0.6), ease="out"),
-                target=(0.0, 0.55, 2.60), action="card", optics=(0.24, 1.1),
-                shake=0.0009, card="short_43"),
-    "S08": dict(set="card", start=984, end=1079, lens=(52.0, 56.0), fstop=8.0,
-                cam=dict(r=(15.0, 10.8), az=(90.0, 94.0), el=(1.0, 2.0),
-                         roll=(0.0, -0.8), ease="out"),
-                target=(0.0, 0.55, 2.45), action="card", optics=(0.24, 1.1),
-                shake=0.0009, card="short_562"),
+    "B01": dict(set="throat", start=0, end=54, lens=(30.0, 17.0),
+                  fstop=2.4, res="486x864",
+                  cam=dict(r=(30.0, 3.2), az=(92.0, 97.0),
+                           el=(11.0, 3.0), roll=(0.0, 80.0),
+                           ease="in"),
+                  target=(0.0, -4.4, 0.6), action="dive",
+                  optics=(0.34, 0.94), shake=0.0026, blur=True),
+    "B02": dict(set="throat", start=55, end=109, lens=(22.0, 26.0),
+                  fstop=2.2, res="486x864",
+                  cam=dict(r=(9.5, 5.0), az=(84.0, 66.0),
+                           el=(2.0, 10.0), roll=(0.0, -14.0),
+                           ease="out"),
+                  target=(0.0, -6.0, 0.4), action="dive",
+                  optics=(0.34, 0.94), shake=0.0026, blur=True),
+    "B03": dict(set="gut", start=110, end=176, lens=(42.0, 48.0),
+                  fstop=2.4, res="486x864",
+                  cam=dict(r=(20.0, 15.0), az=(40.0, 78.0),
+                           el=(9.0, 15.0), roll=(0.0, -4.0),
+                           ease="out"),
+                  target=(0.0, 0.0, -1.4), action="land",
+                  optics=(0.34, 0.94), shake=0.0026),
+    "B04": dict(set="gut", start=177, end=238, lens=(72.0, 80.0),
+                  fstop=1.8, res="486x864",
+                  cam=dict(r=(11.0, 8.6), az=(18.0, 52.0),
+                           el=(14.0, 6.0), roll=(0.0, 3.0),
+                           ease="out"),
+                  target=(0.0, 0.0, -1.5), action="macro",
+                  optics=(0.34, 0.94), shake=0.0026),
+    "B05": dict(set="gut", start=239, end=291, lens=(40.0, 44.0),
+                  fstop=2.6, res="486x864",
+                  cam=dict(r=(17.0, 22.0), az=(92.0, 120.0),
+                           el=(6.0, 13.0), roll=(0.0, -3.0),
+                           ease="out"),
+                  target=(0.0, 0.0, -1.4), action="stand",
+                  optics=(0.34, 0.94), shake=0.0026),
+    "B06": dict(set="cutaway", start=292, end=358, lens=(44.0, 40.0),
+                  fstop=5.0, res="486x864",
+                  cam=dict(r=(26.0, 20.0), az=(18.0, 34.0),
+                           el=(16.0, 8.0), roll=(0.0, 2.0),
+                           ease="out"),
+                  target=(0.0, -1.3, 2.9), action="explode",
+                  optics=(0.34, 0.94), shake=0.0026),
+    "B07": dict(set="cutaway", start=359, end=411, lens=(52.0, 58.0),
+                  fstop=3.2, res="486x864",
+                  cam=dict(r=(20.0, 14.0), az=(36.0, 20.0),
+                           el=(10.0, 6.0), roll=(0.0, -1.5),
+                           ease="out"),
+                  target=(-1.6, -1.0, 2.7), action="tankfill",
+                  optics=(0.34, 0.94), shake=0.0026),
+    "B08": dict(set="cutaway", start=412, end=464, lens=(58.0, 66.0),
+                  fstop=2.6, res="486x864",
+                  cam=dict(r=(16.0, 11.0), az=(10.0, 28.0),
+                           el=(8.0, 4.0), roll=(0.0, 1.5),
+                           ease="out"),
+                  target=(-0.2, -1.0, 2.6), action="valvecrack",
+                  optics=(0.34, 0.94), shake=0.0026),
+    "B09": dict(set="cutaway", start=465, end=512, lens=(64.0, 70.0),
+                  fstop=2.4, res="486x864",
+                  cam=dict(r=(13.0, 9.5), az=(24.0, 44.0),
+                           el=(8.0, 5.0), roll=(0.0, 0.8),
+                           ease="out"),
+                  target=(1.6, -1.2, 2.6), action="mix",
+                  optics=(0.34, 0.94), shake=0.0026),
+    "B10": dict(set="jet", start=513, end=550, lens=(56.0, 64.0),
+                  fstop=2.6, res="486x864",
+                  cam=dict(r=(17.0, 12.5), az=(150.0, 160.0),
+                           el=(8.0, 4.0), roll=(0.0, 3.0),
+                           ease="out"),
+                  target=(0.0, -2.0, 2.6), action="pulse",
+                  optics=(0.34, 0.94), shake=0.0026),
+    "B11": dict(set="jet", start=551, end=588, lens=(58.0, 66.0),
+                  fstop=2.2, res="486x864",
+                  cam=dict(r=(16.5, 11.0), az=(166.0, 152.0),
+                           el=(6.0, 10.0), roll=(0.0, -4.0),
+                           ease="out"),
+                  target=(0.0, -2.2, 2.6), action="pulse",
+                  optics=(0.34, 0.94), shake=0.0026),
+    "B12": dict(set="jet", start=589, end=631, lens=(70.0, 80.0),
+                  fstop=2.0, res="486x864",
+                  cam=dict(r=(14.0, 10.0), az=(146.0, 172.0),
+                           el=(9.0, 3.0), roll=(0.0, 6.0),
+                           ease="out"),
+                  target=(0.0, -2.4, 2.6), action="pulse",
+                  optics=(0.34, 0.94), shake=0.0026, blur=True),
+    "B13": dict(set="gut", start=632, end=693, lens=(34.0, 42.0),
+                  fstop=2.4, res="486x864",
+                  cam=dict(r=(10.0, 20.0), az=(-40.0, 10.0),
+                           el=(3.0, 12.0), roll=(0.0, 120.0),
+                           ease="out"),
+                  target=(0.0, 0.0, -1.4), action="collapse",
+                  optics=(0.34, 0.94), shake=0.0026, blur=True),
+    "B14": dict(set="gut", start=694, end=755, lens=(28.0, 38.0),
+                  fstop=2.2, res="486x864",
+                  cam=dict(r=(9.0, 26.0), az=(-10.0, 40.0),
+                           el=(4.0, 16.0), roll=(120.0, 196.0),
+                           ease="out"),
+                  target=(0.0, 0.0, -1.4), action="eject",
+                  optics=(0.34, 0.94), shake=0.0026, blur=True),
+    "B15": dict(set="leaf", start=756, end=813, lens=(58.0, 66.0),
+                  fstop=2.8, res="486x864",
+                  cam=dict(r=(22.0, 15.0), az=(34.0, 52.0),
+                           el=(12.0, 7.0), roll=(0.0, -2.0),
+                           ease="out"),
+                  target=(0.3, 0.0, 0.5), action="wetland",
+                  optics=(0.34, 0.94), shake=0.0026),
+    "B16": dict(set="leaf", start=814, end=871, lens=(70.0, 80.0),
+                  fstop=2.6, res="486x864",
+                  cam=dict(r=(18.0, 12.0), az=(44.0, 66.0),
+                           el=(10.0, 6.0), roll=(0.0, -3.0),
+                           ease="out"),
+                  target=(0.9, 0.0, 0.5), action="walkout",
+                  optics=(0.34, 0.94), shake=0.0026),
+    "B17": dict(set="card", start=872, end=943, lens=(54.0, 62.0),
+                  fstop=8.0, res="486x864",
+                  cam=dict(r=(16.0, 11.4), az=(90.0, 93.0),
+                           el=(1.0, 2.5), roll=(0.0, 0.6),
+                           ease="out"),
+                  target=(0.0, 0.6, 2.6), action="card",
+                  optics=(0.34, 0.94), shake=0.0026, card="short_43"),
+    "B18": dict(set="card", start=944, end=1015, lens=(52.0, 58.0),
+                  fstop=8.0, res="486x864",
+                  cam=dict(r=(15.0, 10.8), az=(90.0, 94.0),
+                           el=(1.0, 2.0), roll=(0.0, -0.8),
+                           ease="out"),
+                  target=(0.0, 0.6, 2.5), action="card",
+                  optics=(0.34, 0.94), shake=0.0026, card="short_562"),
+    "B19": dict(set="card", start=1016, end=1079, lens=(50.0, 56.0),
+                  fstop=8.0, res="486x864",
+                  cam=dict(r=(15.0, 10.6), az=(90.0, 95.0),
+                           el=(1.0, 2.0), roll=(0.0, 0.5),
+                           ease="out"),
+                  target=(0.0, 0.6, 2.4), action="card",
+                  optics=(0.34, 0.94), shake=0.0026, card="short_end"),
 }
 
 CARD_COPY = {
@@ -98,6 +191,8 @@ CARD_COPY = {
                      sub="37 bombardiers fed to toads"),
     "short_562": dict(kicker="AFTER THE STOMACH", head="562\nDAYS",
                       sub="still alive, inside a toad"),
+    "short_end": dict(kicker="FULL STORY THIS WEEK", head="SUBSCRIBE",
+                      sub="rate your survival chances, 1 to 10"),
 }
 
 
@@ -292,7 +387,9 @@ def portrait_card_world(cfg):
     objs = {}
     objs["kicker"] = A3._text(card["kicker"], (0.0, 0.82, 4.62), size=0.150,
                               mat=m["type_amber"], extrude=0.002)
-    objs["head"] = A3._text(card["head"], (0.0, 0.82, 2.95), size=0.62,
+    longest = max(len(w) for w in card["head"].split("\n"))
+    head_size = 0.62 if longest <= 4 else (0.52 if longest <= 6 else 0.40)
+    objs["head"] = A3._text(card["head"], (0.0, 0.82, 2.95), size=head_size,
                             mat=m["type"], extrude=0.010, spacing=0.86)
     objs["sub"] = A3._text(card["sub"], (0.0, 0.82, 1.10), size=0.135,
                            mat=m["type"], extrude=0.002)
@@ -413,6 +510,47 @@ def animate_subject(world, cfg, frames):
                                          base_rot[1], base_rot[2])
             rig["rig"].scale = sc(1.0 + 0.10 * squash - 0.05 * over)
 
+        elif act == "macro":
+            # the animal under the lens: legs shuffle, the shell breathes, the
+            # body never truly stops - a moving hold, not a still
+            A.pose_legs(rig, phase=t * math.pi * 3.4, amp=0.55)
+            rig["rig"].rotation_euler = (base_rot[0] + math.radians(1.4 * breath),
+                                         base_rot[1] + math.radians(1.1 * math.sin(2.4 * t)),
+                                         base_rot[2] + math.radians(1.6 * math.sin(math.pi * 1.1 * t)))
+            rig["rig"].scale = sc(1.0 + 0.014 * breath)
+
+        elif act == "stand":
+            rise = _ease("out", min(1.0, t / 0.45))
+            A.pose_legs(rig, phase=t * math.pi * 2.8, amp=0.5)
+            rig["rig"].location = (base.x, base.y, base.z + 0.10 * (1.0 - rise))
+            rig["rig"].rotation_euler = (base_rot[0] + math.radians(6.0 * (1.0 - rise)),
+                                         base_rot[1], base_rot[2])
+            rig["rig"].scale = sc(1.0 - 0.05 * (1.0 - rise))
+
+        elif act == "collapse":
+            A.pose_legs(rig, phase=t * math.pi * 5.0, amp=0.9)
+            rig["rig"].rotation_euler = (base_rot[0] + math.radians(4.0 * t),
+                                         base_rot[1] + math.radians(9.0 * t),
+                                         base_rot[2])
+            rig["rig"].scale = sc(1.0 + 0.10 * t)
+
+        elif act == "wetland":
+            drop = max(0.0, 1.0 - t / 0.30)
+            squash = math.exp(-((t - 0.32) / 0.035) ** 2)
+            A.pose_legs(rig, phase=t * math.pi * 2.0, amp=0.4 + 1.2 * (1.0 - min(1.0, t / 0.3)))
+            rig["rig"].location = (base.x, base.y, base.z + 2.2 * drop ** 2)
+            rig["rig"].rotation_euler = (base_rot[0] + math.radians(9.0 * drop - 3.0 * squash),
+                                         base_rot[1], base_rot[2])
+            rig["rig"].scale = sc(1.0 + 0.12 * squash)
+
+        elif act == "walkout":
+            A.pose_legs(rig, phase=t * math.pi * 14.0, amp=1.5)
+            rig["rig"].location = (base.x + 4.6 * t, base.y - 0.6 * t,
+                                   base.z + 0.05 * math.sin(t * math.pi * 28.0))
+            rig["rig"].rotation_euler = (base_rot[0],
+                                         base_rot[1] + math.radians(3.2 * math.sin(t * math.pi * 14.0)),
+                                         base_rot[2])
+
         elif act == "evert":
             # fired out: it comes at the lens, spinning, and grows
             A.pose_legs(rig, phase=t * math.pi * 9.0, amp=1.3)
@@ -442,10 +580,11 @@ def animate_subject(world, cfg, frames):
 
     # the evert: the cavity itself collapses, which is the shot
     wall = world.get("cavity")
-    if wall is not None and act == "evert":
+    if wall is not None and act in ("evert", "collapse", "eject"):
+        span = {"collapse": 0.62, "eject": 0.30}.get(act, 0.72)
         for i, f in enumerate(frames):
             t = i / n
-            k = 1.0 - 0.92 * _ease("out", min(1.0, t / 0.72))
+            k = 1.0 - 0.94 * _ease("out", min(1.0, t / span))
             wall.scale = (1.2 * k, 1.0 * k, 0.9 * k ** 0.8)
             wall.keyframe_insert("scale", frame=f)
 
@@ -464,7 +603,8 @@ def animate_subject(world, cfg, frames):
 def _machine(world, cfg, frames):
     """S03/S04: the instrument is the subject."""
     objs = world["objs"]
-    beat = {"explode": "tank", "pulses": "pulses"}[cfg["action"]]
+    beat = {"explode": "tank", "tankfill": "tank", "valvecrack": "valve",
+            "mix": "chamber", "pulse": "pulses"}[cfg["action"]]
     A2.animate_section(objs, dict(cfg, beat=beat))
     if cfg["action"] == "explode":
         homes = {k: Vector(v.location) for k, v in objs.items()
@@ -564,9 +704,9 @@ def setup(scene, cfg, spp):
     scene.render.resolution_x = RES["x"]
     scene.render.resolution_y = RES["y"]
     scene.render.film_transparent = False
-    scene.view_settings.exposure = {"leaf": -0.10, "gut": 0.10, "throat": 0.22,
-                                    "cutaway": -0.28, "jet": -0.34,
-                                    "card": 0.02}[cfg["set"]]
+    scene.view_settings.exposure = {"leaf": -0.04, "gut": 0.42, "throat": 0.34,
+                                    "cutaway": -0.06, "jet": -0.12,
+                                    "card": 0.06}[cfg["set"]]
 
 
 def build(cfg):
@@ -580,9 +720,9 @@ def build(cfg):
     else:
         W.light_bench()
     if cfg["set"] == "gut":
-        for loc, energy, size, col in (((-11.0, 6.0, 8.0), 2600.0, 6.0, (1.0, 0.42, 0.34)),
-                                       ((9.0, -10.0, 5.0), 1500.0, 4.0, (1.0, 0.30, 0.26)),
-                                       ((0.0, 12.0, -7.0), 900.0, 5.0, (0.85, 0.30, 0.45))):
+        for loc, energy, size, col in (((-11.0, 6.0, 8.0), 5200.0, 6.0, (1.0, 0.46, 0.36)),
+                                       ((9.0, -10.0, 5.0), 3600.0, 4.0, (1.0, 0.32, 0.26)),
+                                       ((0.0, 12.0, -7.0), 2200.0, 5.0, (0.85, 0.32, 0.48))):
             bpy.ops.object.light_add(type="AREA", location=loc)
             lamp = bpy.context.object
             lamp.data.energy = energy
@@ -592,18 +732,26 @@ def build(cfg):
                 "-Z", "Y").to_euler()
         bpy.ops.object.light_add(type="SPOT", location=(0.0, -6.0, 5.0))
         key = bpy.context.object
-        key.data.energy = 900.0
-        key.data.spot_size = math.radians(46)
+        key.data.energy = 2600.0
+        key.data.spot_size = math.radians(52)
         key.data.color = (1.0, 0.72, 0.52)
         key.rotation_euler = (Vector((0, 0, -1.2)) - key.location).to_track_quat(
             "-Z", "Y").to_euler()
     if cfg["set"] == "gut":
         bpy.ops.object.light_add(type="AREA", location=(3.0, 14.0, 6.0))
         rim = bpy.context.object
-        rim.data.energy = 2400.0
-        rim.data.size = 3.0
+        rim.data.energy = 5200.0
+        rim.data.size = 2.0
         rim.data.color = (1.0, 0.58, 0.30)
         rim.rotation_euler = (Vector((0, 0, -1.4)) - rim.location).to_track_quat(
+            "-Z", "Y").to_euler()
+    if cfg["set"] == "leaf":
+        bpy.ops.object.light_add(type="AREA", location=(-8.0, -12.0, 7.0))
+        kick = bpy.context.object
+        kick.data.energy = 2600.0
+        kick.data.size = 3.5
+        kick.data.color = (1.0, 0.62, 0.34)
+        kick.rotation_euler = (Vector((0, 0, 0.6)) - kick.location).to_track_quat(
             "-Z", "Y").to_euler()
     if cfg["set"] == "throat":
         bpy.ops.object.light_add(type="AREA", location=(0.0, 3.0, 3.2))
