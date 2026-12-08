@@ -107,3 +107,42 @@ reusable — only the person is new).
 References: [Zack D. pipeline](https://supersets.chrisreillyportfolio.com/zackdfilms.php),
 [what software](https://www.autoclips.app/guides/what-does-zack-d-films-use-to-animate),
 [format rules](https://www.autoclips.app/guides/how-to-make-zack-d-films-animation-with-ai)
+
+---
+
+## 6. Second pass — mouth, hair, and what the pilot taught
+
+The pilot was attempted before filming the 45 s, and it caught four faults that
+would have poisoned every shot of a full film. All four are fixed in the asset:
+
+1. **There was no mouth in the mesh.** The mouth was a crease and two separate
+   lip objects snapped to the surface. Opening the "lips" revealed the inside of
+   a closed skull. Lips are now SDF volumes rolled into the skull, and the mouth
+   is a real lens-shaped slot cut through the face. `mouthOpen` (a shape key)
+   moves the slot's edges apart, so the opening grows instead of gaping a
+   permanent hole — closed at rest, wide at `mouthOpen 0.7`.
+2. **Subtractive SDF operations must be masked.** A `smax(sdf, -0.001)` applied
+   across the whole volume flattens the head to a shell and marching cubes then
+   finds no surface at all (`Surface level must be within volume data range`).
+   Every subtraction now runs inside an explicit mask with `np.where`.
+3. **Hair copied by vertex index is crushed foil.** The hair shell now raycasts
+   onto the skull, sits 2 mm proud above a curved hairline and sinks 14 mm under
+   the skin below it, so the visible hairline is where two surfaces cross.
+4. **Eyes were too big and the iris too dark.** Radius 0.188 → 0.163 of head,
+   iris lit to a warm brown, heavier lash rim.
+
+Also learned, and now written into the shot code:
+
+- **lights are the shot's problem, not the set's.** A fixed world rig went black
+  the moment a camera ran past 35°, and parenting a rig to the camera
+  double-transformed it. The rig that is measured to work stays fixed, and the
+  camera stays inside its cone.
+- **duplicate function definitions in a 700-line shot file silently win.** Three
+  rewrites of the light rig were shadowed by an older copy below them; every
+  render looked identical and none of the edits were in the picture.
+- **inverse square is brutal at 10 cm.** A 2.6 W light 13 cm from an 8 cm
+  subject blows the counter to white.
+
+Still weak: the profile is soft, the nose is long, ears are covered by hair
+rather than modelled, and the P1 counter shot is unproven — it needs a plate and
+a product light that have not been tuned yet.

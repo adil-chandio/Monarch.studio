@@ -104,8 +104,8 @@ def skin(name="Skin", tint=(0.46, 0.29, 0.235), rough=0.46, sss=0.30, pores=True
 
 
 def eye_materials():
-    sclera = material("EyeWhite", (0.72, 0.68, 0.64), rough=0.16, spec=0.7, coat=0.4)
-    iris = material("Iris", (0.10, 0.06, 0.04), rough=0.18, spec=0.8, coat=0.6)
+    sclera = material("EyeWhite", (0.66, 0.60, 0.55), rough=0.18, spec=0.7, coat=0.4)
+    iris = material("Iris", (0.155, 0.088, 0.042), rough=0.20, spec=0.8, coat=0.6)
     pupil = material("Pupil", (0.006, 0.005, 0.005), rough=0.10, spec=0.9, coat=0.6)
     # the catchlight is geometry, not a shader trick: a tiny emissive disc that
     # survives every camera angle and every DOF setting
@@ -297,19 +297,33 @@ def _head_sdf(P):
     for sx in (-1.0, 1.0):
         sdf = _smin(sdf, _ellipsoid(P, (sx * 0.44, -0.48, -0.20), (0.22, 0.24, 0.18)), k=0.18)
     # jaw: a wide U, narrower than the cheekbones
-    sdf = _smin(sdf, _ellipsoid(P, (0.0, -0.40, -0.60), (0.52, 0.52, 0.34)), k=0.18)
+    sdf = _smin(sdf, _ellipsoid(P, (0.0, -0.44, -0.60), (0.52, 0.52, 0.35)), k=0.17)
     # chin: a real chin, forward and square enough to read in profile
-    sdf = _smin(sdf, _ellipsoid(P, (0.0, -0.70, -0.80), (0.24, 0.20, 0.16)), k=0.14)
+    sdf = _smin(sdf, _ellipsoid(P, (0.0, -0.80, -0.79), (0.25, 0.21, 0.17)), k=0.13)
     # brow ridge, a horizontal bar above the sockets
     sdf = _smin(sdf, _ellipsoid(P, (0.0, -0.74, 0.20), (0.44, 0.12, 0.09)), k=0.12)
     # eye sockets: subtract two shallow dishes so the balls sit in a dent
     for sx in (-1.0, 1.0):
         sdf = _smax(sdf, -_ellipsoid(P, (sx * 0.275, -0.83, 0.075), (0.195, 0.16, 0.145)), k=0.16)
-    # mouth: a crease that follows the lip line, slightly curved up at the ends
-    yy, zz = P[1], P[2]
-    crease = np.sqrt((yy + 0.86) ** 2 + (zz + 0.505) ** 2) * 0.9 - 0.016
-    crease = crease + 0.06 * (P[0] ** 2) - 0.02  # ends lift, so the line curves
-    sdf = _smax(sdf, -np.maximum(crease, 0.0), k=0.05)
+    # lips: two soft rolls either side of the mouth line. As SDF volumes they
+    # are part of the head, so they deform with it -- separate lip objects
+    # snapped to the surface is what made the mouth fall apart when the jaw
+    # opened.
+    sdf = _smin(sdf, _ellipsoid(P, (0.0, -0.895, -0.486), (0.262, 0.115, 0.050)), k=0.045)
+    sdf = _smin(sdf, _ellipsoid(P, (0.0, -0.885, -0.560), (0.248, 0.118, 0.055)), k=0.045)
+
+    # mouth: an actual slot cut through the surface, lens-shaped in the front
+    # view. A crease alone leaves the mesh closed, so opening the lips with a
+    # shape key reveals the inside of the head instead of a mouth. The slot is
+    # thin at rest -- a mouth at rest is a dark line -- and the mouthOpen key
+    # moves its edges apart, which grows the hole.
+    mz = -0.528
+    half = 0.250
+    lens = np.abs(P[2] - mz) - 0.011 * (1.0 - (P[0] / half) ** 2)
+    lens = np.maximum(lens, -(P[1] + 0.62))      # only the front of the face
+    mask = (np.abs(P[0]) < half) & (P[1] < -0.24) & (P[1] > -0.92)
+    cut = _smax(sdf, -lens, k=0.008)
+    sdf = np.where(mask, cut, sdf)
     return sdf
 
 
@@ -348,9 +362,9 @@ def build_skull_mesh(name="Skull", r=1.0, nx=96, ny=112, nz=112, smooth_iters=6)
     return ob
 
 
-EYE_Z = 0.075
-EYE_X = 0.262
-EYE_R = 0.188
+EYE_Z = 0.070
+EYE_X = 0.255
+EYE_R = 0.163
 MOUTH_Z = -0.515
 MOUTH_HALF = 0.250
 
@@ -413,20 +427,35 @@ def make_head(name="Head", skin_mat=None, r=1.0, segs=96, rings=56):
     # ---- shape keys: jaw and smile ---------------------------------------
     ob.shape_key_add(name="Basis", from_mix=False)
     kw = ob.shape_key_add(name="jawOpen", from_mix=False)
+    mo = ob.shape_key_add(name="mouthOpen", from_mix=False)
     smile = ob.shape_key_add(name="smile", from_mix=False)
+    mz = MOUTH_Z + 0.022
     for i, v in enumerate(ob.data.vertices):
         p = v.co.copy()
-        # jaw: low + forward verts swing down around an ear-line hinge
-        w = max(0.0, min(1.0, (-0.16 - p.z) / 0.78)) * max(0.0, min(1.0, (0.55 - p.y) / 1.35))
+        # jaw: the lower half of the face swings down and slightly back, hinged
+        # near the ears -- and the chin comes with it, which is the whole point
+        w = max(0.0, min(1.0, (-0.12 - p.z) / 0.74)) * max(0.0, min(1.0, (0.65 - p.y) / 1.30))
         w = w * w
-        kw.data[i].co = (p.x * (1.0 - 0.05 * w), p.y - 0.055 * w, p.z - 0.30 * w)
-        # smile: mouth corners up and out, a suggestion of cheek crease
-        cx = max(0.0, 1.0 - ((abs(p.x) - MOUTH_HALF) / 0.34) ** 2)
-        cz = max(0.0, 1.0 - ((p.z - MOUTH_Z) / 0.30) ** 2)
-        cy = max(0.0, min(1.0, (-p.y - 0.30) / 0.75))
+        kw.data[i].co = (p.x * (1.0 - 0.055 * w), p.y - 0.030 * w, p.z - 0.255 * w)
+
+        # mouth: a lens-shaped opening. Vertices at the lip line separate
+        # vertically (upper lip up, lower lip down) and roll outwards, so the
+        # cavity behind them shows through instead of the closed crease.
+        gx = max(0.0, 1.0 - (p.x / (MOUTH_HALF + 0.10)) ** 2)
+        gz = math.exp(-(((p.z - mz) / 0.105) ** 2))
+        gy = max(0.0, min(1.0, (-p.y - 0.42) / 0.55))
+        g = gx * gz * gy
+        side = 1.0 if p.z > mz else -1.0
+        mo.data[i].co = (p.x * (1.0 + 0.03 * g),
+                         p.y + 0.035 * g,
+                         p.z + side * 0.135 * g)
+
+        # smile: corners of the mouth pull up and out
+        cx = max(0.0, 1.0 - ((abs(p.x) - MOUTH_HALF) / 0.30) ** 2)
+        cz = max(0.0, 1.0 - ((p.z - MOUTH_Z) / 0.26) ** 2)
+        cy = max(0.0, min(1.0, (-p.y - 0.35) / 0.70))
         cm = cx * cz * cy
-        smile.data[i].co = (p.x + 0.02 * cm * (1 if p.x > 0 else -1),
-                            p.y, p.z + 0.055 * cm)
+        smile.data[i].co = (p.x + 0.015 * cm * (1 if p.x > 0 else -1), p.y, p.z + 0.045 * cm)
 
     # ---- eyes ------------------------------------------------------------
     # An eyeball is only as good as what surrounds it. The socket is dug into
@@ -490,7 +519,7 @@ def make_head(name="Head", skin_mat=None, r=1.0, segs=96, rings=56):
 
         # lash line: the dark edge of the lid, and the single strongest cue that
         # an eye is open rather than a sphere glued to a face
-        lash = sphere(f"Lash{side}", r=EYE_R * 1.075 * r, loc=(0, 0, 0), segs=40, rings=24,
+        lash = sphere(f"Lash{side}", r=EYE_R * 1.10 * r, loc=(0, 0, 0), segs=40, rings=24,
                       mat=material("LashLine", (0.030, 0.020, 0.016), rough=0.5))
         bm = bmesh.new()
         bm.from_mesh(lash.data)
@@ -532,10 +561,10 @@ def make_head(name="Head", skin_mat=None, r=1.0, segs=96, rings=56):
     brows = []
     for side, sx in (("L", 1.0), ("R", -1.0)):
         sp = surface(ob, sx * 0.255, 0.30)
-        pivot = empty(f"BrowPivot{side}", loc=(sx * 0.255 * r, sp.y + 0.012 * r, 0.30 * r),
+        pivot = empty(f"BrowPivot{side}", loc=(sx * 0.255 * r, sp.y + 0.030 * r, 0.285 * r),
                       parent=ob)
         b = rounded_box(f"Brow{side}", size=(0.255 * r, 0.070 * r, 0.062 * r),
-                        loc=(sx * 0.135 * r, -0.02 * r, 0.0),
+                        loc=(sx * 0.135 * r, -0.034 * r, 0.0),
                         mat=material("BrowHair", (0.048, 0.028, 0.020), rough=0.68),
                         bevel=0.030 * r)
         b.rotation_euler = (0.0, math.radians(-sx * 10.0), math.radians(sx * 6.0))
@@ -579,23 +608,23 @@ def make_head(name="Head", skin_mat=None, r=1.0, segs=96, rings=56):
         parent_to(n, ob)
 
     # ---- mouth -----------------------------------------------------------
-    cav_m = material("MouthCavity", (0.26, 0.085, 0.080), rough=0.70)
+    cav_m = material("MouthCavity", (0.075, 0.022, 0.022), rough=0.62,
+                     emis=(0.30, 0.055, 0.05), emis_str=0.10)
     tooth_m = material("Teeth", (0.66, 0.61, 0.52), rough=0.30, spec=0.55, coat=0.25,
                        sss=0.15)
     tongue_m = material("Tongue", (0.44, 0.15, 0.14), rough=0.32, sss=0.14, sss_scale=0.02)
     lip_m = skin("Lips", tint=(0.38, 0.20, 0.17), rough=0.34, sss=0.20)
 
-    jaw = empty("Jaw", loc=(0.0, 0.16 * r, -0.16 * r), parent=ob)
+    jaw = empty("Jaw", loc=(0.0, 0.30 * r, -0.10 * r), parent=ob)
     sp_m = surface(ob, 0.0, MOUTH_Z)
-    cav = sphere("MouthCavity", r=0.215 * r,
-                 loc=(0.0, sp_m.y + 0.175 * r, MOUTH_Z * r),
-                 scale=(1.0, 0.50, 0.58), segs=32, rings=20, mat=cav_m)
+    cav = sphere("MouthCavity", r=0.200 * r,
+                 loc=(0.0, sp_m.y + 0.235 * r, MOUTH_Z * r),
+                 scale=(1.0, 0.70, 0.52), segs=32, rings=20, mat=cav_m)
     parent_to(cav, ob)
 
-    up_lip = _lip_line("LipUpper", z=MOUTH_Z + 0.018, sign=1.0, r=r, mat=lip_m, ob=ob,
-                       surf=ob, thick=0.030)
-    lo_lip = _lip_line("LipLower", z=MOUTH_Z - 0.020, sign=-1.0, r=r, mat=lip_m, ob=jaw,
-                       surf=ob, thick=0.033)
+    # no separate lip objects any more: the lips are SDF volumes in the skull,
+    # and the lips tuple stays for API compatibility only
+    up_lip, lo_lip = ob, ob
 
     upper_teeth, lower_teeth = [], []
     for i in range(7):
@@ -604,11 +633,11 @@ def make_head(name="Head", skin_mat=None, r=1.0, segs=96, rings=56):
         x = math.sin(ang) * (MOUTH_HALF - 0.02) * r
         y = sp_m.y * r + 0.075 + (1.0 - math.cos(ang)) * 0.10
         t = rounded_box(f"ToothU{i}", size=(0.050 * r, 0.030 * r, 0.040 * r),
-                        loc=(x, y + 0.052, (MOUTH_Z + 0.050) * r), mat=tooth_m, bevel=0.010 * r)
+                        loc=(x, y + 0.048, (MOUTH_Z + 0.030) * r), mat=tooth_m, bevel=0.010 * r)
         parent_to(t, ob)
         upper_teeth.append(t)
         t2 = rounded_box(f"ToothL{i}", size=(0.044 * r, 0.028 * r, 0.034 * r),
-                         loc=(x, y + 0.052, (MOUTH_Z - 0.062) * r), mat=tooth_m, bevel=0.009 * r)
+                         loc=(x, y + 0.048, (MOUTH_Z - 0.046) * r), mat=tooth_m, bevel=0.009 * r)
         parent_to(t2, jaw)
         lower_teeth.append(t2)
 
@@ -655,7 +684,7 @@ def make_head(name="Head", skin_mat=None, r=1.0, segs=96, rings=56):
                 shoulder=shoulder, hair=hair,
                 nose=nose, tongue=tongue, cavity=cav,
                 upper_teeth=upper_teeth, lower_teeth=lower_teeth,
-                lips=(up_lip, lo_lip), ears=ears, glints=glints, r=r,
+                lips=(up_lip, lo_lip), ears=ears, glints=glints, r=r, mouth_z=mz,
                 eye_z=EYE_Z, eye_x=EYE_X)
 
 
@@ -675,8 +704,8 @@ def _hair_cap(head_ob, r=1.0, name="Hair"):
 
     def hairline_z(x, y):
         # high over the forehead, dipping at the temples, low at the nape
-        z = 0.46 - 0.52 * max(0.0, y) - 0.10 * max(0.0, -y)
-        z -= 0.22 * math.exp(-(((abs(x) - 0.72) / 0.22) ** 2))
+        z = 0.42 - 0.50 * max(0.0, y) - 0.02 * max(0.0, -y)
+        z -= 0.10 * math.exp(-(((abs(x) - 0.74) / 0.26) ** 2))
         return z
 
     for v in ob.data.vertices:
@@ -685,9 +714,9 @@ def _hair_cap(head_ob, r=1.0, name="Hair"):
         surf = loc if hit else n * r
         hz = hairline_z(surf.x / r, surf.y / r) * r
         # smooth band: hair thins into the scalp over ~2 cm
-        k = max(0.0, min(1.0, (surf.z - hz) / (0.045 * r)))
+        k = max(0.0, min(1.0, (surf.z - hz) / (0.115 * r)))
         k = k * k * (3 - 2 * k)
-        off = (-0.016 + 0.026 * k) * r
+        off = (-0.014 + 0.020 * (k ** 0.6)) * r
         p = surf + (nor if hit else n) * off
         # a few clumps so the silhouette is not a perfect dome
         p += n * (math.sin(surf.z * 88.0 + surf.x * 24.0) * 0.0018

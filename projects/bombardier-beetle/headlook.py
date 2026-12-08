@@ -33,7 +33,10 @@ VIEWS = {
     "front": dict(az=0.0, el=2.0, r=1.05, lens=85.0, fstop=8.0, jaw=0.0),
     "three": dict(az=-32.0, el=6.0, r=1.05, lens=85.0, fstop=8.0, jaw=0.0),
     "profile": dict(az=-88.0, el=2.0, r=1.05, lens=85.0, fstop=8.0, jaw=0.0),
-    "mouth": dict(az=-14.0, el=-4.0, r=0.42, lens=100.0, fstop=11.0, jaw=0.55),
+    "mouth": dict(az=-16.0, el=-6.0, r=0.40, lens=100.0, fstop=11.0, jaw=0.0, mouth=0.0,
+                  target=(0.0, -0.015, -0.050)),
+    "open": dict(az=-16.0, el=-6.0, r=0.40, lens=100.0, fstop=11.0, jaw=0.45, mouth=0.85,
+                 target=(0.0, -0.015, -0.050)),
 }
 
 
@@ -73,7 +76,8 @@ def light_face(target=(0.0, -0.02, -0.01), gain=1.0):
     _area((0.02, -0.14, -0.20), (0.0, -0.06, -0.05), 0.14 * gain, 0.10, (1.0, 0.56, 0.40))  # bounce
 
 
-def place(cam, view, target=Vector((0.0, -0.01, 0.005))):
+def place(cam, view, target=None):
+    target = Vector(view.get("target", (0.0, -0.01, 0.005)))
     az = math.radians(view["az"])
     el = math.radians(view["el"])
     r = view["r"]
@@ -109,8 +113,8 @@ def main() -> int:
         head = H.make_head()
         head["obj"].scale = (SCALE,) * 3
         H.set_shape(head, "jawOpen", view["jaw"])
+        H.set_shape(head, "mouthOpen", view.get("mouth", 0.0))
         H.set_shape(head, "smile", 0.0)
-        head["jaw"].rotation_euler = (math.radians(-16.0 * view["jaw"]), 0.0, 0.0)
 
         bpy.ops.object.camera_add(location=(0, -1, 0))
         cam = bpy.context.object

@@ -43,16 +43,16 @@ HEAD_SCALE = 0.105          # world size of one head radius (10.5 cm = a head)
 
 # All values in head units. target/cam are in the head's own frame.
 BEATS = {
-    "P1": dict(start=0, end=63, lens=(62.0, 68.0), fstop=9.0,
-               cam=dict(r=(0.36, 0.30), az=(-26.0, -16.0), el=(36.0, 30.0),
+    "P1": dict(start=0, end=63, lens=(48.0, 52.0), fstop=7.1,
+               cam=dict(r=(0.31, 0.26), az=(-34.0, -24.0), el=(30.0, 26.0),
                         roll=(0.0, -4.0), ease="out"),
-               target=(0.0, -0.012, 0.030), res="486x864", sample=3),
-    "P2": dict(start=64, end=127, lens=(95.0, 108.0), fstop=11.0,
-               cam=dict(r=(0.44, 0.37), az=(-14.0, -4.0), el=(4.0, 7.0),
+               target=(0.0, -0.004, 0.020), res="486x864", sample=3),
+    "P2": dict(start=64, end=127, lens=(62.0, 70.0), fstop=8.0,
+               cam=dict(r=(0.60, 0.52), az=(-20.0, -8.0), el=(0.0, 5.0),
                         roll=(0.0, 3.0), ease="in"),
-               target=(0.0, -0.118, -0.050), res="486x864", sample=3),
-    "P3": dict(start=128, end=191, lens=(66.0, 76.0), fstop=8.0,
-               cam=dict(r=(0.62, 0.52), az=(-32.0, -22.0), el=(6.0, 10.0),
+               target=(0.0, -0.112, -0.048), res="486x864", sample=3),
+    "P3": dict(start=128, end=191, lens=(58.0, 66.0), fstop=8.0,
+               cam=dict(r=(0.62, 0.52), az=(26.0, 16.0), el=(3.0, 7.0),
                         roll=(0.0, 5.0), ease="out"),
                target=(0.0, -0.112, -0.048), res="486x864", sample=3),
 }
@@ -122,15 +122,12 @@ def counter_world():
     slab.name = "Counter"
     slab.scale = (2.2, 2.2, 0.024)
     slab.data.materials.append(slab_m)
-    wet = H.sphere("Spill", r=0.10, loc=(0.02, -0.03, 0.0004),
-                   scale=(1.0, 0.8, 0.012), segs=40, rings=12,
-                   mat=H.material("Spill", (0.02, 0.024, 0.026), rough=0.03,
-                                  spec=0.9, coat=1.0))
-    # a couple of crumbs give the counter a scale reference
-    for i, (x, y, rr) in enumerate(((0.11, 0.07, 0.009), (-0.09, 0.10, 0.006),
-                                    (0.13, -0.09, 0.005))):
-        H.sphere(f"Crumb{i}", r=rr, loc=(x, y, rr * 0.6), segs=12, rings=8,
-                 mat=H.material("Crumb", (0.09, 0.06, 0.035), rough=0.6))
+    # a shallow puddle: its reflection is what says "wet stone" and it doubles
+    # as a rim light on the beetle's underside
+    wet = H.sphere("Spill", r=0.055, loc=(0.012, -0.008, 0.0006),
+                   scale=(1.0, 0.85, 0.02), segs=40, rings=12,
+                   mat=H.material("Spill", (0.020, 0.024, 0.026), rough=0.02,
+                                  spec=0.95, coat=1.0))
     return dict(slab=slab, wet=wet)
 
 
@@ -155,7 +152,7 @@ def beetle_len(length_m=0.080, fat=0.72, loc=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0
     return rig
 
 
-def hand(side="R", r=1.95, loc=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0)):
+def hand(side="R", r=0.92, loc=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0)):
     h = H.make_hand(name=f"Hand{side}", r=r * HEAD_SCALE, side=side)
     h["root"].location = loc
     h["root"].rotation_euler = rot
@@ -167,9 +164,9 @@ def hand(side="R", r=1.95, loc=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0)):
 def build_P1(scene):
     """Counter, top-down three-quarter: the fingers close and the bug lifts."""
     world = counter_world()
-    bug = beetle_len(0.085, loc=(0.0, 0.0, 0.024), rot=(0.0, 0.0, math.radians(-28.0)))
-    hnd = hand(loc=(0.115, -0.010, 0.100),
-               rot=(math.radians(58.0), math.radians(8.0), math.radians(-20.0)))
+    bug = beetle_len(0.085, loc=(0.0, 0.0, 0.020), rot=(0.0, 0.0, math.radians(-28.0)))
+    hnd = hand(loc=(0.075, -0.020, 0.062),
+               rot=(math.radians(52.0), math.radians(14.0), math.radians(-34.0)))
     return dict(world=world, beetle=bug, hand=hnd, head=None, origin=Vector((0, 0, 0.024)))
 
 
@@ -179,18 +176,18 @@ def build_P2(scene):
     ob.scale = (HEAD_SCALE,) * 3
     # the bug hovers at the lips, head-local: just in front of the mouth
     # in front of the lips, body across the mouth line so the legs dangle
-    bug = beetle_len(0.072, loc=(0.004, -0.128, -0.062),
-                     rot=(0.0, 0.0, math.radians(78.0)))
+    bug = beetle_len(0.070, loc=(0.052, -0.122, -0.056),
+                     rot=(math.radians(6.0), 0.0, math.radians(64.0)))
     return dict(world=None, beetle=bug, hand=None, head=head, origin=Vector((0, 0, 0)))
 
 
 def build_P3(scene):
     head = H.make_head()
     head["obj"].scale = (HEAD_SCALE,) * 3
-    hnd = hand(loc=(0.115, -0.120, -0.075),
-               rot=(math.radians(74.0), math.radians(-10.0), math.radians(52.0)))
-    bug = beetle_len(0.072, loc=(0.0, -0.128, -0.048),
-                     rot=(0.0, 0.0, math.radians(86.0)))
+    hnd = hand(loc=(-0.135, -0.135, -0.090),
+               rot=(math.radians(74.0), math.radians(10.0), math.radians(-52.0)))
+    bug = beetle_len(0.072, loc=(-0.052, -0.118, -0.052),
+                     rot=(math.radians(5.0), 0.0, math.radians(96.0)))
     return dict(world=None, beetle=bug, hand=hnd, head=head, origin=Vector((0, 0, 0)))
 
 
@@ -208,10 +205,10 @@ def animate_subject(world, cfg, frames):
             if cfg["shot"] == "P1":
                 close = smoothstep(0.06, 0.42, k)
                 lift = smoothstep(0.48, 0.92, k)
-                dz = 0.070 * lift
-                hnd["root"].location = (0.115 - 0.026 * close - 0.020 * lift,
-                                        -0.010 - 0.008 * close,
-                                        0.100 - dz)
+                dz = 0.030 * lift
+                hnd["root"].location = (0.075 - 0.026 * close - 0.012 * lift,
+                                        -0.020 - 0.008 * close,
+                                        0.062 - dz)
                 hnd["root"].rotation_euler = (math.radians(66.0 - 6.0 * close),
                                               math.radians(10.0),
                                               math.radians(-18.0 + 10.0 * lift))
@@ -219,9 +216,9 @@ def animate_subject(world, cfg, frames):
                 # P3: the hand brings the bug to the lips and stays, then drops
                 close = smoothstep(0.0, 0.35, k)
                 away = smoothstep(0.55, 0.95, k)
-                hnd["root"].location = (0.115 + 0.045 * away,
-                                        -0.120 + 0.010 * close - 0.090 * away,
-                                        -0.075 + 0.010 * close - 0.070 * away)
+                hnd["root"].location = (-0.135 - 0.045 * away,
+                                        -0.135 + 0.010 * close - 0.090 * away,
+                                        -0.090 + 0.010 * close - 0.070 * away)
                 hnd["root"].rotation_euler = (math.radians(84.0 - 10.0 * away),
                                               math.radians(-14.0),
                                               math.radians(42.0))
@@ -246,9 +243,11 @@ def animate_subject(world, cfg, frames):
                 # P3: open while the bug is at the lips, then shut on a swallow
                 op = 0.85 * smoothstep(0.04, 0.26, k) * (1.0 - smoothstep(0.52, 0.66, k))
                 op += 0.25 * smoothstep(0.80, 0.90, k) * (1.0 - smoothstep(0.92, 1.0, k))
-            H.key_shape(head, "jawOpen", f, op)
-            head["jaw"].rotation_euler = (math.radians(-16.0 * op), 0.0, 0.0)
-            head["jaw"].keyframe_insert("rotation_euler", frame=f)
+            # two keys: jawOpen drops the chin, mouthOpen separates the lips.
+            # Driving only the jaw leaves the mouth shut -- the lips are part of
+            # the skull now, so the opening has to be its own key.
+            H.key_shape(head, "jawOpen", f, op * 0.55)
+            H.key_shape(head, "mouthOpen", f, min(0.72, op * 0.85))
             H.key_shape(head, "smile", f, 0.10 + 0.10 * math.sin(k * 6.0))
             if cfg["shot"] == "P2" and abs(k - 0.60) < 0.011:
                 H.blink(head, f)
@@ -265,15 +264,15 @@ def animate_subject(world, cfg, frames):
                                              math.radians(-24.0 - 12.0 * lift))
             elif cfg["shot"] == "P2":
                 # wriggle against the lips: 2 mm and a few degrees is a live bug
-                bug["rig"].location = (0.004 + 0.003 * math.sin(k * 19.0), -0.128,
-                                       -0.062 + 0.004 * math.sin(k * 12.0))
-                bug["rig"].rotation_euler = (math.radians(3.0 * math.sin(k * 15.0)),
-                                             0.0, math.radians(78.0 + 7.0 * math.sin(k * 9.0)))
+                bug["rig"].location = (0.052 + 0.003 * math.sin(k * 19.0), -0.122,
+                                       -0.056 + 0.004 * math.sin(k * 12.0))
+                bug["rig"].rotation_euler = (math.radians(6.0 + 3.0 * math.sin(k * 15.0)),
+                                             0.0, math.radians(64.0 + 7.0 * math.sin(k * 9.0)))
             else:
                 # tips in, then is gone past the teeth
                 gone = smoothstep(0.46, 0.62, k)
-                bug["rig"].location = (0.0, -0.128 + 0.075 * gone,
-                                       -0.048 + 0.012 * gone)
+                bug["rig"].location = (-0.052 * (1.0 - gone), -0.118 + 0.080 * gone,
+                                       -0.052 + 0.014 * gone)
                 bug["rig"].rotation_euler = (math.radians(-8.0 * gone), 0.0,
                                              math.radians(86.0))
                 s = 1.0 - 0.85 * gone
@@ -290,7 +289,7 @@ def setup(scene, cfg, spp):
     scene.render.resolution_x = 486
     scene.render.resolution_y = 864
     scene.render.film_transparent = False
-    scene.view_settings.exposure = 0.20
+    scene.view_settings.exposure = 0.15 if cfg["shot"] != "P1" else 0.30
     scene.render.use_motion_blur = False
     scene.render.motion_blur_shutter = 0.25
 
@@ -299,43 +298,49 @@ def _aim(loc, target):
     return (Vector(target) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
 
 
-def _area(loc, target, energy, size, color):
+def _area(loc, target, energy, size, color, cam=None):
     bpy.ops.object.light_add(type="AREA", location=loc)
     lamp = bpy.context.object
     lamp.data.energy = energy
     lamp.data.size = size
     lamp.data.color = color
     lamp.rotation_euler = _aim(loc, target)
+    if cam is not None:
+        # a shot that pushes in must not walk out of its own key light; the rig
+        # is built in the camera's frame, so it is parented to the camera
+        lamp.parent = cam
+        lamp.matrix_parent_inverse = cam.matrix_world.inverted()
+        lamp.location = loc
+        lamp.rotation_euler = _aim(loc, target)
     return lamp
 
 
 def light_shot(cfg, cam, tgt):
-    """Lights placed in centimetres, because the subject is a face at 40 cm.
+    """Fixed head-local rig -- the one measured on the head board.
 
-    The long film's rigs sit 3-5 m from a beetle; reused here they put every
-    lamp behind the head and the face rendered black. These are built around
-    the head itself: warm key from camera-left slightly above, cool fill from
-    camera-right, a hot rim just off the ear to separate the silhouette, and a
-    small bounce under the chin.
+    Two attempts to move the rig with the camera failed for reasons worth
+    remembering: world-fixed lights with a wide camera azimuth put the key
+    behind the head, and parenting to the camera double-transformed it. The
+    rig that produced lookdev/human/head_sheet_v9 works as long as the camera
+    stays within about 35 degrees of the front, so the shots do that instead.
     """
-    head_c = Vector((0.0, 0.0, 0.0))
+    tgt = Vector(tgt)
+
     if cfg["shot"] == "P1":
-        _area((-0.22, -0.20, 0.28), (0, 0, 0.02), 26.0, 0.20, (1.0, 0.82, 0.64))
-        _area((0.26, -0.10, 0.12), (0, 0, 0.02), 5.0, 0.25, (0.66, 0.78, 1.0))
-        _area((0.05, 0.26, 0.16), (0, 0, 0.02), 22.0, 0.08, (1.0, 0.74, 0.50))
+        # product light on an 8 cm subject: near, small, and weak
+        _area((-0.075, -0.085, 0.075), (0.0, 0.0, 0.02), 0.30, 0.035, (1.0, 0.92, 0.82))
+        _area((0.085, -0.060, 0.045), (0.0, 0.0, 0.02), 0.10, 0.06, (0.72, 0.84, 1.0))
+        _area((0.015, 0.070, 0.045), (0.0, 0.0, 0.02), 0.26, 0.030, (1.0, 0.78, 0.54))
         return
 
-    # key: camera-left, 40 deg up, 0.32 m out
-    _area((-0.21, -0.26, 0.16), head_c + Vector((0.0, -0.05, -0.01)), 22.0, 0.13,
-          (1.0, 0.86, 0.74))
-    # fill: camera-right, softer and cooler, no shadow shape of its own
-    _area((0.30, -0.20, 0.03), head_c + Vector((0.0, -0.06, -0.02)), 6.0, 0.30,
-          (0.70, 0.80, 1.0))
-    # rim: behind the left ear, small and hot -- this is the silhouette line
-    _area((0.16, 0.20, 0.12), head_c + Vector((0.0, -0.02, 0.02)), 26.0, 0.07,
-          (1.0, 0.72, 0.48))
-    # chin bounce: 1 W of warm light up the jaw, kills the flat-cheek look
-    _area((0.03, -0.10, -0.15), head_c + Vector((0.0, -0.09, -0.05)), 1.6, 0.09,
+    # In P3 the hand enters from camera-left, so the key lives camera-right:
+    # with the key on the hand's side the palm shadowed the entire face.
+    sgn = 1.0 if cfg["shot"] == "P3" else -1.0
+    _area((sgn * 0.30, -0.34, 0.20), tgt, 0.95, 0.16, (1.0, 0.87, 0.76))
+    _area((-sgn * 0.36, -0.30, 0.01), tgt, 0.26, 0.40, (0.66, 0.78, 1.0))
+    _area((-sgn * 0.20, 0.26, 0.14), (sgn * 0.05, 0.0, 0.02), 1.30, 0.06,
+          (1.0, 0.70, 0.44))
+    _area((sgn * 0.02, -0.16, -0.20), (0.0, -0.06, -0.05), 0.10, 0.10,
           (1.0, 0.58, 0.42))
 
 
@@ -356,6 +361,7 @@ def build(cfg):
     scene.camera = cam
 
     frames = list(range(cfg["start"], cfg["end"] + 1))
+    animate_subject(world, cfg, frames)
     animate_camera(cam, cfg, frames, origin, 1.0)
     tgt = place_camera(cam, cfg, 0.0, origin, 1.0)
     cam.data.dof.focus_distance = max(0.05, (tgt - cam.location).length)
