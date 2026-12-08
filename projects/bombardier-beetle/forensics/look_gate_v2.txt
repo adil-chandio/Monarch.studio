@@ -1,0 +1,13 @@
+metric                 this cut  benchmark             band  verdict
+luma_mean                0.2343     0.3411       0.28..0.42  FAIL
+dark_share               0.2491     0.0291          0..0.08  FAIL
+sat_mean                 0.2830     0.4367       0.34..0.56  FAIL
+key_fill                 0.8928     0.4653       0.35..0.68  FAIL
+detail_share             0.3058     0.4558       0.36..0.62  FAIL
+sat_sd_over_mean         0.7723     0.1938           0..0.3  FAIL
+hue_circ_sd_deg         36.6046    13.8265            0..25  FAIL
+flash_density            0.1453     0.0000          0..0.02  FAIL
+caption_ink              0.0128     0.0030         0..0.006  FAIL
+caption_band_px        568.5000   140.0000           0..200  FAIL
+
+10 metric(s) out of band

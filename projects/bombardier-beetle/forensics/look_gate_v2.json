@@ -1,0 +1,86 @@
+{
+  "this": {
+    "luma_mean": 0.23428227148122258,
+    "dark_share": 0.2491264574759945,
+    "sat_mean": 0.2830228045996692,
+    "key_fill": 0.8928208426760783,
+    "detail_share": 0.3058243845820194,
+    "sat_sd_over_mean": 0.7723399660119792,
+    "hue_circ_sd_deg": 36.604580436431284,
+    "chroma_coverage": 0.41803970001505575,
+    "flash_density": 0.1452513966480447,
+    "de_p95": 38.35087013244628,
+    "de_median": 2.2337069511413574,
+    "caption_ink": 0.012838123713991768,
+    "caption_band_px": 568.5
+  },
+  "benchmark": {
+    "luma_mean": 0.3411413418423188,
+    "dark_share": 0.029116410818713447,
+    "sat_mean": 0.4367060904440127,
+    "key_fill": 0.46532812511789823,
+    "detail_share": 0.4557584668378694,
+    "sat_sd_over_mean": 0.1937966672125392,
+    "hue_circ_sd_deg": 13.826532969989879,
+    "chroma_coverage": 0.6142324561403508,
+    "flash_density": 0.0,
+    "de_p95": 5.866811513900757,
+    "de_median": 1.8509469032287598,
+    "caption_ink": 0.003030199195906433,
+    "caption_band_px": 140.0
+  },
+  "bands": {
+    "luma_mean": [
+      0.28,
+      0.42
+    ],
+    "dark_share": [
+      0.0,
+      0.08
+    ],
+    "sat_mean": [
+      0.34,
+      0.56
+    ],
+    "key_fill": [
+      0.35,
+      0.68
+    ],
+    "detail_share": [
+      0.36,
+      0.62
+    ],
+    "sat_sd_over_mean": [
+      0.0,
+      0.3
+    ],
+    "hue_circ_sd_deg": [
+      0.0,
+      25.0
+    ],
+    "flash_density": [
+      0.0,
+      0.02
+    ],
+    "caption_ink": [
+      0.0,
+      0.006
+    ],
+    "caption_band_px": [
+      0,
+      200
+    ]
+  },
+  "verdict": {
+    "luma_mean": "FAIL",
+    "dark_share": "FAIL",
+    "sat_mean": "FAIL",
+    "key_fill": "FAIL",
+    "detail_share": "FAIL",
+    "sat_sd_over_mean": "FAIL",
+    "hue_circ_sd_deg": "FAIL",
+    "flash_density": "FAIL",
+    "caption_ink": "FAIL",
+    "caption_band_px": "FAIL"
+  }
+}
