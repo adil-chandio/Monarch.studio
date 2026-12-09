@@ -1,7 +1,10 @@
 # Look lock — measured result
 
 Delivered file: `projects/bombardier-beetle/pov-swallowed-bomb-45s-locked.mp4`
-(45.0 s, 1080×1920, 24 fps, 71.5 MiB, audio bed unchanged — atempo 1.000)
+(45.0 s, 1080×1920, 24 fps, audio bed unchanged — atempo 1.000)
+
+Drive (27.8 MiB review copy):
+https://drive.google.com/file/d/1BRuM5_L8MfovKTbUszCEfdeiQ1lv7lMc/view
 
 Same plates as the rejected v2. Same audio. No Blender time. Only the six things
 that were code.
