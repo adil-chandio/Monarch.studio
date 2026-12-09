@@ -66,7 +66,8 @@ BANDS = {
     "detail_share":      (0.36, 0.62),
     "sat_sd_over_mean":  (0.00, 0.30),
     "hue_circ_sd_deg":   (0.00, 25.0),
-    "flash_density":     (0.00, 0.02),
+    "glitch_density":    (0.00, 0.02),
+    "cut_contrast":      (0.0, 40.0),
     "caption_ink":       (0.0000, 0.0060),
     "caption_band_px":   (0, 200),
 }
@@ -172,15 +173,38 @@ def palette_stats(prox: np.ndarray) -> dict:
     }
 
 
-def flash_stats(prox: np.ndarray) -> dict:
-    """Frames whose colour jumps more than a designed cut ever should."""
+def flash_stats(prox: np.ndarray, cut_frames: list[int] | None = None,
+                fps: float = 4.0, src_fps: float = 24.0) -> dict:
+    """Separate a designed cut from a glitch.
+
+    A hard cut *is* a large frame-to-frame difference, so a plain spike count
+    measures how much the palette changes across cuts, not whether anything broke.
+    With the film's cut list we can ask the only question that matters: how many
+    spikes happen where no cut was designed.
+
+    `cut_frames` are source frames at `src_fps`; this proxy is sampled at `fps`.
+    """
     d = np.array([delta_e_itp(prox[i], prox[i + 1]) for i in range(len(prox) - 1)])
-    hot = d > 15.0
-    return {
-        "flash_density": float(hot.mean()),
-        "de_p95": float(np.percentile(d, 95)),
-        "de_median": float(np.median(d)),
-    }
+    # A glitch is a spike with quiet on both sides. Fast motion and a hard cut are
+    # not glitches: motion has quiet(er) frames only on one side or decays slowly,
+    # and a cut is *allowed* to jump -- it just has to jump the palette the film
+    # has already established, which is what cut_contrast checks separately.
+    left = np.concatenate([[d[0]], d[:-1]])
+    right = np.concatenate([d[1:], [d[-1]]])
+    hot = (d > 15.0) & (d > 2.5 * left) & (d > 2.5 * right)
+    out = {"de_p95": float(np.percentile(d, 95)), "de_median": float(np.median(d))}
+    if cut_frames:
+        near = np.zeros(len(d), dtype=bool)
+        for c in cut_frames:
+            k = c / src_fps * fps
+            lo, hi = max(0, int(k) - 2), min(len(d), int(k) + 3)
+            near[lo:hi] = True
+        out["glitch_density"] = float((hot & ~near).mean())
+        out["cut_contrast"] = float(np.median(d[near])) if near.any() else 0.0
+    else:
+        out["glitch_density"] = float(hot.mean())      # no cut list: worst case
+        out["cut_contrast"] = 0.0
+    return out
 
 
 def caption_block(path: Path) -> dict:
@@ -197,15 +221,23 @@ def caption_block(path: Path) -> dict:
     ink, band = [], []
     for f in fr:
         L = _luma(f)
-        m = L > 0.93
-        m[: int(0.50 * 1920)] = False      # type lives in the lower half
+        # a bright backdrop is not type: the glyph must also be separated from
+        # what sits behind it, so compare against a dilated local minimum.
+        from scipy import ndimage
+        floor = ndimage.grey_erosion(L, size=(25, 25))
+        m = (L > 0.86) & ((L - floor) > 0.30)
+        m[: 1180] = False                  # the caption zone, not the whole lower half
+        m[1700:] = False
         ink.append(float(m.mean()))
-        rows = np.where(m.any(axis=1))[0]
+        row_px = m.sum(axis=1)
+        # a text row carries at least 0.4 % of the frame width in ink; one stray
+        # lit pixel in the toe of the frame must not set the top of the band
+        rows = np.where(row_px > 0.012 * 1080)[0]
         band.append(int(rows[-1] - rows[0]) if len(rows) else 0)
     return {"caption_ink": float(np.mean(ink)), "caption_band_px": float(np.median(band))}
 
 
-def measure(path: Path, fps: float = 4.0) -> dict:
+def measure(path: Path, fps: float = 4.0, cut_frames: list[int] | None = None) -> dict:
     prox = _decode(path, 270, 480, fps)
     fr_stats = []
     for f in prox:
@@ -223,12 +255,29 @@ def measure(path: Path, fps: float = 4.0) -> dict:
         "detail_share": float(np.mean([detail_share(f) for f in prox[::2]])),
     }
     out.update(palette_stats(prox))
-    out.update(flash_stats(prox))
+    out.update(flash_stats(prox, cut_frames))
     out.update(caption_block(path))
     return out
 
 
 # ------------------------------------------------------------------ gate
+
+# ------------------------------------------------------------------ bands as data
+
+def bands_from_look(look: dict) -> dict:
+    """The gate's limits, read from the film's look file.
+
+    A film that changes its accent or its saturation target should move its own
+    tests with it, or the gate will fail the film for having a look. Only the two
+    colour bands are derived; everything else is structural (light in the frame,
+    no dead black, no glitch frames, type load).
+    """
+    out = dict(BANDS)
+    sat = float(look.get("sat_mean", 0.44))
+    out["sat_mean"] = (round(sat - 0.10, 3), round(sat + 0.12, 3))
+    out["caption_ink"] = (0.0, 0.0060)
+    return out
+
 
 def grade(m: dict, bands: dict | None = None) -> tuple[dict, int]:
     bands = bands or BANDS
@@ -253,13 +302,24 @@ def main() -> int:
     ap.add_argument("--json", type=Path, default=None)
     ap.add_argument("--look", type=Path, default=None,
                     help="films/<film>/look.json; moves the colour bands with the film")
+    ap.add_argument("--film", type=Path, default=None,
+                    help="films/<film>.json; its cut list is what separates a cut "
+                         "from a glitch")
     a = ap.parse_args()
 
     bands = BANDS
     if a.look:
         import json as _json
         bands = bands_from_look(_json.loads(a.look.read_text()))
-    mine = measure(a.video)
+    cuts = None
+    if a.film:
+        import json as _json
+        film = _json.loads(a.film.read_text())
+        cuts = sorted(v["start"] for k, v in film["shots"].items() if v.get("start"))
+        cuts = [c for c in cuts if c > 0]
+        print(f"[gate] {len(cuts)} designed cuts from {a.film.name}", flush=True)
+
+    mine = measure(a.video, cut_frames=cuts)
     other = measure(a.bench) if a.bench else None
     verdict, fails = grade(mine, bands)
 
@@ -281,20 +341,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
-
-
-# ------------------------------------------------------------------ bands as data
-
-def bands_from_look(look: dict) -> dict:
-    """The gate's limits, read from the film's look file.
-
-    A film that changes its accent or its saturation target should move its own
-    tests with it, or the gate will fail the film for having a look. Only the two
-    colour bands are derived; everything else is structural (light in the frame,
-    no dead black, no glitch frames, type load).
-    """
-    out = dict(BANDS)
-    sat = float(look.get("sat_mean", 0.44))
-    out["sat_mean"] = (round(sat - 0.10, 3), round(sat + 0.12, 3))
-    out["caption_ink"] = (0.0, 0.0060)
-    return out

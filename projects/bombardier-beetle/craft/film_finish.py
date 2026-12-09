@@ -204,7 +204,7 @@ def finish(im: np.ndarray, frame: int = 0, strength: float = 1.0,
     disp = grain(disp, frame, 0.010 * strength)
     if not light_wrap:
         disp = grade(disp, contrast=0.20 * strength, lift=0.030, sat=1.05)
-    disp = vignette(disp, 0.18 * strength)
+    disp = vignette(disp, (0.05 if light_wrap else 0.18) * strength)
     disp = gate_weave(disp, frame, 0.30 * strength)
     return np.clip(disp * 255.0, 0, 255).astype(np.uint8)
 

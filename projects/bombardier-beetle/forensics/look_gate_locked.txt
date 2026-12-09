@@ -1,0 +1,15 @@
+[gate] 18 designed cuts from pov-swallowed-bomb-45s.json
+metric                 this cut  benchmark             band  verdict
+luma_mean                0.3335     0.3411       0.28..0.42  pass
+dark_share               0.1556     0.0291          0..0.08  FAIL
+sat_mean                 0.4462     0.4367       0.37..0.59  pass
+key_fill                 0.7568     0.4653       0.35..0.68  FAIL
+detail_share             0.4383     0.4558       0.36..0.62  pass
+sat_sd_over_mean         0.4000     0.1938           0..0.3  FAIL
+hue_circ_sd_deg         33.3712    13.8265            0..25  FAIL
+glitch_density           0.0000     0.0000          0..0.02  pass
+cut_contrast             3.0783     0.0000            0..40  pass
+caption_ink              0.0053     0.0045         0..0.006  pass
+caption_band_px        243.5000   107.0000           0..200  FAIL
+
+5 metric(s) out of band

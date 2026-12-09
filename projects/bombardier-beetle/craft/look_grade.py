@@ -70,7 +70,7 @@ def shot_match(frame_rgb: np.ndarray, look: dict) -> np.ndarray:
     # exposure: scale linear so the *display* mean lands on the anchor, because
     # that is the unit the gate measures and the unit the look file states.
     m = max(st["luma_mean"], 1e-3)
-    gain = float(np.clip((anchor / m) ** 2.2, *LIFT_RANGE))
+    gain = float(np.clip(anchor / m, *LIFT_RANGE))
     gain = min(gain, MAX_SHOT_GAIN)
     sat = np.clip(sat * gain, 0.0, 4.0)
 
@@ -78,6 +78,10 @@ def shot_match(frame_rgb: np.ndarray, look: dict) -> np.ndarray:
     g = _luma(srgb)
     k = float(np.clip(sat_target / max(_sat(srgb), 1e-4), *SAT_RANGE))
     srgb = np.clip(g[..., None] + (srgb - g[..., None]) * k, 0.0, 1.0)
+    # a toe: nothing in the frame is allowed to be a hole. v2 sat at 0.25 of its
+    # pixels under 5 % luminance; the benchmark sits at 0.03.
+    toe = float(look.get("toe_strength", 0.55))
+    srgb = srgb + toe * (1.0 - np.power(np.clip(1.0 - srgb, 0.0, 1.0), 1.30))
     return np.clip(srgb * 255.0, 0, 255).astype(np.uint8)
 
 

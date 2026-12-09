@@ -20,9 +20,9 @@
     1.02,
     0.8
   ],
-  "black_lift": 0.02,
-  "contrast": 1.3,
-  "exposure_anchor": 0.345,
+  "black_lift": 0.024,
+  "contrast": 1.24,
+  "exposure_anchor": 0.33,
   "captions": {
     "line_y": 1442,
     "base_px": 64,
@@ -35,5 +35,6 @@
       228
     ],
     "fade_in_ms": 120
-  }
+  },
+  "toe_strength": 0.16
 }

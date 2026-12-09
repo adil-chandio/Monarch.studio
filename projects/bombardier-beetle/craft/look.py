@@ -28,9 +28,9 @@ CONTRAST = 1.18
 
 # how much of the exposure match is allowed to be undone, per shot, to protect a
 # motivated dark frame. The gate bands are luma 0.28-0.42, so 0.62 is the floor.
-LIFT_RANGE = (0.62, 1.45)
-SAT_RANGE = (0.80, 1.35)
-MAX_SHOT_GAIN = 1.6
+LIFT_RANGE = (0.70, 2.40)
+SAT_RANGE = (0.72, 1.55)
+MAX_SHOT_GAIN = 2.40
 
 
 def load(path: Path | str | None = None) -> dict:
