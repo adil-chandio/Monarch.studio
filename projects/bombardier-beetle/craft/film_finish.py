@@ -171,8 +171,15 @@ def gate_weave(lin: np.ndarray, frame: int, amp: float = 0.35) -> np.ndarray:
                      for c in range(3)], axis=2)
 
 
-def finish(im: np.ndarray, frame: int = 0, strength: float = 1.0) -> np.ndarray:
+def finish(im: np.ndarray, frame: int = 0, strength: float = 1.0,
+           light_wrap: bool = False) -> np.ndarray:
     """Full chain. Optics in linear, emulsion/print in display space.
+
+    `light_wrap` is for plates that have already been through
+    `craft/look_grade.finish()`: it keeps the optics (distortion, CA, diffusion) and
+    the emulsion (grain, halation, gate weave) but skips the print grade, so the
+    picture is not contrast-stretched and desaturated twice. Measured on the
+    rejected cut, double-finishing cost 0.44 -> 0.33 mean saturation per shot.
 
     `lift` is 0.030 and not 0.012 because 8-bit delivery rounds anything under
     three levels to zero: a toe you cannot measure in the file is a toe that does
@@ -185,13 +192,18 @@ def finish(im: np.ndarray, frame: int = 0, strength: float = 1.0) -> np.ndarray:
     lin = srgb_to_linear(im)
     lin = lens_distort(lin, 0.006 * strength)
     lin = chromatic_aberration(lin, 0.0010 * strength)
-    lin = diffusion(lin, 0.07 * strength)
-    lin = halation(lin, 0.80, 0.010, amount=0.22 * strength)
+    # at 1080 wide a 1.4 % diffusion radius is 15 px: enough to soften type and
+    # cost 0.03 of saturation per shot, so the locked look asks for less of it.
+    lin = diffusion(lin, (0.014 if light_wrap else 0.07) * strength,
+                    radius=(0.004 if light_wrap else 0.01))
+    lin = halation(lin, 0.80, 0.010, amount=(0.13 if light_wrap else 0.22) * strength)
 
     disp = linear_to_srgb(lin).astype(np.float32) / 255.0
-    disp = np.clip(disp * 1.10, 0.0, 1.0)              # a third of a stop back
+    if not light_wrap:
+        disp = np.clip(disp * 1.10, 0.0, 1.0)          # a third of a stop back
     disp = grain(disp, frame, 0.010 * strength)
-    disp = grade(disp, contrast=0.20 * strength, lift=0.030, sat=1.05)
+    if not light_wrap:
+        disp = grade(disp, contrast=0.20 * strength, lift=0.030, sat=1.05)
     disp = vignette(disp, 0.18 * strength)
     disp = gate_weave(disp, frame, 0.30 * strength)
     return np.clip(disp * 255.0, 0, 255).astype(np.uint8)

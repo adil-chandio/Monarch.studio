@@ -26,18 +26,23 @@ sys.path.insert(0, str(HERE / "craft"))
 sys.path.insert(0, str(HERE))
 
 from monarch_blender_v16.imax_compositor import build_vignette  # noqa: E402
-from monarch_blender_v16.retention_compositor import (  # noqa: E402
-    apply_optical_flash_pulse, build_viral_kinetic_cards,
-    composite_viral_kinetic_captions,
-)
+from monarch_blender_v16.retention_compositor import apply_optical_flash_pulse  # noqa: E402
 from film_finish import finish as film_finish  # noqa: E402
+import look as LOOK  # noqa: E402
+import look_grade as LG  # noqa: E402
+from caption_style import build_ass  # noqa: E402
 
 FPS = 24
 TOTAL_F = 1080
+LIGHT_FRAMES = Path("/tmp/short_bomb/frames_light")
+FONT_DIR = HERE.parents[1] / "sdk/monarch_blender_v16/fonts"
 W, H = 1080, 1920
 SRC = Path("/tmp/short_bomb/frames")
 OUT_FRAMES = Path("/tmp/short_bomb/frames_1080p")
-B_MP4 = HERE / "pov-swallowed-bomb-45s-1080p.mp4"
+OUT_FRAMES_V2 = Path("/tmp/short_bomb/frames_locked")
+ASS = HERE / "build" / "captions.ass"
+B_MP4 = HERE / "pov-swallowed-bomb-45s-locked.mp4"
+REPORT = HERE / "build" / "compose_report.json"
 MIX = HERE / "build" / "short_bomb_mix.wav"
 VIGNETTE = build_vignette(W, H, strength=0.20)   # kept for reference; film_finish grades
 
@@ -69,24 +74,6 @@ CAPTIONS = [
 CTA = [(42.50, 44.62, "SUBSCRIBE")]
 
 
-def caption_cards(entries=None, tag="c"):
-    words = []
-    for i, (t0, t1, text) in enumerate(entries if entries is not None else CAPTIONS):
-        toks = text.split()
-        n = max(len(toks), 1)
-        step = min(0.12, (t1 - t0) / (n + 2))
-        for k, tok in enumerate(toks):
-            a = t0 + k * step
-            b = t1 if k == n - 1 else t0 + (k + 1) * step + 0.02
-            words.append({"w": tok, "t0": a, "t1": b, "line_id": f"{tag}{i}"})
-    cards = build_viral_kinetic_cards(words)
-    # the card lives until the end of its phrase, not until its last word lands
-    for card, (t0, t1, _) in zip(cards, entries if entries is not None else CAPTIONS):
-        card["t0"] = t0
-        card["t_end"] = t1
-    return cards
-
-
 def pulse_at(t: float) -> float:
     """A 2-frame exposure punch on the cut, gone immediately."""
     p = 0.0
@@ -94,17 +81,14 @@ def pulse_at(t: float) -> float:
         d = t - c
         if 0.0 <= d < 3.0 / FPS:
             p = max(p, 0.42 * (1.0 - d * FPS / 3.0))
-    # the three in-body pulses: the picture punctuates the sound three times
-    for c, g in ((20.86, 0.50), (21.62, 0.36), (22.40, 0.30)):
-        d = t - c
-        if 0.0 <= d < 2.0 / FPS:
-            p = max(p, g * (1.0 - d * FPS / 2.0))
-    # and a small one on the two number hits
-    for c, g in ((36.5, 0.30), (41.0, 0.34)):
-        d = t - c
-        if 0.0 <= d < 2.0 / FPS:
-            p = max(p, g * (1.0 - d * FPS / 2.0))
-    return p
+    # The five extra pulses that used to fire here (20.86, 21.62, 22.40, 36.5, 41.0)
+    # are gone. Measured on the delivered cut: 36 frame pairs jumped more than 15
+    # dE_ITP, mean 30.3 against 2.3 everywhere else, 81 % of the jump in chroma, and
+    # 19 of the 36 landed where neither a cut nor a designed pulse should be. A cut
+    # carries its own punch (bible 3.1); the picture does not punch itself between
+    # cuts. Amplitude is also halved: at 0.42 the punch was brighter than the
+    # material under it.
+    return p * 0.50
 
 
 def plate(idx: int) -> Image.Image:
@@ -150,51 +134,100 @@ def whip_plate(idx: int) -> Image.Image:
 
 
 def compose_one(args):
-    idx, cards, cta_cards = args
+    idx, look, ass_burned = args
     if WHIP[0] <= idx <= WHIP[1]:
         im0 = whip_plate(idx)
     else:
         im0 = plate(idx)
-    im = im0
-    im = im.filter(ImageFilter.UnsharpMask(radius=1.1, percent=58, threshold=2))
-    arr = np.asarray(im, dtype=np.float32).copy()
     t = idx / FPS
+
+    # 1. exposure + saturation match, per shot, toward the film's anchor. This is
+    #    the step that makes nineteen shots one film instead of nineteen grades.
+    arr = LG.shot_match(np.asarray(im0, dtype=np.uint8), look)
+    arr = arr.astype(np.float32)
+    # 2. the cut's own punch, and nothing else
     arr = apply_optical_flash_pulse(arr, pulse_at(t))
     im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
-    im = composite_viral_kinetic_captions(im, t, cards, cy_center=1512)
-    im = composite_viral_kinetic_captions(im, t, cta_cards, cy_center=1745)
-    # the film chain last, so the type is photographed into the shot, not pasted on
-    arr = film_finish(np.asarray(im, dtype=np.uint8), idx)
-    out = OUT_FRAMES / f"frame_{idx:05d}.jpg"
-    Image.fromarray(arr).save(out, quality=95, subsampling=0)
+    im = im.filter(ImageFilter.UnsharpMask(radius=1.1, percent=58, threshold=2))
+    # 3. locked grade: split tone toward the look's toe/shoulder, black lift
+    im = Image.fromarray(LG.finish(np.asarray(im, dtype=np.uint8), look))
+    # 4. type is burned by libass at encode time (one style, one line), then the
+    #    optics + emulsion go on top so the words are photographed into the shot.
+    im = im.resize((1080, 1920), Image.LANCZOS) if im.size != (1080, 1920) else im
+    out = LIGHT_FRAMES / f"frame_{idx:05d}.png"
+    im.save(out)
     return idx
 
 
+def burn_and_finish():
+    """libass burns the single caption style, then film_finish wraps every frame."""
+    ff = imageio_ffmpeg.get_ffmpeg_exe()
+    LIGHT_FRAMES.mkdir(parents=True, exist_ok=True)
+    OUT_FRAMES_V2.mkdir(parents=True, exist_ok=True)
+    vf = (f"subtitles={ASS}:fontsdir={FONT_DIR}")
+    tmp = LIGHT_FRAMES / f"cap_{0:05d}.png"
+    # burn in one ffmpeg pass over the whole sequence
+    cmd = [ff, "-y", "-v", "error", "-framerate", str(FPS),
+           "-i", str(LIGHT_FRAMES / "frame_%05d.png"),
+           "-vf", vf, "-c:v", "png", "-pix_fmt", "rgb24",
+           str(OUT_FRAMES_V2 / "cap_%05d.png")]
+    subprocess.run(cmd, check=True)
+    for idx in range(TOTAL_F):
+        cap = OUT_FRAMES_V2 / f"cap_{idx:05d}.png"
+        if not cap.exists():
+            continue
+        im = np.asarray(Image.open(cap).convert("RGB"))
+        im = film_finish(im, idx, light_wrap=True)
+        Image.fromarray(im).save(OUT_FRAMES_V2 / f"frame_{idx:05d}.jpg",
+                                 quality=95, subsampling=0)
+    return len(list(OUT_FRAMES_V2.glob("frame_*.jpg")))
+
+
 def build_frames():
-    OUT_FRAMES.mkdir(parents=True, exist_ok=True)
-    cards = caption_cards()
-    cta_cards = caption_cards(CTA, tag="cta")
-    todo = [i for i in range(TOTAL_F) if not (OUT_FRAMES / f"frame_{i:05d}.jpg").exists()]
-    print(f"[compose] {len(todo)} frames to build, {len(cards)} cards", flush=True)
+    look = LOOK.load()
+    LIGHT_FRAMES.mkdir(parents=True, exist_ok=True)
+    lines = [(a, b, c) for (a, b, c) in CAPTIONS]
+    n = build_ass(lines, tuple(look["accent"]), tuple(look["captions"]["support_rgb"]),
+                  out=ASS)
+    print(f"[compose] {n}  ({len(lines)} script lines)", flush=True)
+    todo = [i for i in range(TOTAL_F) if not (LIGHT_FRAMES / f"frame_{i:05d}.png").exists()]
+    print(f"[compose] {len(todo)} frames to build", flush=True)
     t0 = time.time()
-    for n, idx in enumerate(todo):
-        compose_one((idx, cards, cta_cards))
-        if (n + 1) % 120 == 0:
-            print(f"   {n + 1}/{len(todo)}  {time.time() - t0:.1f}s", flush=True)
-    print(f"[compose] done in {time.time() - t0:.1f}s", flush=True)
+    for k, idx in enumerate(todo):
+        compose_one((idx, look, n))
+        if (k + 1) % 180 == 0:
+            print(f"   {k + 1}/{len(todo)}  {time.time() - t0:.1f}s", flush=True)
+    print(f"[compose] look pass done in {time.time() - t0:.1f}s", flush=True)
+    got = burn_and_finish()
+    print(f"[compose] burned + finished {got} frames", flush=True)
+
+
+def gate() -> bool:
+    """A cut that fails the look gate does not get encoded."""
+    gate_py = HERE / "craft" / "look_gate.py"
+    out = HERE / "forensics" / "look_gate_locked.json"
+    r = subprocess.run([sys.executable, str(gate_py), "--video", str(B_MP4),
+                        "--bench", str(HERE.parents[1] / "media/planthopper-gears-38s.mp4"),
+                        "--json", str(out)])
+    return r.returncode == 0
 
 
 def encode():
     ff = imageio_ffmpeg.get_ffmpeg_exe()
-    cmd = [ff, "-y", "-framerate", str(FPS), "-i", str(OUT_FRAMES / "frame_%05d.jpg"),
+    src = OUT_FRAMES_V2 / "frame_%05d.jpg"
+    cmd = [ff, "-y", "-framerate", str(FPS), "-i", str(src),
            "-i", str(MIX),
            "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-pix_fmt", "yuv420p",
+           "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
            "-profile:v", "high", "-level", "4.2", "-fps_mode", "cfr", "-r", str(FPS),
            "-c:a", "aac", "-b:a", "256k", "-ar", "48000",
            "-shortest", "-movflags", "+faststart", str(B_MP4)]
     print(" ".join(cmd), flush=True)
     subprocess.run(cmd, check=True)
     print(f"[encode] {B_MP4}  {B_MP4.stat().st_size / 2**20:.2f} MiB", flush=True)
+    ok = gate()
+    print(f"[gate] {'PASS' if ok else 'FAIL - look_gate printed the rows above'}", flush=True)
+    return ok
 
 
 def remux():
@@ -216,6 +249,7 @@ def main() -> int:
     ap.add_argument("--encode", action="store_true")
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--remux", action="store_true")
+    ap.add_argument("--gate-only", action="store_true")
     a = ap.parse_args()
     if a.frames or a.all:
         build_frames()
@@ -223,6 +257,8 @@ def main() -> int:
         encode()
     if a.remux:
         remux()
+    if a.gate_only:
+        return 0 if gate() else 1
     return 0
 
 

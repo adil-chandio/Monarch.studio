@@ -1,0 +1,39 @@
+{
+  "_comment": "The film's lock. A new film copies this and changes accent + hue_anchor_deg only.",
+  "film": "pov-swallowed-bomb",
+  "version": 1,
+  "accent": [
+    255,
+    172,
+    56
+  ],
+  "accent_name": "amber",
+  "hue_anchor_deg": 30,
+  "sat_mean": 0.47,
+  "toe_rgb": [
+    0.93,
+    0.99,
+    1.1
+  ],
+  "shoulder_rgb": [
+    1.18,
+    1.02,
+    0.8
+  ],
+  "black_lift": 0.02,
+  "contrast": 1.3,
+  "exposure_anchor": 0.345,
+  "captions": {
+    "line_y": 1442,
+    "base_px": 64,
+    "lo_px": 60,
+    "hi_px": 68,
+    "max_words": 2,
+    "support_rgb": [
+      232,
+      231,
+      228
+    ],
+    "fade_in_ms": 120
+  }
+}

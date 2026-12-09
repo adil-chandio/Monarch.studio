@@ -230,9 +230,10 @@ def measure(path: Path, fps: float = 4.0) -> dict:
 
 # ------------------------------------------------------------------ gate
 
-def grade(m: dict) -> tuple[dict, int]:
+def grade(m: dict, bands: dict | None = None) -> tuple[dict, int]:
+    bands = bands or BANDS
     verdict, fails = {}, 0
-    for k, (lo, hi) in BANDS.items():
+    for k, (lo, hi) in bands.items():
         v = m.get(k)
         if v is None:
             verdict[k] = "skip"
@@ -250,14 +251,20 @@ def main() -> int:
     ap.add_argument("--bench", type=Path, default=None,
                     help="measure the benchmark too, to print side by side")
     ap.add_argument("--json", type=Path, default=None)
+    ap.add_argument("--look", type=Path, default=None,
+                    help="films/<film>/look.json; moves the colour bands with the film")
     a = ap.parse_args()
 
+    bands = BANDS
+    if a.look:
+        import json as _json
+        bands = bands_from_look(_json.loads(a.look.read_text()))
     mine = measure(a.video)
     other = measure(a.bench) if a.bench else None
-    verdict, fails = grade(mine)
+    verdict, fails = grade(mine, bands)
 
     print(f"{'metric':20s} {'this cut':>10s} {'benchmark':>10s} {'band':>16s}  verdict")
-    for k, (lo, hi) in BANDS.items():
+    for k, (lo, hi) in bands.items():
         band = f"{'-inf' if lo is None else f'{lo:g}'}..{'inf' if hi is None else f'{hi:g}'}"
         v = mine.get(k)
         b = other.get(k) if other else None
@@ -268,9 +275,26 @@ def main() -> int:
     if a.json:
         a.json.parent.mkdir(parents=True, exist_ok=True)
         a.json.write_text(json.dumps({"this": mine, "benchmark": other,
-                                      "bands": BANDS, "verdict": verdict}, indent=2))
+                                      "bands": bands, "verdict": verdict}, indent=2))
     return 0 if not fails else 1
 
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+# ------------------------------------------------------------------ bands as data
+
+def bands_from_look(look: dict) -> dict:
+    """The gate's limits, read from the film's look file.
+
+    A film that changes its accent or its saturation target should move its own
+    tests with it, or the gate will fail the film for having a look. Only the two
+    colour bands are derived; everything else is structural (light in the frame,
+    no dead black, no glitch frames, type load).
+    """
+    out = dict(BANDS)
+    sat = float(look.get("sat_mean", 0.44))
+    out["sat_mean"] = (round(sat - 0.10, 3), round(sat + 0.12, 3))
+    out["caption_ink"] = (0.0, 0.0060)
+    return out
