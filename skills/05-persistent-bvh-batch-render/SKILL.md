@@ -1,6 +1,8 @@
 ---
 name: 05-persistent-bvh-batch-render
-description: Execute crash-safe, idempotent persistent-BVH Blender Cycles frame batches within 2-vCPU / 3.8 GiB RAM sandbox budgets.
+description: Execute crash-safe, idempotent persistent-BVH Blender Cycles frame batches within 2-vCPU / 3.8 GiB RAM sandbox budgets. Use when a frame batch must survive a crash inside a 2-vCPU sandbox.
+metadata:
+  status: prose-only
 ---
 
 # Skill 05 — Persistent-BVH Batch Rendering (`540x960 @ 3-4 spp` + OIDN)

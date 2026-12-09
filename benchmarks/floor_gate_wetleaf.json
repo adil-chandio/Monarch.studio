@@ -1,0 +1,45 @@
+{
+  "reference": {
+    "file": "media/planthopper-gears-v17-ultra-full-film.mp4",
+    "endpoint_mean": 0.1372,
+    "floor": 0.0587,
+    "floor_shot": "S07",
+    "asl_s": 3.83
+  },
+  "candidate": {
+    "file": "media_tmp/wet-leaf-90s-audit.mp4",
+    "endpoint_mean": 0.0179,
+    "asl_s": 3.91,
+    "below_floor": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "S11",
+      "S12",
+      "S13",
+      "S14",
+      "S15",
+      "S16",
+      "S17",
+      "S18",
+      "S19",
+      "S20",
+      "S21",
+      "S22",
+      "S23"
+    ]
+  },
+  "tests": {
+    "floor": false,
+    "pace": false,
+    "coverage": false
+  },
+  "verdict": "fail"
+}

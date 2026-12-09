@@ -1,0 +1,56 @@
+{
+  "thresholds": {
+    "min_endpoint": 0.008,
+    "ratio_min": 1.6,
+    "gap": 8,
+    "blur_px_at_160x90": 3,
+    "note": "endpoint floor sits between the loudest still (0.0018) and the quietest move (0.0071); ratio floor sits between the stills (<= 8.36) and the slowest move (3.75)"
+  },
+  "clips": {
+    "static": {
+      "g1": 0.0,
+      "g_gap": 0.0,
+      "endpoint": 0.0,
+      "ratio": 0.0,
+      "n": 72,
+      "gap": 8,
+      "frames": 72
+    },
+    "grain": {
+      "g1": 0.0016074596205726266,
+      "g_gap": 0.001607596524991095,
+      "endpoint": 0.0015408496838063002,
+      "ratio": 1.0000851681850769,
+      "n": 72,
+      "gap": 8,
+      "frames": 72
+    },
+    "brightness_flicker": {
+      "g1": 0.0017633249517530203,
+      "g_gap": 0.014745383523404598,
+      "endpoint": 0.12332244962453842,
+      "ratio": 8.362261027807373,
+      "n": 72,
+      "gap": 8,
+      "frames": 72
+    },
+    "push_6pct": {
+      "g1": 0.0010447930544614792,
+      "g_gap": 0.0039145988412201405,
+      "endpoint": 0.01853104494512081,
+      "ratio": 3.7467695870526763,
+      "n": 72,
+      "gap": 8,
+      "frames": 72
+    },
+    "pan_80px": {
+      "g1": 0.0010945565300062299,
+      "g_gap": 0.008521119132637978,
+      "endpoint": 0.06280392408370972,
+      "ratio": 7.784996844876964,
+      "n": 72,
+      "gap": 8,
+      "frames": 72
+    }
+  }
+}

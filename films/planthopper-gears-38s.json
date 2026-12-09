@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0",
+  "id": "planthopper-gears-38s",
+  "title": "Planthopper \u2014 the 38 second cut",
+  "fps": 30,
+  "frames": 1140,
+  "duration_sec": 38.0,
+  "aspect": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "source_film": "planthopper-gears-v17-ultra (76.6 s, 2298 frames)",
+  "rebuild": {
+    "picture": "projects/planthopper-gears-38s/compose_38s.py",
+    "source_frames": "/tmp/v17_full_build/frames_3d + /tmp/v17_pilot_build/frames_3d",
+    "audio": "projects/planthopper-gears-38s/build_38s.py",
+    "note": "no render was repeated: frames are the approved v17 renders, recomposited"
+  },
+  "audio": {
+    "target_lufs": -14.0,
+    "measured_lufs": -14.07,
+    "true_peak_dbtp": -1.0,
+    "speech_sec": 34.74,
+    "speech_share": 0.91,
+    "vo_lines": 13,
+    "max_vo_gap_sec": 0.28,
+    "median_vo_gap_sec": 0.12,
+    "onsets_per_sec": 4.71,
+    "notes": "gaps filled: 5 lines added back, scene ambience per set, whoosh on every cut, sub on six structural beats"
+  },
+  "shots": {
+    "B01": {
+      "start": 0,
+      "end": 65,
+      "shot": "S01A",
+      "engine": "planthopper-gears-17-ultra (raw frames)",
+      "speed": 1.0,
+      "note": "hind leg, gears in the joint"
+    },
+    "B02": {
+      "start": 66,
+      "end": 135,
+      "shot": "S02B",
+      "engine": "planthopper-gears-17-ultra (raw frames)",
+      "speed": 1.0,
+      "note": "gear teeth rolling, macro"
+    },
+    "B03": {
+      "start": 136,
+      "end": 204,
+      "shot": "S01B",
+      "engine": "planthopper-gears-17-ultra (raw frames)",
+      "speed": 1.0,
+      "note": "the living creature"
+    },
+    "B04": {
+      "start": 205,
+      "end": 243,
+      "shot": "S03A",
+      "engine": "planthopper-gears-17-ultra (raw frames)",
+      "speed": 1.0,
+      "note": "resilin charge"
+    },
+    "B05": {
+      "start": 244,
+      "end": 312,
+      "shot": "S03B",
+      "engine": "planthopper-gears-17-ultra (raw frames)",
+      "speed": 1.0,
+      "note": "the launch"
+    },
+    "B06": {
+      "start": 313,
+      "end": 420,
+      "shot": "S06",
+      "engine": "planthopper-gears-17-ultra (raw frames)",
+      "speed": 1.0,
+      "note": "teeth lock: thirty microseconds"
+    },
+    "B07": {
+      "start": 421,
+      "end": 486,
+      "shot": "S07",
+      "engine": "planthopper-gears-17-ultra (raw frames)",
+      "speed": 1.0,
+      "note": "Cambridge lab"
+    },
+    "B08": {
+      "start": 487,
+      "end": 653,
+      "shot": "S08",
+      "engine": "planthopper-gears-17-ultra (raw frames)",
+      "speed": 1.0,
+      "note": "dead nymph, one tendon, 400 G"
+    },
+    "B09": {
+      "start": 654,
+      "end": 719,
+      "shot": "S09",
+      "engine": "planthopper-gears-17-ultra (raw frames)",
+      "speed": 1.0,
+      "note": "final molt"
+    },
+    "B10": {
+      "start": 720,
+      "end": 773,
+      "shot": "S10",
+      "engine": "planthopper-gears-17-ultra (raw frames)",
+      "speed": 1.0,
+      "note": "gears shed, drifting"
+    },
+    "B11": {
+      "start": 774,
+      "end": 827,
+      "shot": "S11",
+      "engine": "planthopper-gears-17-ultra (raw frames)",
+      "speed": 1.0,
+      "note": "broken tooth, buckle"
+    },
+    "B12": {
+      "start": 828,
+      "end": 875,
+      "shot": "S12",
+      "engine": "planthopper-gears-17-ultra (raw frames)",
+      "speed": 0.75,
+      "note": "friction pads close (slow)"
+    },
+    "B13": {
+      "start": 876,
+      "end": 941,
+      "shot": "S12",
+      "engine": "planthopper-gears-17-ultra (raw frames)",
+      "speed": 1.35,
+      "note": "700 G snap (fast)"
+    },
+    "B14": {
+      "start": 942,
+      "end": 1013,
+      "shot": "S15",
+      "engine": "planthopper-gears-17-ultra (raw frames)",
+      "speed": 1.0,
+      "note": "dewy leaf"
+    },
+    "B15": {
+      "start": 1014,
+      "end": 1079,
+      "shot": "S16",
+      "engine": "planthopper-gears-17-ultra (raw frames)",
+      "speed": 1.0,
+      "note": "crane up"
+    },
+    "B16": {
+      "start": 1080,
+      "end": 1139,
+      "shot": "S01A",
+      "engine": "planthopper-gears-17-ultra (raw frames)",
+      "speed": 1.0,
+      "note": "loop back into the first frame"
+    }
+  },
+  "deliverable": {
+    "file": "media/planthopper-gears-38s.mp4",
+    "duration_sec": 38.0,
+    "size_mib": 45.0,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 30,
+    "codec": "H.264 High / AAC 256k"
+  }
+}

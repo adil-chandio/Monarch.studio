@@ -19,6 +19,17 @@
 | **5. Numeric regression gate (audio)** | Automate what we measured by hand: `3–7 kHz` vs `42–1,150 Hz` ratio, LUFS, true peak, VO drift, mono fold-down, and a "no energy above `8.5 kHz`" check. | `scripts/verify_audio_gate.py` prints `passed: true` on the current master and fails on a deliberately brightened mix. |
 | **6. CI job** | GitHub Action: bootstrap, render a `12`-frame smoke test at `270x480`, run both gates, run SDK unit tests. | PR turns red if a commit breaks the pipeline, in under `6` minutes. |
 
+### Tier 1 progress (updated)
+
+| Item | Status |
+| :--- | :--- |
+| `film.json` single source of truth | ✅ shipped `17.4.0` (`films/planthopper-gears-v17.json`, `validate_film.py`) |
+| Resumable render | ✅ shipped `17.4.0` (`monarch render --execute`; state is *derived from disk*, so no stale state file can lie) |
+| Numeric visual gate (SSIM) | ✅ shipped `17.4.0` (`verify_visual_gate.py`, self-test included) |
+| Numeric audio gate | ✅ shipped `17.1.0` (+ `--from-mp4`) |
+| CI | ✅ shipped `17.3.0` (17 audit checks, all gates forced to fail) |
+| `production_state.json` | ✅ superseded — the disk **is** the state; `monarch status` derives it |
+
 > **Already shipped ahead of schedule:** the *idea-level* gate — `docs/CREATIVE_ENGINE.md`, `docs/LEVEL_RUBRIC.md`, `scripts/verify_level_gate.py` — landed in V17.2. So "level for any topic" is now scored before render, not hoped for.
 
 **Why Tier 1 first:** items 4–6 convert "never regress" from a promise into a *build failure*. That is the single biggest quality insurance available.

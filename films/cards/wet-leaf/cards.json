@@ -1,0 +1,1800 @@
+{
+  "film": "wet-leaf",
+  "schema": "schemas/shot_card.schema.json",
+  "note": "Authored after the render (diagnosis). Camera poses read from the engine's SHOT_PLAN so a card cannot disagree with what was rendered.",
+  "cards": [
+    {
+      "id": "S01",
+      "frames": [
+        0,
+        215
+      ],
+      "job": "Establish an animal that looks like it is aiming a gun, before any explanation of what the gun is.",
+      "beat": {
+        "t_in": "leaf, rain, and a beetle small in a wet world",
+        "t_mid": "the camera drifts down to the flank and the abdomen is already raised",
+        "t_out": "we are close enough to see the orange marginal line, and no words have been offered"
+      },
+      "state_change": {
+        "object": "camera",
+        "channel": "radius",
+        "from": 26.0,
+        "to": 17.5,
+        "at_frame": 145
+      },
+      "camera": {
+        "verbs": [
+          "dolly_in",
+          "arc_left"
+        ],
+        "from": {
+          "az": 114.0,
+          "el": 18.0,
+          "radius": 26.0,
+          "lens": 30.0
+        },
+        "to": {
+          "az": 146.0,
+          "el": 11.0,
+          "radius": 17.5,
+          "lens": 30.0
+        },
+        "focus_pull": [
+          26.0,
+          17.5
+        ]
+      },
+      "sound": {
+        "layers": [
+          "room bed",
+          "material foley per shot",
+          "tail"
+        ]
+      },
+      "evidence": [
+        {
+          "tag": "EV2",
+          "claim": "Establish an animal that looks like it is aiming a gun, before any explanation of what the gun is."
+        }
+      ],
+      "probes": [
+        {
+          "id": "S01_camera_distance_0",
+          "type": "camera_distance",
+          "min": 6.0
+        },
+        {
+          "id": "S01_frame_delta_1",
+          "type": "frame_delta",
+          "min": 0.008,
+          "ratio_min": 1.6
+        },
+        {
+          "id": "S01_subject_coverage_2",
+          "type": "subject_coverage",
+          "target": "Beetle_Rig",
+          "min": 0.02,
+          "max": 0.3
+        }
+      ],
+      "kill_if": [
+        "S01_frame_delta_1 fails"
+      ],
+      "waiver": "shipped 2026-12, pre-v19: ASL 3.91 s. This card is an audit of what was rendered, not a template for what comes next."
+    },
+    {
+      "id": "S02",
+      "frames": [
+        216,
+        335
+      ],
+      "job": "Show the animal loading: the abdomen lifts and the whole body braces before anything fires.",
+      "beat": {
+        "t_in": "flat on the leaf, unremarkable",
+        "t_mid": "the abdomen is halfway up and the legs are gripping harder",
+        "t_out": "the tip is aimed at the frame edge and the leaf has started to hiss"
+      },
+      "state_change": {
+        "object": "Beetle_Rig",
+        "channel": "rot_x",
+        "from": 0.0,
+        "to": -0.593,
+        "at_frame": 300
+      },
+      "camera": {
+        "verbs": [
+          "arc_right",
+          "dolly_in"
+        ],
+        "from": {
+          "az": 150.0,
+          "el": 10.0,
+          "radius": 24.0,
+          "lens": 42.0
+        },
+        "to": {
+          "az": 116.0,
+          "el": 16.0,
+          "radius": 18.0,
+          "lens": 42.0
+        },
+        "focus_pull": [
+          24.0,
+          18.0
+        ]
+      },
+      "sound": {
+        "layers": [
+          "room bed",
+          "material foley per shot",
+          "tail"
+        ]
+      },
+      "evidence": [
+        {
+          "tag": "EV2",
+          "claim": "Show the animal loading: the abdomen lifts and the whole body braces before anything fires."
+        }
+      ],
+      "probes": [
+        {
+          "id": "S02_state_reached_0",
+          "type": "state_reached",
+          "target": "Beetle_Rig",
+          "channel": "rot_x",
+          "min": 0.45,
+          "within": [
+            290,
+            335
+          ]
+        },
+        {
+          "id": "S02_frame_delta_1",
+          "type": "frame_delta",
+          "min": 0.008,
+          "ratio_min": 1.6
+        },
+        {
+          "id": "S02_focus_plane_hits_2",
+          "type": "focus_plane_hits",
+          "max": 1.5
+        }
+      ],
+      "kill_if": [
+        "S02_frame_delta_1 fails"
+      ],
+      "waiver": "shipped 2026-12, pre-v19: ASL 3.91 s. This card is an audit of what was rendered, not a template for what comes next."
+    },
+    {
+      "id": "S03",
+      "frames": [
+        336,
+        397
+      ],
+      "job": "Make the inside of the animal a hostile room rather than a diagram.",
+      "beat": {
+        "t_in": "a dark red cavity, wet and moving",
+        "t_mid": "the walls contract and something is being pushed forward",
+        "t_out": "the floor of the cavity is all we can see, and it looks like it is about to ignite"
+      },
+      "state_change": {
+        "object": "camera",
+        "channel": "radius",
+        "from": 26.0,
+        "to": 18.0,
+        "at_frame": 380
+      },
+      "camera": {
+        "verbs": [
+          "dolly_in"
+        ],
+        "from": {
+          "az": 70.0,
+          "el": 6.0,
+          "radius": 26.0,
+          "lens": 60.0
+        },
+        "to": {
+          "az": 96.0,
+          "el": 2.0,
+          "radius": 18.0,
+          "lens": 60.0
+        }
+      },
+      "sound": {
+        "layers": [
+          "room bed",
+          "material foley per shot",
+          "tail"
+        ]
+      },
+      "evidence": [
+        {
+          "tag": "EV2",
+          "claim": "Make the inside of the animal a hostile room rather than a diagram."
+        }
+      ],
+      "probes": [
+        {
+          "id": "S03_camera_distance_0",
+          "type": "camera_distance",
+          "min": 5.0
+        },
+        {
+          "id": "S03_frame_delta_1",
+          "type": "frame_delta",
+          "min": 0.008,
+          "ratio_min": 1.6
+        },
+        {
+          "id": "S03_coverage_2",
+          "type": "subject_coverage",
+          "target": "Beetle_Rig",
+          "min": 0.01,
+          "max": 0.45
+        }
+      ],
+      "kill_if": [
+        "S03_frame_delta_1 fails"
+      ]
+    },
+    {
+      "id": "S04",
+      "frames": [
+        398,
+        455
+      ],
+      "job": "Put the fire inside the animal's own body, so the danger is pointed inward from the start.",
+      "beat": {
+        "t_in": "the cavity walls are lit from below",
+        "t_mid": "a pulse of light travels along the wall",
+        "t_out": "the wall is bright enough to bleed and the camera is still inside the animal"
+      },
+      "state_change": {
+        "object": "camera",
+        "channel": "az",
+        "from": -38.0,
+        "to": 16.0,
+        "at_frame": 440
+      },
+      "camera": {
+        "verbs": [
+          "arc_right"
+        ],
+        "from": {
+          "az": -40.0,
+          "el": 0.0,
+          "radius": 19.5,
+          "lens": 85.0
+        },
+        "to": {
+          "az": 16.0,
+          "el": 12.0,
+          "radius": 10.0,
+          "lens": 85.0
+        }
+      },
+      "sound": {
+        "layers": [
+          "room bed",
+          "material foley per shot",
+          "tail"
+        ]
+      },
+      "evidence": [
+        {
+          "tag": "EV2",
+          "claim": "Put the fire inside the animal's own body, so the danger is pointed inward from the start."
+        }
+      ],
+      "probes": [
+        {
+          "id": "S04_camera_arc_0",
+          "type": "camera_arc",
+          "min": 30.0
+        },
+        {
+          "id": "S04_frame_delta_1",
+          "type": "frame_delta",
+          "min": 0.008,
+          "ratio_min": 1.6
+        },
+        {
+          "id": "S04_coverage_2",
+          "type": "subject_coverage",
+          "target": "Beetle_Rig",
+          "min": 0.01,
+          "max": 0.45
+        }
+      ],
+      "kill_if": [
+        "S04_frame_delta_1 fails"
+      ]
+    },
+    {
+      "id": "S05",
+      "frames": [
+        456,
+        545
+      ],
+      "job": "Name the two tanks by their behaviour: one drains, one glows, and neither has a label.",
+      "beat": {
+        "t_in": "two glass chambers and a cold bench",
+        "t_mid": "the amber chamber's fill line starts to fall",
+        "t_out": "one chamber is visibly emptier and the bench has a warm spill on it"
+      },
+      "state_change": {
+        "object": "tank_a_fluid",
+        "channel": "scale_z",
+        "from": 0.92,
+        "to": 0.35,
+        "at_frame": 520
+      },
+      "camera": {
+        "verbs": [
+          "dolly_in",
+          "arc_left"
+        ],
+        "from": {
+          "az": 88.0,
+          "el": 22.0,
+          "radius": 33.0,
+          "lens": 44.0
+        },
+        "to": {
+          "az": 134.0,
+          "el": 9.0,
+          "radius": 20.0,
+          "lens": 44.0
+        },
+        "focus_pull": [
+          33.0,
+          20.0
+        ]
+      },
+      "sound": {
+        "layers": [
+          "room bed",
+          "material foley per shot",
+          "tail"
+        ]
+      },
+      "evidence": [
+        {
+          "tag": "EV1",
+          "claim": "Name the two tanks by their behaviour: one drains, one glows, and neither has a label."
+        }
+      ],
+      "probes": [
+        {
+          "id": "S05_state_reached_0",
+          "type": "state_reached",
+          "target": "tank_a_fluid",
+          "channel": "scale_z",
+          "min": 0.3,
+          "within": [
+            500,
+            545
+          ],
+          "direction": "down"
+        },
+        {
+          "id": "S05_camera_distance_1",
+          "type": "camera_distance",
+          "min": 6.0
+        },
+        {
+          "id": "S05_frame_delta_9",
+          "type": "frame_delta",
+          "min": 0.008,
+          "ratio_min": 1.6
+        }
+      ],
+      "kill_if": [
+        "S05_frame_delta_9 fails"
+      ],
+      "waiver": "shipped 2026-12, pre-v19: ASL 3.91 s. This card is an audit of what was rendered, not a template for what comes next."
+    },
+    {
+      "id": "S06",
+      "frames": [
+        546,
+        581
+      ],
+      "job": "Prove the valve is the thing that decides \u2014 a part that moves and can fail.",
+      "beat": {
+        "t_in": "the barrel sits square, closed",
+        "t_mid": "it rotates a quarter turn and the seam opens",
+        "t_out": "fluid is past the valve and the barrel is no longer aligned with its seat"
+      },
+      "state_change": {
+        "object": "Valve",
+        "channel": "rot_norm",
+        "from": 0.0,
+        "to": 1.0,
+        "at_frame": 570
+      },
+      "camera": {
+        "verbs": [
+          "dolly_in"
+        ],
+        "from": {
+          "az": 140.0,
+          "el": 8.0,
+          "radius": 17.0,
+          "lens": 78.0
+        },
+        "to": {
+          "az": 112.0,
+          "el": 14.0,
+          "radius": 12.5,
+          "lens": 78.0
+        }
+      },
+      "sound": {
+        "layers": [
+          "room bed",
+          "material foley per shot",
+          "tail"
+        ]
+      },
+      "evidence": [
+        {
+          "tag": "EV1",
+          "claim": "Prove the valve is the thing that decides \u2014 a part that moves and can fail."
+        }
+      ],
+      "probes": [
+        {
+          "id": "S06_state_reached_0",
+          "type": "state_reached",
+          "target": "Valve",
+          "channel": "rot_norm",
+          "min": 0.6,
+          "within": [
+            560,
+            581
+          ]
+        },
+        {
+          "id": "S06_focus_plane_hits_1",
+          "type": "focus_plane_hits",
+          "max": 1.0
+        },
+        {
+          "id": "S06_frame_delta_9",
+          "type": "frame_delta",
+          "min": 0.008,
+          "ratio_min": 1.6
+        }
+      ],
+      "kill_if": [
+        "S06_frame_delta_9 fails"
+      ]
+    },
+    {
+      "id": "S07",
+      "frames": [
+        582,
+        647
+      ],
+      "job": "Show the two chemicals meeting: the chamber should read as a place where something starts.",
+      "beat": {
+        "t_in": "two thin streams enter from above",
+        "t_mid": "the streams break into one another and the chamber brightens",
+        "t_out": "the chamber is warmer than the room and the camera is close enough to see it"
+      },
+      "state_change": {
+        "object": "ReactionCore",
+        "channel": "emission",
+        "from": 0.6,
+        "to": 6.0,
+        "at_frame": 630
+      },
+      "camera": {
+        "verbs": [
+          "arc_right",
+          "dolly_in"
+        ],
+        "from": {
+          "az": 70.0,
+          "el": 14.0,
+          "radius": 23.0,
+          "lens": 56.0
+        },
+        "to": {
+          "az": 40.0,
+          "el": 20.0,
+          "radius": 17.0,
+          "lens": 56.0
+        }
+      },
+      "sound": {
+        "layers": [
+          "room bed",
+          "material foley per shot",
+          "tail"
+        ]
+      },
+      "evidence": [
+        {
+          "tag": "EV1",
+          "claim": "Show the two chemicals meeting: the chamber should read as a place where something starts."
+        }
+      ],
+      "probes": [
+        {
+          "id": "S07_emission_curve_0",
+          "type": "emission_curve",
+          "target": "ReactionCore",
+          "min": 4.0,
+          "within": [
+            620,
+            647
+          ]
+        },
+        {
+          "id": "S07_frame_delta_1",
+          "type": "frame_delta",
+          "min": 0.008,
+          "ratio_min": 1.6
+        },
+        {
+          "id": "S07_coverage_2",
+          "type": "subject_coverage",
+          "target": "Beetle_Rig",
+          "min": 0.01,
+          "max": 0.45
+        }
+      ],
+      "kill_if": [
+        "S07_frame_delta_1 fails"
+      ]
+    },
+    {
+      "id": "S08",
+      "frames": [
+        648,
+        679
+      ],
+      "job": "Prove the mixture ignites without a spark \u2014 the shot the film is built around.",
+      "beat": {
+        "t_in": "the valve closes and the track goes quiet",
+        "t_mid": "the chamber's brightness accelerates",
+        "t_out": "one hot slug leaves the nozzle and the bench is lit by it"
+      },
+      "state_change": {
+        "object": "ReactionCore",
+        "channel": "emission",
+        "from": 0.6,
+        "to": 16.0,
+        "at_frame": 660
+      },
+      "camera": {
+        "verbs": [
+          "dolly_in",
+          "roll_ccw"
+        ],
+        "from": {
+          "az": 112.0,
+          "el": 10.0,
+          "radius": 26.0,
+          "lens": 52.0
+        },
+        "to": {
+          "az": 88.0,
+          "el": 16.0,
+          "radius": 19.0,
+          "lens": 52.0
+        },
+        "focus_pull": [
+          26.0,
+          19.0
+        ]
+      },
+      "sound": {
+        "layers": [
+          "room bed",
+          "material foley per shot",
+          "tail"
+        ]
+      },
+      "evidence": [
+        {
+          "tag": "EV0",
+          "claim": "Prove the mixture ignites without a spark \u2014 the shot the film is built around.",
+          "source": "Eisner & Aneshansley 1999, PNAS 96:9705 \u2014 catalase/peroxidase yields the heat with no spark"
+        }
+      ],
+      "probes": [
+        {
+          "id": "S08_emission_curve_0",
+          "type": "emission_curve",
+          "target": "ReactionCore",
+          "min": 8.0,
+          "within": [
+            656,
+            672
+          ]
+        },
+        {
+          "id": "S08_emission_curve_1",
+          "type": "emission_curve",
+          "target": "ReactionCore",
+          "max": 1.5,
+          "within": [
+            648,
+            655
+          ]
+        },
+        {
+          "id": "S08_sound_hole_2",
+          "type": "sound_hole",
+          "at": [
+            648,
+            655
+          ],
+          "min_db": -12.0
+        },
+        {
+          "id": "S08_frame_delta_3",
+          "type": "frame_delta",
+          "min": 0.008,
+          "ratio_min": 1.6
+        }
+      ],
+      "kill_if": [
+        "S08_frame_delta_3 fails"
+      ]
+    },
+    {
+      "id": "S09",
+      "frames": [
+        680,
+        701
+      ],
+      "job": "End the ignition on the mechanism, not on the fire: the valve slams and the light dies.",
+      "beat": {
+        "t_in": "the chamber is still bright",
+        "t_mid": "the barrel snaps back to its seat",
+        "t_out": "the light is gone and only the metal edge is visible"
+      },
+      "state_change": {
+        "object": "Valve",
+        "channel": "rot_norm",
+        "from": 0.0,
+        "to": 0.94,
+        "at_frame": 695
+      },
+      "camera": {
+        "verbs": [
+          "dolly_out"
+        ],
+        "from": {
+          "az": 30.0,
+          "el": 18.0,
+          "radius": 20.0,
+          "lens": 62.0
+        },
+        "to": {
+          "az": 62.0,
+          "el": 10.0,
+          "radius": 27.0,
+          "lens": 62.0
+        }
+      },
+      "sound": {
+        "layers": [
+          "room bed",
+          "material foley per shot",
+          "tail"
+        ]
+      },
+      "evidence": [
+        {
+          "tag": "EV1",
+          "claim": "End the ignition on the mechanism, not on the fire: the valve slams and the light dies."
+        }
+      ],
+      "probes": [
+        {
+          "id": "S09_state_reached_0",
+          "type": "state_reached",
+          "target": "Valve",
+          "channel": "rot_norm",
+          "min": 0.8,
+          "within": [
+            690,
+            701
+          ]
+        },
+        {
+          "id": "S09_frame_delta_1",
+          "type": "frame_delta",
+          "min": 0.008,
+          "ratio_min": 1.6
+        },
+        {
+          "id": "S09_coverage_2",
+          "type": "subject_coverage",
+          "target": "Beetle_Rig",
+          "min": 0.01,
+          "max": 0.45
+        }
+      ],
+      "kill_if": [
+        "S09_frame_delta_1 fails"
+      ]
+    },
+    {
+      "id": "S10",
+      "frames": [
+        702,
+        801
+      ],
+      "job": "Make the jet a train of pulses, not a stream \u2014 the rate is the argument.",
+      "beat": {
+        "t_in": "a thin hard line leaves the nozzle",
+        "t_mid": "the line breaks into discrete slugs",
+        "t_out": "the slugs are countable and the camera is tracking them out of frame"
+      },
+      "state_change": {
+        "object": "Jet",
+        "channel": "scale_x",
+        "from": 0.001,
+        "to": 1.0,
+        "at_frame": 760
+      },
+      "camera": {
+        "verbs": [
+          "lead_tracking",
+          "dolly_in"
+        ],
+        "from": {
+          "az": 150.0,
+          "el": 8.0,
+          "radius": 16.0,
+          "lens": 68.0
+        },
+        "to": {
+          "az": 168.0,
+          "el": 4.0,
+          "radius": 21.0,
+          "lens": 68.0
+        }
+      },
+      "sound": {
+        "layers": [
+          "room bed",
+          "material foley per shot",
+          "tail"
+        ]
+      },
+      "evidence": [
+        {
+          "tag": "EV0",
+          "claim": "Make the jet a train of pulses, not a stream \u2014 the rate is the argument.",
+          "source": "Aneshansley & Eisner 1969, Science 165:1085 \u2014 the jet is pulsed, not a stream"
+        }
+      ],
+      "probes": [
+        {
+          "id": "S10_state_reached_0",
+          "type": "state_reached",
+          "target": "Jet",
+          "channel": "scale_x",
+          "min": 0.5,
+          "within": [
+            740,
+            801
+          ],
+          "direction": "up"
+        },
+        {
+          "id": "S10_camera_distance_1",
+          "type": "camera_distance",
+          "min": 4.0
+        },
+        {
+          "id": "S10_frame_delta_9",
+          "type": "frame_delta",
+          "min": 0.008,
+          "ratio_min": 1.6
+        }
+      ],
+      "kill_if": [
+        "S10_frame_delta_9 fails"
+      ],
+      "waiver": "shipped 2026-12, pre-v19: ASL 3.91 s. This card is an audit of what was rendered, not a template for what comes next."
+    },
+    {
+      "id": "S11",
+      "frames": [
+        802,
+        833
+      ],
+      "job": "Break the machine apart so the audience sees the parts it has been asked to believe in.",
+      "beat": {
+        "t_in": "the assembled instrument, whole",
+        "t_mid": "the parts separate along their real seams",
+        "t_out": "the chamber floats away from its tank and the bench is empty in the middle"
+      },
+      "state_change": {
+        "object": "Chamber",
+        "channel": "loc_x",
+        "from": 0.0,
+        "to": 1.71,
+        "at_frame": 815
+      },
+      "camera": {
+        "verbs": [
+          "arc_right",
+          "dolly_out"
+        ],
+        "from": {
+          "az": 100.0,
+          "el": 22.0,
+          "radius": 34.0,
+          "lens": 42.0
+        },
+        "to": {
+          "az": 130.0,
+          "el": 14.0,
+          "radius": 25.0,
+          "lens": 42.0
+        }
+      },
+      "sound": {
+        "layers": [
+          "room bed",
+          "material foley per shot",
+          "tail"
+        ]
+      },
+      "evidence": [
+        {
+          "tag": "EV2",
+          "claim": "Break the machine apart so the audience sees the parts it has been asked to believe in."
+        }
+      ],
+      "probes": [
+        {
+          "id": "S11_state_reached_0",
+          "type": "state_reached",
+          "target": "Chamber",
+          "channel": "loc_x",
+          "min": 1.0,
+          "within": [
+            805,
+            833
+          ],
+          "direction": "up"
+        },
+        {
+          "id": "S11_camera_distance_1",
+          "type": "camera_distance",
+          "min": 8.0
+        },
+        {
+          "id": "S11_frame_delta_9",
+          "type": "frame_delta",
+          "min": 0.008,
+          "ratio_min": 1.6
+        }
+      ],
+      "kill_if": [
+        "S11_frame_delta_9 fails"
+      ]
+    },
+    {
+      "id": "S12",
+      "frames": [
+        834,
+        965
+      ],
+      "job": "Take the argument out of the model and into a wet lab, where a hand does the pouring.",
+      "beat": {
+        "t_in": "glass on a steel bench, hands at the edge of frame",
+        "t_mid": "liquid enters and the meniscus climbs",
+        "t_out": "the flask is fuller than it was and the light has moved across the bench"
+      },
+      "state_change": {
+        "object": "camera",
+        "channel": "radius",
+        "from": 20.0,
+        "to": 14.0,
+        "at_frame": 900
+      },
+      "camera": {
+        "verbs": [
+          "dolly_in",
+          "arc_left"
+        ],
+        "from": {
+          "az": 64.0,
+          "el": 16.0,
+          "radius": 20.0,
+          "lens": 62.0
+        },
+        "to": {
+          "az": 92.0,
+          "el": 10.0,
+          "radius": 14.0,
+          "lens": 62.0
+        }
+      },
+      "sound": {
+        "layers": [
+          "room bed",
+          "material foley per shot",
+          "tail"
+        ]
+      },
+      "evidence": [
+        {
+          "tag": "EV2",
+          "claim": "Take the argument out of the model and into a wet lab, where a hand does the pouring."
+        }
+      ],
+      "probes": [
+        {
+          "id": "S12_camera_distance_0",
+          "type": "camera_distance",
+          "min": 5.0
+        },
+        {
+          "id": "S12_frame_delta_1",
+          "type": "frame_delta",
+          "min": 0.008,
+          "ratio_min": 1.6
+        },
+        {
+          "id": "S12_coverage_2",
+          "type": "subject_coverage",
+          "target": "Beetle_Rig",
+          "min": 0.01,
+          "max": 0.45
+        }
+      ],
+      "kill_if": [
+        "S12_frame_delta_1 fails"
+      ],
+      "waiver": "shipped 2026-12, pre-v19: ASL 3.91 s. This card is an audit of what was rendered, not a template for what comes next."
+    },
+    {
+      "id": "S13",
+      "frames": [
+        966,
+        1049
+      ],
+      "job": "Make the colour change the event: brown is the reaction announcing itself.",
+      "beat": {
+        "t_in": "clear liquid, cold light",
+        "t_mid": "the colour turns and the whole flask darkens",
+        "t_out": "the bench is warmer and the flask is the only saturated thing in frame"
+      },
+      "state_change": {
+        "object": "camera",
+        "channel": "radius",
+        "from": 12.0,
+        "to": 8.0,
+        "at_frame": 1000
+      },
+      "camera": {
+        "verbs": [
+          "dolly_in"
+        ],
+        "from": {
+          "az": 96.0,
+          "el": 8.0,
+          "radius": 12.0,
+          "lens": 90.0
+        },
+        "to": {
+          "az": 74.0,
+          "el": 13.0,
+          "radius": 8.0,
+          "lens": 90.0
+        },
+        "focus_pull": [
+          12.0,
+          8.0
+        ]
+      },
+      "sound": {
+        "layers": [
+          "room bed",
+          "material foley per shot",
+          "tail"
+        ]
+      },
+      "evidence": [
+        {
+          "tag": "EV1",
+          "claim": "Make the colour change the event: brown is the reaction announcing itself."
+        }
+      ],
+      "probes": [
+        {
+          "id": "S13_camera_distance_0",
+          "type": "camera_distance",
+          "min": 3.0
+        },
+        {
+          "id": "S13_colour_key_1",
+          "type": "colour_key",
+          "target": "palette:amber",
+          "min_sat": 0.18
+        },
+        {
+          "id": "S13_frame_delta_9",
+          "type": "frame_delta",
+          "min": 0.008,
+          "ratio_min": 1.6
+        }
+      ],
+      "kill_if": [
+        "S13_frame_delta_9 fails"
+      ],
+      "waiver": "shipped 2026-12, pre-v19: ASL 3.91 s. This card is an audit of what was rendered, not a template for what comes next."
+    },
+    {
+      "id": "S14",
+      "frames": [
+        1050,
+        1105
+      ],
+      "job": "Put the mechanism in front of a living animal's defence, not a beaker.",
+      "beat": {
+        "t_in": "a foam of bubbles on a dark surface",
+        "t_mid": "the foam pushes outward from one point",
+        "t_out": "the foam has crossed the frame and the origin is behind it"
+      },
+      "state_change": {
+        "object": "camera",
+        "channel": "radius",
+        "from": 14.0,
+        "to": 9.5,
+        "at_frame": 1080
+      },
+      "camera": {
+        "verbs": [
+          "dolly_in"
+        ],
+        "from": {
+          "az": 120.0,
+          "el": 12.0,
+          "radius": 14.0,
+          "lens": 72.0
+        },
+        "to": {
+          "az": 96.0,
+          "el": 17.0,
+          "radius": 9.5,
+          "lens": 72.0
+        }
+      },
+      "sound": {
+        "layers": [
+          "room bed",
+          "material foley per shot",
+          "tail"
+        ]
+      },
+      "evidence": [
+        {
+          "tag": "EV2",
+          "claim": "Put the mechanism in front of a living animal's defence, not a beaker."
+        }
+      ],
+      "probes": [
+        {
+          "id": "S14_camera_distance_0",
+          "type": "camera_distance",
+          "min": 3.5
+        },
+        {
+          "id": "S14_frame_delta_1",
+          "type": "frame_delta",
+          "min": 0.008,
+          "ratio_min": 1.6
+        },
+        {
+          "id": "S14_coverage_2",
+          "type": "subject_coverage",
+          "target": "Beetle_Rig",
+          "min": 0.01,
+          "max": 0.45
+        }
+      ],
+      "kill_if": [
+        "S14_frame_delta_1 fails"
+      ]
+    },
+    {
+      "id": "S15",
+      "frames": [
+        1106,
+        1177
+      ],
+      "job": "Get close enough that the foam's motion is the subject and the frame is nearly abstract.",
+      "beat": {
+        "t_in": "bubbles the size of the frame",
+        "t_mid": "the structure collapses and rebuilds",
+        "t_out": "the surface is unrecognisable and still moving"
+      },
+      "state_change": {
+        "object": "camera",
+        "channel": "radius",
+        "from": 9.5,
+        "to": 6.5,
+        "at_frame": 1140
+      },
+      "camera": {
+        "verbs": [
+          "dolly_in",
+          "arc_right"
+        ],
+        "from": {
+          "az": 70.0,
+          "el": 9.0,
+          "radius": 9.5,
+          "lens": 100.0
+        },
+        "to": {
+          "az": 96.0,
+          "el": 14.0,
+          "radius": 6.5,
+          "lens": 100.0
+        },
+        "focus_pull": [
+          9.5,
+          6.5
+        ]
+      },
+      "sound": {
+        "layers": [
+          "room bed",
+          "material foley per shot",
+          "tail"
+        ]
+      },
+      "evidence": [
+        {
+          "tag": "EV2",
+          "claim": "Get close enough that the foam's motion is the subject and the frame is nearly abstract."
+        }
+      ],
+      "probes": [
+        {
+          "id": "S15_camera_distance_0",
+          "type": "camera_distance",
+          "min": 2.5
+        },
+        {
+          "id": "S15_frame_delta_1",
+          "type": "frame_delta",
+          "min": 0.008,
+          "ratio_min": 1.6
+        },
+        {
+          "id": "S15_coverage_2",
+          "type": "subject_coverage",
+          "target": "Beetle_Rig",
+          "min": 0.01,
+          "max": 0.45
+        }
+      ],
+      "kill_if": [
+        "S15_frame_delta_1 fails"
+      ]
+    },
+    {
+      "id": "S16",
+      "frames": [
+        1178,
+        1255
+      ],
+      "job": "Show the evidence as an object on a tray, handled, not as a caption.",
+      "beat": {
+        "t_in": "an insect on a steel tray, small",
+        "t_mid": "the tray light rakes across the abdomen and the marginal line lights up",
+        "t_out": "the specimen is centred and the tray is empty around it"
+      },
+      "state_change": {
+        "object": "camera",
+        "channel": "radius",
+        "from": 24.0,
+        "to": 17.0,
+        "at_frame": 1240
+      },
+      "camera": {
+        "verbs": [
+          "dolly_in",
+          "arc_right"
+        ],
+        "from": {
+          "az": 78.0,
+          "el": 24.0,
+          "radius": 24.0,
+          "lens": 54.0
+        },
+        "to": {
+          "az": 104.0,
+          "el": 16.0,
+          "radius": 17.0,
+          "lens": 54.0
+        }
+      },
+      "sound": {
+        "layers": [
+          "room bed",
+          "material foley per shot",
+          "tail"
+        ]
+      },
+      "evidence": [
+        {
+          "tag": "EV2",
+          "claim": "Show the evidence as an object on a tray, handled, not as a caption."
+        }
+      ],
+      "probes": [
+        {
+          "id": "S16_camera_distance_0",
+          "type": "camera_distance",
+          "min": 6.0
+        },
+        {
+          "id": "S16_subject_coverage_1",
+          "type": "subject_coverage",
+          "target": "Beetle_Rig",
+          "min": 0.02,
+          "max": 0.35
+        },
+        {
+          "id": "S16_frame_delta_9",
+          "type": "frame_delta",
+          "min": 0.008,
+          "ratio_min": 1.6
+        }
+      ],
+      "kill_if": [
+        "S16_frame_delta_9 fails"
+      ],
+      "waiver": "shipped 2026-12, pre-v19: ASL 3.91 s. This card is an audit of what was rendered, not a template for what comes next."
+    },
+    {
+      "id": "S17",
+      "frames": [
+        1256,
+        1351
+      ],
+      "job": "The claim that carries the whole film: it was eaten, and it was still alive months later.",
+      "beat": {
+        "t_in": "a wet red interior, no horizon",
+        "t_mid": "the walls move with peristalsis and something hard is visible against them",
+        "t_out": "the hard thing is still there, unmoved, and the wall has closed around it"
+      },
+      "state_change": {
+        "object": "camera",
+        "channel": "radius",
+        "from": 22.0,
+        "to": 12.0,
+        "at_frame": 1320
+      },
+      "camera": {
+        "verbs": [
+          "dolly_in",
+          "arc_left"
+        ],
+        "from": {
+          "az": -56.0,
+          "el": 2.0,
+          "radius": 22.0,
+          "lens": 70.0
+        },
+        "to": {
+          "az": -8.0,
+          "el": 13.0,
+          "radius": 12.0,
+          "lens": 70.0
+        }
+      },
+      "sound": {
+        "layers": [
+          "room bed",
+          "material foley per shot",
+          "tail"
+        ]
+      },
+      "evidence": [
+        {
+          "tag": "EV1",
+          "claim": "The claim that carries the whole film: it was eaten, and it was still alive months later.",
+          "note": "dramatised staging of a documented behaviour \u2014 no single citable frame"
+        }
+      ],
+      "probes": [
+        {
+          "id": "S17_camera_distance_0",
+          "type": "camera_distance",
+          "min": 6.0
+        },
+        {
+          "id": "S17_frame_delta_1",
+          "type": "frame_delta",
+          "min": 0.008,
+          "ratio_min": 1.6
+        },
+        {
+          "id": "S17_coverage_2",
+          "type": "subject_coverage",
+          "target": "Beetle_Rig",
+          "min": 0.01,
+          "max": 0.45
+        }
+      ],
+      "kill_if": [
+        "S17_frame_delta_1 fails"
+      ],
+      "waiver": "shipped 2026-12, pre-v19: ASL 3.91 s. This card is an audit of what was rendered, not a template for what comes next."
+    },
+    {
+      "id": "S18",
+      "frames": [
+        1352,
+        1459
+      ],
+      "job": "Give the number its own frame, with nothing else competing for the eye.",
+      "beat": {
+        "t_in": "the frame is empty except for a held number",
+        "t_mid": "the number settles and holds",
+        "t_out": "the number is the only object and the frame is still"
+      },
+      "state_change": {
+        "object": "camera",
+        "channel": "radius",
+        "from": 12.4,
+        "to": 10.5,
+        "at_frame": 1400
+      },
+      "camera": {
+        "verbs": [
+          "dolly_in"
+        ],
+        "from": {
+          "az": 88.0,
+          "el": 2.0,
+          "radius": 12.4,
+          "lens": 64.0
+        },
+        "to": {
+          "az": 96.0,
+          "el": 4.0,
+          "radius": 10.5,
+          "lens": 64.0
+        }
+      },
+      "sound": {
+        "layers": [
+          "room bed",
+          "material foley per shot",
+          "tail"
+        ]
+      },
+      "evidence": [
+        {
+          "tag": "EV1",
+          "claim": "Give the number its own frame, with nothing else competing for the eye.",
+          "note": "dramatised staging of a documented behaviour \u2014 no single citable frame"
+        }
+      ],
+      "probes": [
+        {
+          "id": "S18_camera_distance_0",
+          "type": "camera_distance",
+          "min": 1.5
+        },
+        {
+          "id": "S18_frame_delta_9",
+          "type": "frame_delta",
+          "min": 0.008,
+          "ratio_min": 1.6
+        },
+        {
+          "id": "S18_coverage_2",
+          "type": "subject_coverage",
+          "target": "Beetle_Rig",
+          "min": 0.01,
+          "max": 0.45
+        }
+      ],
+      "kill_if": [
+        "S18_frame_delta_9 fails"
+      ],
+      "waiver": "shipped 2026-12, pre-v19: ASL 3.91 s. This card is an audit of what was rendered, not a template for what comes next."
+    },
+    {
+      "id": "S19",
+      "frames": [
+        1460,
+        1615
+      ],
+      "job": "Rebuild the chamber as an engineering drawing, so the cost of the wall is visible as a line.",
+      "beat": {
+        "t_in": "an empty sheet with one line on it",
+        "t_mid": "the chamber's section draws itself and the wall thickness appears",
+        "t_out": "the drawing is complete and the wall is the thinnest line on it"
+      },
+      "state_change": {
+        "object": "camera",
+        "channel": "radius",
+        "from": 15.0,
+        "to": 11.5,
+        "at_frame": 1520
+      },
+      "camera": {
+        "verbs": [
+          "dolly_in"
+        ],
+        "from": {
+          "az": 92.0,
+          "el": 3.0,
+          "radius": 15.0,
+          "lens": 52.0
+        },
+        "to": {
+          "az": 104.0,
+          "el": 6.0,
+          "radius": 11.5,
+          "lens": 52.0
+        }
+      },
+      "sound": {
+        "layers": [
+          "room bed",
+          "material foley per shot",
+          "tail"
+        ]
+      },
+      "evidence": [
+        {
+          "tag": "EV1",
+          "claim": "Rebuild the chamber as an engineering drawing, so the cost of the wall is visible as a line."
+        }
+      ],
+      "probes": [
+        {
+          "id": "S19_camera_distance_0",
+          "type": "camera_distance",
+          "min": 3.0
+        },
+        {
+          "id": "S19_frame_delta_1",
+          "type": "frame_delta",
+          "min": 0.008,
+          "ratio_min": 1.6
+        },
+        {
+          "id": "S19_coverage_2",
+          "type": "subject_coverage",
+          "target": "Beetle_Rig",
+          "min": 0.01,
+          "max": 0.45
+        }
+      ],
+      "kill_if": [
+        "S19_frame_delta_1 fails"
+      ],
+      "waiver": "shipped 2026-12, pre-v19: ASL 3.91 s. This card is an audit of what was rendered, not a template for what comes next."
+    },
+    {
+      "id": "S20",
+      "frames": [
+        1616,
+        1727
+      ],
+      "job": "The reversal lands here: the same chamber that looked like a weapon is a containment vessel.",
+      "beat": {
+        "t_in": "the instrument seen wide, cold and dark",
+        "t_mid": "the chamber lights from inside and the bench picks it up",
+        "t_out": "the camera has come around to the nozzle side and the chamber is still lit"
+      },
+      "state_change": {
+        "object": "camera",
+        "channel": "az",
+        "from": 96.0,
+        "to": 140.0,
+        "at_frame": 1670
+      },
+      "camera": {
+        "verbs": [
+          "arc_right",
+          "dolly_in"
+        ],
+        "from": {
+          "az": 96.0,
+          "el": 28.0,
+          "radius": 41.0,
+          "lens": 38.0
+        },
+        "to": {
+          "az": 140.0,
+          "el": 13.0,
+          "radius": 23.0,
+          "lens": 38.0
+        }
+      },
+      "sound": {
+        "layers": [
+          "room bed",
+          "material foley per shot",
+          "tail"
+        ]
+      },
+      "evidence": [
+        {
+          "tag": "EV2",
+          "claim": "The reversal lands here: the same chamber that looked like a weapon is a containment vessel."
+        }
+      ],
+      "probes": [
+        {
+          "id": "S20_camera_arc_0",
+          "type": "camera_arc",
+          "min": 30.0
+        },
+        {
+          "id": "S20_camera_distance_1",
+          "type": "camera_distance",
+          "min": 8.0
+        },
+        {
+          "id": "S20_frame_delta_2",
+          "type": "frame_delta",
+          "min": 0.008,
+          "ratio_min": 1.6
+        }
+      ],
+      "kill_if": [
+        "S20_frame_delta_2 fails"
+      ],
+      "waiver": "shipped 2026-12, pre-v19: ASL 3.91 s. This card is an audit of what was rendered, not a template for what comes next."
+    },
+    {
+      "id": "S21",
+      "frames": [
+        1728,
+        1835
+      ],
+      "job": "Leave the animal alive and moving, so the film ends on a behaviour rather than a symbol.",
+      "beat": {
+        "t_in": "the beetle on the leaf, abdomen still raised",
+        "t_mid": "it lowers the abdomen and walks out of the light",
+        "t_out": "the leaf holds an empty place where the animal was"
+      },
+      "state_change": {
+        "object": "Beetle_Rig",
+        "channel": "loc_x",
+        "from": 0.0,
+        "to": 3.2,
+        "at_frame": 1800
+      },
+      "camera": {
+        "verbs": [
+          "side_tracking",
+          "dolly_out"
+        ],
+        "from": {
+          "az": -40.0,
+          "el": 10.0,
+          "radius": 26.0,
+          "lens": 85.0
+        },
+        "to": {
+          "az": -6.0,
+          "el": 16.0,
+          "radius": 17.0,
+          "lens": 85.0
+        },
+        "focus_pull": [
+          26.0,
+          17.0
+        ]
+      },
+      "sound": {
+        "layers": [
+          "room bed",
+          "material foley per shot",
+          "tail"
+        ]
+      },
+      "evidence": [
+        {
+          "tag": "EV2",
+          "claim": "Leave the animal alive and moving, so the film ends on a behaviour rather than a symbol."
+        }
+      ],
+      "probes": [
+        {
+          "id": "S21_state_reached_0",
+          "type": "state_reached",
+          "target": "Beetle_Rig",
+          "channel": "loc_x",
+          "min": 1.5,
+          "within": [
+            1780,
+            1835
+          ]
+        },
+        {
+          "id": "S21_frame_delta_1",
+          "type": "frame_delta",
+          "min": 0.008,
+          "ratio_min": 1.6
+        },
+        {
+          "id": "S21_coverage_2",
+          "type": "subject_coverage",
+          "target": "Beetle_Rig",
+          "min": 0.01,
+          "max": 0.45
+        }
+      ],
+      "kill_if": [
+        "S21_frame_delta_1 fails"
+      ],
+      "waiver": "shipped 2026-12, pre-v19: ASL 3.91 s. This card is an audit of what was rendered, not a template for what comes next."
+    },
+    {
+      "id": "S22",
+      "frames": [
+        1836,
+        2039
+      ],
+      "job": "Return to the world the film opened on, with the animal smaller than it was.",
+      "beat": {
+        "t_in": "a wet leaf field at night, wide",
+        "t_mid": "the camera pulls back and the animal becomes one dark shape among leaves",
+        "t_out": "the leaf is the subject and the beetle is a detail on it"
+      },
+      "state_change": {
+        "object": "camera",
+        "channel": "radius",
+        "from": 34.0,
+        "to": 44.0,
+        "at_frame": 1950
+      },
+      "camera": {
+        "verbs": [
+          "dolly_out"
+        ],
+        "from": {
+          "az": 120.0,
+          "el": 14.0,
+          "radius": 34.0,
+          "lens": 70.0
+        },
+        "to": {
+          "az": 138.0,
+          "el": 20.0,
+          "radius": 44.0,
+          "lens": 70.0
+        }
+      },
+      "sound": {
+        "layers": [
+          "room bed",
+          "material foley per shot",
+          "tail"
+        ]
+      },
+      "evidence": [
+        {
+          "tag": "EV2",
+          "claim": "Return to the world the film opened on, with the animal smaller than it was."
+        }
+      ],
+      "probes": [
+        {
+          "id": "S22_camera_distance_0",
+          "type": "camera_distance",
+          "min": 6.0
+        },
+        {
+          "id": "S22_frame_delta_1",
+          "type": "frame_delta",
+          "min": 0.008,
+          "ratio_min": 1.6
+        },
+        {
+          "id": "S22_coverage_2",
+          "type": "subject_coverage",
+          "target": "Beetle_Rig",
+          "min": 0.01,
+          "max": 0.45
+        }
+      ],
+      "kill_if": [
+        "S22_frame_delta_1 fails"
+      ],
+      "waiver": "shipped 2026-12, pre-v19: ASL 3.91 s. This card is an audit of what was rendered, not a template for what comes next."
+    },
+    {
+      "id": "S23",
+      "frames": [
+        2040,
+        2159
+      ],
+      "job": "Close the loop on the same frame the film opened with, one idea heavier.",
+      "beat": {
+        "t_in": "the end card, alone",
+        "t_mid": "the card holds and the track has already stopped",
+        "t_out": "the frame is the last frame of the film"
+      },
+      "state_change": {
+        "object": "camera",
+        "channel": "radius",
+        "from": 12.0,
+        "to": 10.0,
+        "at_frame": 2100
+      },
+      "camera": {
+        "verbs": [
+          "dolly_in"
+        ],
+        "from": {
+          "az": 90.0,
+          "el": 2.0,
+          "radius": 12.0,
+          "lens": 60.0
+        },
+        "to": {
+          "az": 96.0,
+          "el": 3.0,
+          "radius": 10.0,
+          "lens": 60.0
+        }
+      },
+      "sound": {
+        "layers": [
+          "room bed",
+          "material foley per shot",
+          "tail"
+        ]
+      },
+      "evidence": [
+        {
+          "tag": "EV1",
+          "claim": "Close the loop on the same frame the film opened with, one idea heavier.",
+          "note": "dramatised staging of a documented behaviour \u2014 no single citable frame"
+        }
+      ],
+      "probes": [
+        {
+          "id": "S23_camera_distance_0",
+          "type": "camera_distance",
+          "min": 1.0
+        },
+        {
+          "id": "S23_frame_delta_9",
+          "type": "frame_delta",
+          "min": 0.008,
+          "ratio_min": 1.6
+        },
+        {
+          "id": "S23_coverage_2",
+          "type": "subject_coverage",
+          "target": "Beetle_Rig",
+          "min": 0.01,
+          "max": 0.45
+        }
+      ],
+      "kill_if": [
+        "S23_frame_delta_9 fails"
+      ],
+      "waiver": "shipped 2026-12, pre-v19: ASL 3.91 s. This card is an audit of what was rendered, not a template for what comes next."
+    }
+  ]
+}

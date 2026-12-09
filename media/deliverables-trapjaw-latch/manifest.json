@@ -1,0 +1,31 @@
+{
+  "film": "trapjaw-latch",
+  "generated": true,
+  "artifacts": [
+    {
+      "file": "media/deliverables-trapjaw-latch/thumbnails/thumb_1.jpg",
+      "sha256": "ee94ada27236f16a48ee016a3b12171ae769d3afda52ba3848339fe5ba1ab911",
+      "bytes": 121348
+    },
+    {
+      "file": "media/deliverables-trapjaw-latch/thumbs.json",
+      "sha256": "8fb515b493606d8e5455e21aeab629b0dc19acffee0c2918c67a1ffe230f7632",
+      "bytes": 185
+    },
+    {
+      "file": "media/deliverables-trapjaw-latch/metadata.md",
+      "sha256": "df518b5980229a9c614fb8ba018358eb672c937a59bc64875c260b3f3b226179",
+      "bytes": 613
+    },
+    {
+      "file": "media/deliverables-trapjaw-latch/shorts.md",
+      "sha256": "b466f1c8a4ea25f4154287d659ae42d5eb258bef3f904595699f237aa2456748",
+      "bytes": 419
+    },
+    {
+      "file": "media/trapjaw-latch-pilot.mp4",
+      "sha256": "4ba48053645702a516c9ec005df6bb7d79b93ceb16cefece813bb798a38384b8",
+      "bytes": 4899500
+    }
+  ]
+}

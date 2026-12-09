@@ -1,0 +1,216 @@
+{
+  "schema_version": "1.0",
+  "id": "pov-swallowed-bomb-45s",
+  "title": "POV: You Just Swallowed a Live Bomb",
+  "fps": 24,
+  "frames": 1080,
+  "duration_sec": 45.0,
+  "aspect": "9:16",
+  "resolution": {
+    "x": 1080,
+    "y": 1920
+  },
+  "source_film": "short F3 \u2014 monarch-cam SHORT-POV-bombardier-bible (7-shot pack)",
+  "twist_source": "Sugiura & Sato 2018, Biology Letters \u2014 43% vomited 12-107 min, 16/16 alive, one survived 562 days",
+  "rebuild": {
+    "picture": "projects/bombardier-beetle/short_bomb_engine.py",
+    "compose": "projects/bombardier-beetle/compose_short.py",
+    "audio": "projects/bombardier-beetle/short_bomb_audio.py",
+    "source_frames": "/tmp/short_bomb/frames (Cycles, 405x720 / 486x864, 3 spp, OIDN)"
+  },
+  "audio": {
+    "engine": "eargasm_sfx_engine.master_v17_soundtrack",
+    "target_lufs": -14.0,
+    "note": "read ran 47.2 s, so the whole read is fitted 1.135x with atempo (pitch kept); 0.30 s of silence sits before the first in-body pulse; the pop is lowpassed to 900 Hz because it happens inside a body",
+    "measured_lufs": -14.09,
+    "true_peak_dbtp": -1.0,
+    "speech_sec": 40.62,
+    "speech_share": 0.9,
+    "vo_lines": 9,
+    "vo_stems": "projects/bombardier-beetle/build/vo/sb_L*.wav",
+    "median_vo_gap_sec": 0.1,
+    "max_vo_gap_sec": 0.7,
+    "atempo": 1.0,
+    "onsets_per_sec": 4.64,
+    "side_mid": 0.073,
+    "crest_db": 14.06,
+    "sub_band_pct": 29.6,
+    "max_onset_gap_sec": 0.67
+  },
+  "shots": {
+    "B01": {
+      "shot": "B01",
+      "engine": "short_bomb_engine (Cycles)",
+      "set": "throat",
+      "start": 0,
+      "end": 54,
+      "dur_s": 2.292
+    },
+    "B02": {
+      "shot": "B02",
+      "engine": "short_bomb_engine (Cycles)",
+      "set": "throat",
+      "start": 55,
+      "end": 109,
+      "dur_s": 2.292
+    },
+    "B03": {
+      "shot": "B03",
+      "engine": "short_bomb_engine (Cycles)",
+      "set": "gut",
+      "start": 110,
+      "end": 176,
+      "dur_s": 2.792
+    },
+    "B04": {
+      "shot": "B04",
+      "engine": "short_bomb_engine (Cycles)",
+      "set": "gut",
+      "start": 177,
+      "end": 238,
+      "dur_s": 2.583
+    },
+    "B05": {
+      "shot": "B05",
+      "engine": "short_bomb_engine (Cycles)",
+      "set": "gut",
+      "start": 239,
+      "end": 291,
+      "dur_s": 2.208
+    },
+    "B06": {
+      "shot": "B06",
+      "engine": "short_bomb_engine (Cycles)",
+      "set": "cutaway",
+      "start": 292,
+      "end": 358,
+      "dur_s": 2.792
+    },
+    "B07": {
+      "shot": "B07",
+      "engine": "short_bomb_engine (Cycles)",
+      "set": "cutaway",
+      "start": 359,
+      "end": 411,
+      "dur_s": 2.208
+    },
+    "B08": {
+      "shot": "B08",
+      "engine": "short_bomb_engine (Cycles)",
+      "set": "cutaway",
+      "start": 412,
+      "end": 464,
+      "dur_s": 2.208
+    },
+    "B09": {
+      "shot": "B09",
+      "engine": "short_bomb_engine (Cycles)",
+      "set": "cutaway",
+      "start": 465,
+      "end": 512,
+      "dur_s": 2.0
+    },
+    "B10": {
+      "shot": "B10",
+      "engine": "short_bomb_engine (Cycles)",
+      "set": "jet",
+      "start": 513,
+      "end": 550,
+      "dur_s": 1.583
+    },
+    "B11": {
+      "shot": "B11",
+      "engine": "short_bomb_engine (Cycles)",
+      "set": "jet",
+      "start": 551,
+      "end": 588,
+      "dur_s": 1.583
+    },
+    "B12": {
+      "shot": "B12",
+      "engine": "short_bomb_engine (Cycles)",
+      "set": "jet",
+      "start": 589,
+      "end": 631,
+      "dur_s": 1.792
+    },
+    "B13": {
+      "shot": "B13",
+      "engine": "short_bomb_engine (Cycles)",
+      "set": "gut",
+      "start": 632,
+      "end": 693,
+      "dur_s": 2.583
+    },
+    "B14": {
+      "shot": "B14",
+      "engine": "short_bomb_engine (Cycles)",
+      "set": "gut",
+      "start": 694,
+      "end": 755,
+      "dur_s": 2.583
+    },
+    "B15": {
+      "shot": "B15",
+      "engine": "short_bomb_engine (Cycles)",
+      "set": "leaf",
+      "start": 756,
+      "end": 813,
+      "dur_s": 2.417
+    },
+    "B16": {
+      "shot": "B16",
+      "engine": "short_bomb_engine (Cycles)",
+      "set": "leaf",
+      "start": 814,
+      "end": 871,
+      "dur_s": 2.417
+    },
+    "B17": {
+      "shot": "B17",
+      "engine": "short_bomb_engine (Cycles)",
+      "set": "card",
+      "start": 872,
+      "end": 943,
+      "dur_s": 3.0
+    },
+    "B18": {
+      "shot": "B18",
+      "engine": "short_bomb_engine (Cycles)",
+      "set": "card",
+      "start": 944,
+      "end": 1015,
+      "dur_s": 3.0
+    },
+    "B19": {
+      "shot": "B19",
+      "engine": "short_bomb_engine (Cycles)",
+      "set": "card",
+      "start": 1016,
+      "end": 1079,
+      "dur_s": 2.667
+    }
+  },
+  "deliverable": {
+    "file": "media/pov-swallowed-bomb-45s.mp4",
+    "size_mib": 51.8,
+    "resolution": "1080x1920",
+    "fps": 24,
+    "duration_sec": 45.0,
+    "codec": "h264 high / aac 256k",
+    "renders": 1080,
+    "beats": 19
+  },
+  "shot_beats": [
+    "S01 4.5s",
+    "S02 7.5s",
+    "S03 8.5s",
+    "S04 5.0s",
+    "S05 7.0s",
+    "S06 4.0s",
+    "S07 4.5s",
+    "S08 4.0s"
+  ],
+  "beats": 19,
+  "average_shot_length_sec": 2.37
+}

@@ -1,0 +1,93 @@
+{
+  "this": {
+    "luma_mean": 0.3335324198835426,
+    "dark_share": 0.15559692215363513,
+    "sat_mean": 0.4462046722157134,
+    "key_fill": 0.7567848333483072,
+    "detail_share": 0.4383085027581383,
+    "sat_sd_over_mean": 0.39995051133451087,
+    "hue_circ_sd_deg": 33.371182565378675,
+    "chroma_coverage": 0.47344475831763966,
+    "de_p95": 41.1637580871582,
+    "de_median": 2.8893074989318848,
+    "glitch_density": 0.0,
+    "cut_contrast": 3.0782904624938965,
+    "caption_ink": 0.005256719393004115,
+    "caption_band_px": 243.5
+  },
+  "benchmark": {
+    "luma_mean": 0.3411413418423188,
+    "dark_share": 0.029116410818713447,
+    "sat_mean": 0.4367060904440127,
+    "key_fill": 0.46532812511789823,
+    "detail_share": 0.4557584668378694,
+    "sat_sd_over_mean": 0.1937966672125392,
+    "hue_circ_sd_deg": 13.826532969989879,
+    "chroma_coverage": 0.6142324561403508,
+    "de_p95": 5.866811513900757,
+    "de_median": 1.8509469032287598,
+    "glitch_density": 0.0,
+    "cut_contrast": 0.0,
+    "caption_ink": 0.004535450678200129,
+    "caption_band_px": 107.0
+  },
+  "bands": {
+    "luma_mean": [
+      0.28,
+      0.42
+    ],
+    "dark_share": [
+      0.0,
+      0.08
+    ],
+    "sat_mean": [
+      0.37,
+      0.59
+    ],
+    "key_fill": [
+      0.35,
+      0.68
+    ],
+    "detail_share": [
+      0.36,
+      0.62
+    ],
+    "sat_sd_over_mean": [
+      0.0,
+      0.3
+    ],
+    "hue_circ_sd_deg": [
+      0.0,
+      25.0
+    ],
+    "glitch_density": [
+      0.0,
+      0.02
+    ],
+    "cut_contrast": [
+      0.0,
+      40.0
+    ],
+    "caption_ink": [
+      0.0,
+      0.006
+    ],
+    "caption_band_px": [
+      0,
+      200
+    ]
+  },
+  "verdict": {
+    "luma_mean": "pass",
+    "dark_share": "FAIL",
+    "sat_mean": "pass",
+    "key_fill": "FAIL",
+    "detail_share": "pass",
+    "sat_sd_over_mean": "FAIL",
+    "hue_circ_sd_deg": "FAIL",
+    "glitch_density": "pass",
+    "cut_contrast": "pass",
+    "caption_ink": "pass",
+    "caption_band_px": "FAIL"
+  }
+}

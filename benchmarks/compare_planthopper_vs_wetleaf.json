@@ -1,0 +1,488 @@
+{
+  "a": {
+    "file": "media/planthopper-gears-v17-ultra-full-film.mp4",
+    "raster": "1080x1920",
+    "fps": 30.0,
+    "duration_s": 76.6,
+    "frames": 2298,
+    "shots": 20,
+    "scenes": 10,
+    "asl_s": 3.83,
+    "cuts_per_min": 14.9,
+    "longest_s": 8.07,
+    "shortest_s": 1.7,
+    "shots_over_3s": 9,
+    "endpoint_mean": 0.1372,
+    "endpoint_median": 0.125,
+    "below_floor": 0,
+    "ratio_mean": 4.78,
+    "scene_cuts_detected": 16,
+    "static_share": 0.0,
+    "lufs": -14.02,
+    "true_peak": -1.01,
+    "lra": 1.5,
+    "saturation": 0.466,
+    "black_floor": 0.0,
+    "grain": 15.39,
+    "per_shot": [
+      {
+        "id": "S01A",
+        "frames": [
+          0,
+          68
+        ],
+        "len": 69,
+        "endpoint": 0.0722,
+        "ratio": 5.57
+      },
+      {
+        "id": "S01B",
+        "frames": [
+          69,
+          141
+        ],
+        "len": 73,
+        "endpoint": 0.1519,
+        "ratio": 3.59
+      },
+      {
+        "id": "S02A",
+        "frames": [
+          142,
+          192
+        ],
+        "len": 51,
+        "endpoint": 0.1934,
+        "ratio": 3.34
+      },
+      {
+        "id": "S02B",
+        "frames": [
+          193,
+          263
+        ],
+        "len": 71,
+        "endpoint": 0.2633,
+        "ratio": 3.77
+      },
+      {
+        "id": "S03A",
+        "frames": [
+          264,
+          324
+        ],
+        "len": 61,
+        "endpoint": 0.1231,
+        "ratio": 6.64
+      },
+      {
+        "id": "S03B",
+        "frames": [
+          325,
+          396
+        ],
+        "len": 72,
+        "endpoint": 0.2034,
+        "ratio": 3.43
+      },
+      {
+        "id": "S03C",
+        "frames": [
+          397,
+          478
+        ],
+        "len": 82,
+        "endpoint": 0.0869,
+        "ratio": 4.69
+      },
+      {
+        "id": "S04",
+        "frames": [
+          479,
+          551
+        ],
+        "len": 73,
+        "endpoint": 0.0936,
+        "ratio": 2.37
+      },
+      {
+        "id": "S05",
+        "frames": [
+          552,
+          713
+        ],
+        "len": 162,
+        "endpoint": 0.13,
+        "ratio": 5.08
+      },
+      {
+        "id": "S06",
+        "frames": [
+          714,
+          843
+        ],
+        "len": 130,
+        "endpoint": 0.1989,
+        "ratio": 5.65
+      },
+      {
+        "id": "S07",
+        "frames": [
+          844,
+          1049
+        ],
+        "len": 206,
+        "endpoint": 0.0587,
+        "ratio": 3.8
+      },
+      {
+        "id": "S08",
+        "frames": [
+          1050,
+          1245
+        ],
+        "len": 196,
+        "endpoint": 0.163,
+        "ratio": 3.48
+      },
+      {
+        "id": "S09",
+        "frames": [
+          1246,
+          1321
+        ],
+        "len": 76,
+        "endpoint": 0.1164,
+        "ratio": 6.41
+      },
+      {
+        "id": "S10",
+        "frames": [
+          1322,
+          1392
+        ],
+        "len": 71,
+        "endpoint": 0.065,
+        "ratio": 5.75
+      },
+      {
+        "id": "S11",
+        "frames": [
+          1393,
+          1634
+        ],
+        "len": 242,
+        "endpoint": 0.0985,
+        "ratio": 2.73
+      },
+      {
+        "id": "S12",
+        "frames": [
+          1635,
+          1812
+        ],
+        "len": 178,
+        "endpoint": 0.1567,
+        "ratio": 3.0
+      },
+      {
+        "id": "S13",
+        "frames": [
+          1813,
+          1994
+        ],
+        "len": 182,
+        "endpoint": 0.1269,
+        "ratio": 6.64
+      },
+      {
+        "id": "S14",
+        "frames": [
+          1995,
+          2129
+        ],
+        "len": 135,
+        "endpoint": 0.1107,
+        "ratio": 6.39
+      },
+      {
+        "id": "S15",
+        "frames": [
+          2130,
+          2229
+        ],
+        "len": 100,
+        "endpoint": 0.2245,
+        "ratio": 6.87
+      },
+      {
+        "id": "S16",
+        "frames": [
+          2230,
+          2297
+        ],
+        "len": 68,
+        "endpoint": 0.1076,
+        "ratio": 6.43
+      }
+    ]
+  },
+  "b": {
+    "file": "media_tmp/wet-leaf-90s-audit.mp4",
+    "raster": "1920x1080",
+    "fps": 24.0,
+    "duration_s": 90.0,
+    "frames": 2160,
+    "shots": 23,
+    "scenes": 9,
+    "asl_s": 3.91,
+    "cuts_per_min": 14.7,
+    "longest_s": 9.0,
+    "shortest_s": 0.92,
+    "shots_over_3s": 14,
+    "endpoint_mean": 0.0179,
+    "endpoint_median": 0.015,
+    "below_floor": 6,
+    "ratio_mean": 3.65,
+    "scene_cuts_detected": 13,
+    "static_share": 0.022,
+    "lufs": -14.08,
+    "true_peak": -2.85,
+    "lra": 5.7,
+    "saturation": 0.421,
+    "black_floor": 1.7,
+    "grain": 16.99,
+    "per_shot": [
+      {
+        "id": "S01",
+        "frames": [
+          0,
+          215
+        ],
+        "len": 216,
+        "endpoint": 0.0148,
+        "ratio": 1.91
+      },
+      {
+        "id": "S02",
+        "frames": [
+          216,
+          335
+        ],
+        "len": 120,
+        "endpoint": 0.0176,
+        "ratio": 4.27
+      },
+      {
+        "id": "S03",
+        "frames": [
+          336,
+          397
+        ],
+        "len": 62,
+        "endpoint": 0.0029,
+        "ratio": 1.93
+      },
+      {
+        "id": "S04",
+        "frames": [
+          398,
+          455
+        ],
+        "len": 58,
+        "endpoint": 0.0061,
+        "ratio": 2.37
+      },
+      {
+        "id": "S05",
+        "frames": [
+          456,
+          545
+        ],
+        "len": 90,
+        "endpoint": 0.01,
+        "ratio": 3.54
+      },
+      {
+        "id": "S06",
+        "frames": [
+          546,
+          581
+        ],
+        "len": 36,
+        "endpoint": 0.0456,
+        "ratio": 6.76
+      },
+      {
+        "id": "S07",
+        "frames": [
+          582,
+          647
+        ],
+        "len": 66,
+        "endpoint": 0.0334,
+        "ratio": 4.85
+      },
+      {
+        "id": "S08",
+        "frames": [
+          648,
+          679
+        ],
+        "len": 32,
+        "endpoint": 0.015,
+        "ratio": 5.26
+      },
+      {
+        "id": "S09",
+        "frames": [
+          680,
+          701
+        ],
+        "len": 22,
+        "endpoint": 0.0014,
+        "ratio": 1.5
+      },
+      {
+        "id": "S10",
+        "frames": [
+          702,
+          801
+        ],
+        "len": 100,
+        "endpoint": 0.024,
+        "ratio": 2.03
+      },
+      {
+        "id": "S11",
+        "frames": [
+          802,
+          833
+        ],
+        "len": 32,
+        "endpoint": 0.0371,
+        "ratio": 3.57
+      },
+      {
+        "id": "S12",
+        "frames": [
+          834,
+          965
+        ],
+        "len": 132,
+        "endpoint": 0.0156,
+        "ratio": 4.74
+      },
+      {
+        "id": "S13",
+        "frames": [
+          966,
+          1049
+        ],
+        "len": 84,
+        "endpoint": 0.0312,
+        "ratio": 5.63
+      },
+      {
+        "id": "S14",
+        "frames": [
+          1050,
+          1105
+        ],
+        "len": 56,
+        "endpoint": 0.0211,
+        "ratio": 4.71
+      },
+      {
+        "id": "S15",
+        "frames": [
+          1106,
+          1177
+        ],
+        "len": 72,
+        "endpoint": 0.0295,
+        "ratio": 5.17
+      },
+      {
+        "id": "S16",
+        "frames": [
+          1178,
+          1255
+        ],
+        "len": 78,
+        "endpoint": 0.026,
+        "ratio": 3.5
+      },
+      {
+        "id": "S17",
+        "frames": [
+          1256,
+          1351
+        ],
+        "len": 96,
+        "endpoint": 0.0089,
+        "ratio": 2.94
+      },
+      {
+        "id": "S18",
+        "frames": [
+          1352,
+          1459
+        ],
+        "len": 108,
+        "endpoint": 0.0128,
+        "ratio": 3.39
+      },
+      {
+        "id": "S19",
+        "frames": [
+          1460,
+          1615
+        ],
+        "len": 156,
+        "endpoint": 0.0135,
+        "ratio": 3.16
+      },
+      {
+        "id": "S20",
+        "frames": [
+          1616,
+          1727
+        ],
+        "len": 112,
+        "endpoint": 0.0056,
+        "ratio": 3.29
+      },
+      {
+        "id": "S21",
+        "frames": [
+          1728,
+          1835
+        ],
+        "len": 108,
+        "endpoint": 0.0055,
+        "ratio": 3.0
+      },
+      {
+        "id": "S22",
+        "frames": [
+          1836,
+          2039
+        ],
+        "len": 204,
+        "endpoint": 0.0065,
+        "ratio": 1.81
+      },
+      {
+        "id": "S23",
+        "frames": [
+          2040,
+          2159
+        ],
+        "len": 120,
+        "endpoint": 0.0273,
+        "ratio": 4.57
+      }
+    ]
+  }
+}

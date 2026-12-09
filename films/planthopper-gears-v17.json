@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "id": "planthopper-gears-v17",
+  "title": "Planthopper Gears \u2014 The Insect That Threw Away Its Gears",
+  "fps": 30,
+  "frames": 2298,
+  "duration_sec": 76.6,
+  "aspect": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "render": {
+    "resolution": [
+      540,
+      960
+    ],
+    "engine": "CYCLES",
+    "denoiser": "OPENIMAGEDENOISE",
+    "denoising_passes": "RGB_ALBEDO",
+    "denoising_prefilter": "FAST",
+    "motion_blur": true
+  },
+  "engines": {
+    "act1": "projects/planthopper-gears-v17-ultra-pilot/blender_v17_ultra_engine.py",
+    "act2to4": "projects/planthopper-gears-v17-ultra-pilot/blender_v17_acts2to4_engine.py"
+  },
+  "build": {
+    "frames_3d": [
+      "/tmp/v17_pilot_build/frames_3d",
+      "/tmp/v17_full_build/frames_3d"
+    ],
+    "frames_1080p": "/tmp/v17_full_build/frames_1080p",
+    "lookdev": "/tmp/v17_full_build/lookdev",
+    "master_wav": "/tmp/v17_full_build/v17_full_asmr_master_76_6s.wav",
+    "audio_builder": "projects/planthopper-gears-v17-ultra-pilot/build_v17_full_asmr_audio.py",
+    "compositor": "projects/planthopper-gears-v17-ultra-pilot/compose_v17_full_master.py",
+    "note": "frames_3d may be a list: resume scans every directory, so split builds are handled."
+  },
+  "acts": [
+    {
+      "id": "I",
+      "title": "Hook + mechanism",
+      "shots": [
+        "S01A",
+        "S01B",
+        "S02A",
+        "S02B",
+        "S03A",
+        "S03B",
+        "S03C",
+        "S04"
+      ]
+    },
+    {
+      "id": "II",
+      "title": "Neural canyon + the dead-nymph experiment",
+      "shots": [
+        "S05",
+        "S06",
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "III",
+      "title": "Molt, shed gears, fracture, 700 G",
+      "shots": [
+        "S09",
+        "S10",
+        "S11",
+        "S12"
+      ]
+    },
+    {
+      "id": "IV",
+      "title": "Fillet, 1957 optics, Mobius loop",
+      "shots": [
+        "S13",
+        "S14",
+        "S15",
+        "S16"
+      ]
+    }
+  ],
+  "shots": {
+    "S01A": {
+      "start": 0,
+      "end": 68,
+      "engine": "act1",
+      "scene": "macro",
+      "shutter": 0.22,
+      "spp": 4
+    },
+    "S01B": {
+      "start": 69,
+      "end": 141,
+      "engine": "act1",
+      "scene": "macro",
+      "shutter": 0.25,
+      "spp": 4
+    },
+    "S02A": {
+      "start": 142,
+      "end": 192,
+      "engine": "act1",
+      "scene": "watch",
+      "shutter": 0.22,
+      "spp": 4
+    },
+    "S02B": {
+      "start": 193,
+      "end": 263,
+      "engine": "act1",
+      "scene": "sem",
+      "shutter": 0.2,
+      "spp": 4
+    },
+    "S03A": {
+      "start": 264,
+      "end": 324,
+      "engine": "act1",
+      "scene": "street",
+      "shutter": 0.2,
+      "spp": 4
+    },
+    "S03B": {
+      "start": 325,
+      "end": 396,
+      "engine": "act1",
+      "scene": "street",
+      "shutter": 0.25,
+      "spp": 4
+    },
+    "S03C": {
+      "start": 397,
+      "end": 478,
+      "engine": "act1",
+      "scene": "street",
+      "shutter": 0.2,
+      "spp": 4
+    },
+    "S04": {
+      "start": 479,
+      "end": 551,
+      "engine": "act1",
+      "scene": "macro",
+      "shutter": 0.24,
+      "spp": 4
+    },
+    "S05": {
+      "start": 552,
+      "end": 713,
+      "engine": "act2to4",
+      "scene": "neural_sem",
+      "shutter": 0.22,
+      "spp": 2
+    },
+    "S06": {
+      "start": 714,
+      "end": 843,
+      "engine": "act2to4",
+      "scene": "neural_sem",
+      "shutter": 0.24,
+      "spp": 2
+    },
+    "S07": {
+      "start": 844,
+      "end": 1049,
+      "engine": "act2to4",
+      "scene": "cambridge_lab",
+      "shutter": 0.2,
+      "spp": 2
+    },
+    "S08": {
+      "start": 1050,
+      "end": 1245,
+      "engine": "act2to4",
+      "scene": "cambridge_lab",
+      "shutter": 0.25,
+      "spp": 2
+    },
+    "S09": {
+      "start": 1246,
+      "end": 1321,
+      "engine": "act2to4",
+      "scene": "molt_adult",
+      "shutter": 0.2,
+      "spp": 2
+    },
+    "S10": {
+      "start": 1322,
+      "end": 1392,
+      "engine": "act2to4",
+      "scene": "molt_adult",
+      "shutter": 0.24,
+      "spp": 2
+    },
+    "S11": {
+      "start": 1393,
+      "end": 1634,
+      "engine": "act2to4",
+      "scene": "fracture",
+      "shutter": 0.24,
+      "spp": 2
+    },
+    "S12": {
+      "start": 1635,
+      "end": 1812,
+      "engine": "act2to4",
+      "scene": "molt_adult",
+      "shutter": 0.26,
+      "spp": 2
+    },
+    "S13": {
+      "start": 1813,
+      "end": 1994,
+      "engine": "act2to4",
+      "scene": "fillet_hist",
+      "shutter": 0.2,
+      "spp": 2
+    },
+    "S14": {
+      "start": 1995,
+      "end": 2129,
+      "engine": "act2to4",
+      "scene": "fillet_hist",
+      "shutter": 0.22,
+      "spp": 2
+    },
+    "S15": {
+      "start": 2130,
+      "end": 2229,
+      "engine": "act2to4",
+      "scene": "macro_leaf",
+      "shutter": 0.22,
+      "spp": 2
+    },
+    "S16": {
+      "start": 2230,
+      "end": 2297,
+      "engine": "act2to4",
+      "scene": "macro_leaf",
+      "shutter": 0.2,
+      "spp": 2
+    }
+  },
+  "audio": {
+    "target_lufs": -14.0,
+    "lufs_tolerance": 2.0,
+    "max_true_peak_dbtp": -1.0,
+    "master_ceiling_dbtp": -1.5,
+    "sample_rate": 48000,
+    "vo_dir": "assets/vo/v17",
+    "vo_lines": [
+      "vo_01.wav",
+      "vo_02.wav",
+      "vo_03.wav",
+      "vo_04.wav",
+      "vo_05.wav",
+      "vo_06.wav",
+      "vo_07.wav",
+      "vo_08.wav",
+      "vo_09.wav"
+    ],
+    "silence_at_sec": 41.7
+  },
+  "typography": {
+    "mode": "karaoke-spring-clean-screen",
+    "cards": 76,
+    "narrated_words": 210,
+    "max_words_per_card": 4
+  },
+  "gates": {
+    "max_static_hold_sec": 3.0,
+    "min_cuts_per_min": 12,
+    "level_plan": "docs/examples/example_plan_spider_web.json",
+    "visual_ssim_min": 0.85
+  },
+  "deliverable": {
+    "filename": "media/planthopper-gears-v17-ultra-full-film.mp4",
+    "sha256": "230887e311b6b753e4b21660e878c48ba2d1631042439018c63e5fd4d81f7f1e",
+    "faststart": true,
+    "drive_file_id": "1HO8db6oOkBA9PtM249_d1PAbFAD98C1M"
+  },
+  "biomech": {
+    "model": "latch_spring",
+    "module": "sdk/monarch_blender_v16/latch_spring.py",
+    "gate": "scripts/verify_physics_gate.py",
+    "params": {
+      "m_body_kg": 5e-06,
+      "m_leg_kg": 1.2e-06,
+      "r_g_m": 0.001,
+      "r_eff_m": 0.001,
+      "theta0_rad": 2.0,
+      "k_nm_per_rad": 1e-05,
+      "damping": 0.06,
+      "body_len_m": 0.003
+    },
+    "targets": {
+      "peak_accel_g": [
+        300,
+        500
+      ],
+      "stroke_ms": [
+        0.4,
+        1.2
+      ],
+      "takeoff_vel_m_s": [
+        1.0,
+        4.0
+      ],
+      "yaw_geared_deg_max": 5.0,
+      "yaw_gearless_deg_min": 25.0
+    },
+    "measured": {
+      "peak_accel_g": 418.08,
+      "stroke_ms": 0.556,
+      "takeoff_vel_m_s": 1.458,
+      "yaw_geared_deg": 3.577,
+      "yaw_gearless_deg": 35.774
+    }
+  },
+  "loop": {
+    "first_frame": 0,
+    "last_frame": 2297,
+    "object_returned": "the slumbering nymph on the same leaf, one idea heavier"
+  },
+  "fingerprint": {
+    "world": "macro_garden__black_vacuum__museum_optics",
+    "palette": [
+      "obsidian_black",
+      "brass_gold",
+      "cyan_resilin",
+      "coral_alert"
+    ],
+    "instruments": [
+      "cambridge_micro_forceps",
+      "1957_brass_magnifier",
+      "2020s_high_speed_camera"
+    ],
+    "sound_materials": [
+      "rosewood_marimba",
+      "walnut_ratchet",
+      "silk_leather",
+      "water_bloop",
+      "sub_heartbeat"
+    ]
+  },
+  "series": "small-machines",
+  "episode": 1
+}

@@ -20,6 +20,11 @@ import sys
 
 TOTAL_MAX = 24
 PASS_TOTAL = 22
+# Same-season siblings share a world on purpose (see films/season.json), so they are held
+# to the series bar; anything outside the season still has to clear the foreign bar.
+SIBLING_DIVERGENCE_MIN = 25
+FOREIGN_DIVERGENCE_MIN = 65
+LONG_FORM_SEC = 120
 KILLERS = {"physical_spine", "stakes_anchor", "one_image",
            "truth_discipline", "sound_identity"}
 CRITERIA = [
@@ -80,10 +85,16 @@ def check_structure(plan, errors):
         fps = 30
     last_expected = int(round(dur * fps)) - 1
 
-    # acts: exactly 4, contiguous, ending at the last frame
+    # acts: contiguous, ending at the last frame. The count is a law, not a taste:
+    # a 30-90s short carries 4 acts (hook, mechanism, reversal, loop); past two
+    # minutes a 4-act spine forces 30s acts and the middle sags, so long-form
+    # carries 5. The exception is bounded and stated here so it cannot creep.
     acts = plan.get("acts") or []
-    if len(acts) != 4:
-        fail(errors, f"acts must contain exactly 4 entries (got {len(acts)})")
+    dur = float(film.get("duration_sec") or 0)
+    want_acts = 5 if dur > LONG_FORM_SEC else 4
+    if len(acts) != want_acts:
+        fail(errors, f"acts must contain exactly {want_acts} entries for a {dur:.0f}s film "
+                     f"(got {len(acts)}) — 4 acts up to {LONG_FORM_SEC:.0f}s, 5 beyond it")
     prev_end = -1
     for i, act in enumerate(acts):
         s, e = act.get("start"), act.get("end")
@@ -165,8 +176,21 @@ def check_structure(plan, errors):
     # anti-clone
     ac = plan.get("anti_clone") or {}
     div = ac.get("divergence_pct")
-    if not isinstance(div, (int, float)) or div < 65:
-        fail(errors, f"anti_clone.divergence_pct must be >= 65 (got {div!r})")
+    series = (ac.get("series") or "").strip()
+    if series and series != "none":
+        # a declared season episode: series bar applies, but the foreign bar still must be met
+        if not isinstance(div, (int, float)) or div < SIBLING_DIVERGENCE_MIN:
+            fail(errors, f"anti_clone.divergence_pct must be >= {SIBLING_DIVERGENCE_MIN} for a "
+                         f"season sibling (got {div!r})")
+        foreign = ac.get("foreign_divergence_pct")
+        if not isinstance(foreign, (int, float)) or foreign < FOREIGN_DIVERGENCE_MIN:
+            fail(errors, f"a season sibling must still clear {FOREIGN_DIVERGENCE_MIN}% against "
+                         f"the nearest FOREIGN film (anti_clone.foreign_divergence_pct, "
+                         f"got {foreign!r}) — sharing a series is not permission to clone")
+    else:
+        if not isinstance(div, (int, float)) or div < FOREIGN_DIVERGENCE_MIN:
+            fail(errors, f"anti_clone.divergence_pct must be >= {FOREIGN_DIVERGENCE_MIN} "
+                         f"(got {div!r})")
 
 
 def template():

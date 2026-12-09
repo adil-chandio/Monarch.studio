@@ -1,0 +1,343 @@
+{
+  "film": {
+    "title": "Eaten Alive — Then It Fired From Inside",
+    "topic": "How a bombardier beetle builds a chemical cannon inside its own abdomen, and how it survives being swallowed by the animal it shoots",
+    "duration_sec": 620.0,
+    "fps": 24,
+    "aspect": "16:9",
+    "language": "en",
+    "series": "chemistry-of-small-things",
+    "episode": 1,
+    "note": "A beetle that keeps a boiling pulse-jet in its abdomen, survives a toad's stomach for up to 562 days, and makes engineers copy its rhythm."
+  },
+  "criteria": {
+    "physical_spine": {
+      "score": 2,
+      "evidence": "The spine is a pressure budget. Two reservoirs hold a defused mix, a valve gates it into an enzyme-lined chamber, the reaction pushes the mixture to 100 °C — the boiling point of water — in a few milliseconds, the pressure shuts the valve in less time than the reaction takes to travel backwards, and the jet leaves at the tip of the abdomen rather than through it. Every beat spends or withholds pressure."
+    },
+    "stakes_anchor": {
+      "score": 2,
+      "evidence": "Your own kitchen has the same two chemicals under the sink — peroxide and a reducer — and mixing them does nothing but turn brown. That is the experiment the film runs on screen, and it is the reason the beetle's cannon is chemistry with a trigger rather than chemistry that happens by accident."
+    },
+    "scale_inversion": {
+      "score": 2,
+      "evidence": "The whole weapon is smaller than a grain of rice, and it throws a jet at 10 m/s, hot enough to reach the boiling point of water, which is a range of numbers that does not belong to something you can hold between two fingers."
+    },
+    "one_image": {
+      "score": 2,
+      "evidence": "One image carries the film: a beetle walking out of a toad's mouth after up to 107 min inside, covered in mucus, on its own legs. Every act either builds the machine that makes that possible or argues about whether it could exist at all, and the last frame is identical to the first."
+    },
+    "reversal": {
+      "score": 2,
+      "evidence": "The premise is that the cannon is irreducibly complex and half a cannon would kill its owner. The film disproves its own premise with the same object it opened on: a living beetle called Metrius foams the identical mixture out of the identical glands rather than firing it, with no valve, no chamber pressure and no aim — a half-built cannon that wins fights."
+    },
+    "instrument": {
+      "score": 2,
+      "evidence": "The instrument is the reaction chamber itself, filmed from inside: synchrotron X-rays through a living beetle at two thousand frames per second turn an argument about design into a pressure trace you can read faster than any diagram, which is why the argument dies on film rather than in a footnote."
+    },
+    "truth_discipline": {
+      "score": 2,
+      "evidence": "Every number on screen carries a tag. Measured and published values are tagged measured, and the numbers on screen are the published ones: a median of 13 explosions per spray and 43 % of toads vomiting, not the popular 70 and the invented magazine count. The sequence of evolutionary steps is tagged as still unproven in its details, and the magazine size is tagged contested because the popular figure is not a measured value. The film says out loud which rung of the ladder nobody has evidence for. Sourced: 100 °C the spray leaves the beetle at about the boiling point of water (Arndt et al., Science 348:563 (2015); Aneshansley & Eisner, Science 166 (1969)) 10 m/s jet velocity at the tip of the abdomen (Arndt et al., Science 348:563 (2015)) 13 median number of explosions in a single spray, range 2 to 46 (Arndt et al., Science 348:563 (2015), table S2) 667 Hz median pulsation rate across 35 gland firings (Arndt et al., Science 348:563 (2015)) 976 Hz upper end of the measured pulsation range, which starts at 341 Hz (Arndt et al., Science 348:563 (2015)) 25 % hydrogen peroxide concentration in the reservoir (Aneshansley & Eisner, Science 166 (1969)) 10 % hydroquinone concentration in the same reservoir (Aneshansley & Eisner, Science 166 (1969)) 20 % fraction of the mixture that flash-vaporizes to steam in the chamber (Aneshansley & Eisner, Science 166 (1969)) 5 nL volume of the droplets the inlet admits per pulse (Arndt et al., Science 348:563 (2015)) 43 % share of toads that vomited the beetle after swallowing it (Sugiura & Sato, Biology Letters 14:20170647 (2018)) 12 min shortest time between being swallowed and being vomited (Sugiura & Sato, Biology Letters 14:20170647 (2018)) 107 min longest time between being swallowed and being vomited (Sugiura & Sato, Biology Letters 14:20170647 (2018)) 16 vomited beetles that were all alive and active (Sugiura & Sato, Biology Letters 14:20170647 (2018)) 562 days survival of the longest-lived vomited beetle (Sugiura & Sato, Biology Letters 14:20170647 (2018)) 2 weeks minimum survival for 15 of the 16 vomited beetles (Sugiura & Sato, Biology Letters 14:20170647 (2018)) 37 beetles used in the escape experiment, 23 to one toad species and 14 to the other (Sugiura & Sato, Biology Letters 14:20170647 (2018)) 1996 year Darwin's Black Box made the irreducibility argument mainstream (Behe, Darwin's Black Box, Free Press (1996)) 2018 year of the Kobe University escape experiment (Sugiura & Sato, Biology Letters 14:20170647 (2018))"
+    },
+    "sound_identity": {
+      "score": 2,
+      "evidence": "Sound identity is mechanical: a pulse train of dry pops recorded tight and pitched at the measured 976 Hz ceiling, a sub-bass heartbeat under the toad, a wet gurgle for the stomach, and typewriter ticks for claims. No orchestral hit appears anywhere in the film, the score is thinner than the room tone, and the pops are the only thing allowed to be loud."
+    },
+    "restraint": {
+      "score": 2,
+      "evidence": "No explosions on screen that the beetle did not make. No slow-motion shot without a number attached to it. The score stops for one beat before the vomit, because the reveal is a sound inside a body and a chord would cover it up."
+    },
+    "loop": {
+      "score": 2,
+      "evidence": "The first frame and the last frame are the same beetle on the same wet leaf with the abdomen raised; the first frame has it about to be eaten and the last has it walking away, with framing identical to the first, so the film closes without a seam."
+    },
+    "anti_clone": {
+      "score": 2,
+      "evidence": "A different world from the season's macro bench: a wet forest floor at night with a living predator in frame, versus an empty black vacuum with museum optics. Different instruments (a synchrotron beam, a dissection tray), different palette, different sound material.",
+      "divergence_pct": 79.1
+    },
+    "craft_density": {
+      "score": 2,
+      "evidence": "Every beat carries one of three things: a mechanism that is drawn and labelled, a number with a source, or a claim that the film then tests. Nothing is repeated for rhythm, and the single repeated shot is the beetle itself, used as a measuring stick across five acts rather than as filler."
+    }
+  },
+  "one_image": "One image carries the film: a beetle walking out of a toad's mouth after up to 107 min inside, covered in mucus, on its own legs. Every act either builds the machine that makes that possible or argues about whether it could exist at all, and the last frame is identical to the first.",
+  "question": {
+    "first_3s": "The toad just swallowed it whole — so how is this beetle still alive?",
+    "answered_at_sec": 490.0
+  },
+  "reversal": {
+    "premise": "A weapon that explodes inside an animal should kill the animal that carries it.",
+    "flip": "The premise is that the cannon is irreducibly complex and half a cannon would kill its owner. The film disproves its own premise with the same object it opened on: a living beetle called Metrius foams the identical mixture out of the identical glands rather than firing it, with no valve, no chamber pressure and no aim — a half-built cannon that wins fights.",
+    "same_prop": true,
+    "at_pct": 79.0
+  },
+  "claims": [
+    {
+      "text": "the spray leaves the beetle at about the boiling point of water (100 °C)",
+      "tag": "EV0",
+      "source": "Arndt et al., Science 348:563 (2015); Aneshansley & Eisner, Science 166 (1969)"
+    },
+    {
+      "text": "jet velocity at the tip of the abdomen (10 m/s)",
+      "tag": "EV0",
+      "source": "Arndt et al., Science 348:563 (2015)"
+    },
+    {
+      "text": "median number of explosions in a single spray, range 2 to 46 (13)",
+      "tag": "EV0",
+      "source": "Arndt et al., Science 348:563 (2015), table S2"
+    },
+    {
+      "text": "median pulsation rate across 35 gland firings (667 Hz)",
+      "tag": "EV0",
+      "source": "Arndt et al., Science 348:563 (2015)"
+    },
+    {
+      "text": "upper end of the measured pulsation range, which starts at 341 Hz (976 Hz)",
+      "tag": "EV0",
+      "source": "Arndt et al., Science 348:563 (2015)"
+    },
+    {
+      "text": "hydrogen peroxide concentration in the reservoir (25 %)",
+      "tag": "EV0",
+      "source": "Aneshansley & Eisner, Science 166 (1969)"
+    },
+    {
+      "text": "hydroquinone concentration in the same reservoir (10 %)",
+      "tag": "EV0",
+      "source": "Aneshansley & Eisner, Science 166 (1969)"
+    },
+    {
+      "text": "fraction of the mixture that flash-vaporizes to steam in the chamber (20 %)",
+      "tag": "EV0",
+      "source": "Aneshansley & Eisner, Science 166 (1969)"
+    },
+    {
+      "text": "volume of the droplets the inlet admits per pulse (5 nL)",
+      "tag": "EV0",
+      "source": "Arndt et al., Science 348:563 (2015)"
+    },
+    {
+      "text": "share of toads that vomited the beetle after swallowing it (43 %)",
+      "tag": "EV0",
+      "source": "Sugiura & Sato, Biology Letters 14:20170647 (2018)"
+    },
+    {
+      "text": "shortest time between being swallowed and being vomited (12 min)",
+      "tag": "EV0",
+      "source": "Sugiura & Sato, Biology Letters 14:20170647 (2018)"
+    },
+    {
+      "text": "longest time between being swallowed and being vomited (107 min)",
+      "tag": "EV0",
+      "source": "Sugiura & Sato, Biology Letters 14:20170647 (2018)"
+    },
+    {
+      "text": "vomited beetles that were all alive and active (16)",
+      "tag": "EV0",
+      "source": "Sugiura & Sato, Biology Letters 14:20170647 (2018)"
+    },
+    {
+      "text": "survival of the longest-lived vomited beetle (562 days)",
+      "tag": "EV0",
+      "source": "Sugiura & Sato, Biology Letters 14:20170647 (2018)"
+    },
+    {
+      "text": "minimum survival for 15 of the 16 vomited beetles (2 weeks)",
+      "tag": "EV0",
+      "source": "Sugiura & Sato, Biology Letters 14:20170647 (2018)"
+    },
+    {
+      "text": "beetles used in the escape experiment, 23 to one toad species and 14 to the other (37)",
+      "tag": "EV0",
+      "source": "Sugiura & Sato, Biology Letters 14:20170647 (2018)"
+    },
+    {
+      "text": "year Darwin's Black Box made the irreducibility argument mainstream (1996)",
+      "tag": "EV0",
+      "source": "Behe, Darwin's Black Box, Free Press (1996)"
+    },
+    {
+      "text": "year of the Kobe University escape experiment (2018)",
+      "tag": "EV0",
+      "source": "Sugiura & Sato, Biology Letters 14:20170647 (2018)"
+    }
+  ],
+  "sound_palette": {
+    "chosen": [
+      "pulse_train_pops",
+      "sub_bass_heartbeat",
+      "wet_gurgle",
+      "typewriter_ticks",
+      "relief_string_swell"
+    ],
+    "banned": [
+      "orchestral_trailer_hits",
+      "stock_whoosh_transitions",
+      "ambient_pad_bed"
+    ],
+    "silence_at_sec": 520.0
+  },
+  "acts": [
+    {
+      "act": "I",
+      "start": 0,
+      "end": 1199,
+      "job": "Act 1"
+    },
+    {
+      "act": "II",
+      "start": 1200,
+      "end": 5519,
+      "job": "Act 2"
+    },
+    {
+      "act": "III",
+      "start": 5520,
+      "end": 10319,
+      "job": "Act 3"
+    },
+    {
+      "act": "IV",
+      "start": 10320,
+      "end": 12959,
+      "job": "Act 4"
+    },
+    {
+      "act": "V",
+      "start": 12960,
+      "end": 14879,
+      "job": "Act 5"
+    }
+  ],
+  "loop": {
+    "first_frame": 0,
+    "last_frame": 14879,
+    "object_returned": "the same beetle on the same wet leaf, abdomen raised and aiming, exactly as the first frame showed it"
+  },
+  "anti_clone": {
+    "last_film": "trapjaw-latch",
+    "divergence_pct": 79.1,
+    "differences": [
+      "world",
+      "palette",
+      "instruments",
+      "sound_materials",
+      "rhythm"
+    ],
+    "foreign_divergence_pct": 79.1,
+    "nearest_is_sibling": false
+  },
+  "facts": [
+    {
+      "value": "100 °C",
+      "claim": "the spray leaves the beetle at about the boiling point of water",
+      "tag": "EV0",
+      "source": "Arndt et al., Science 348:563 (2015); Aneshansley & Eisner, Science 166 (1969)"
+    },
+    {
+      "value": "10 m/s",
+      "claim": "jet velocity at the tip of the abdomen",
+      "tag": "EV0",
+      "source": "Arndt et al., Science 348:563 (2015)"
+    },
+    {
+      "value": "13",
+      "claim": "median number of explosions in a single spray, range 2 to 46",
+      "tag": "EV0",
+      "source": "Arndt et al., Science 348:563 (2015), table S2"
+    },
+    {
+      "value": "667 Hz",
+      "claim": "median pulsation rate across 35 gland firings",
+      "tag": "EV0",
+      "source": "Arndt et al., Science 348:563 (2015)"
+    },
+    {
+      "value": "976 Hz",
+      "claim": "upper end of the measured pulsation range, which starts at 341 Hz",
+      "tag": "EV0",
+      "source": "Arndt et al., Science 348:563 (2015)"
+    },
+    {
+      "value": "25 %",
+      "claim": "hydrogen peroxide concentration in the reservoir",
+      "tag": "EV0",
+      "source": "Aneshansley & Eisner, Science 166 (1969)"
+    },
+    {
+      "value": "10 %",
+      "claim": "hydroquinone concentration in the same reservoir",
+      "tag": "EV0",
+      "source": "Aneshansley & Eisner, Science 166 (1969)"
+    },
+    {
+      "value": "20 %",
+      "claim": "fraction of the mixture that flash-vaporizes to steam in the chamber",
+      "tag": "EV0",
+      "source": "Aneshansley & Eisner, Science 166 (1969)"
+    },
+    {
+      "value": "5 nL",
+      "claim": "volume of the droplets the inlet admits per pulse",
+      "tag": "EV0",
+      "source": "Arndt et al., Science 348:563 (2015)"
+    },
+    {
+      "value": "43 %",
+      "claim": "share of toads that vomited the beetle after swallowing it",
+      "tag": "EV0",
+      "source": "Sugiura & Sato, Biology Letters 14:20170647 (2018)"
+    },
+    {
+      "value": "12 min",
+      "claim": "shortest time between being swallowed and being vomited",
+      "tag": "EV0",
+      "source": "Sugiura & Sato, Biology Letters 14:20170647 (2018)"
+    },
+    {
+      "value": "107 min",
+      "claim": "longest time between being swallowed and being vomited",
+      "tag": "EV0",
+      "source": "Sugiura & Sato, Biology Letters 14:20170647 (2018)"
+    },
+    {
+      "value": "16",
+      "claim": "vomited beetles that were all alive and active",
+      "tag": "EV0",
+      "source": "Sugiura & Sato, Biology Letters 14:20170647 (2018)"
+    },
+    {
+      "value": "562 days",
+      "claim": "survival of the longest-lived vomited beetle",
+      "tag": "EV0",
+      "source": "Sugiura & Sato, Biology Letters 14:20170647 (2018)"
+    },
+    {
+      "value": "2 weeks",
+      "claim": "minimum survival for 15 of the 16 vomited beetles",
+      "tag": "EV0",
+      "source": "Sugiura & Sato, Biology Letters 14:20170647 (2018)"
+    },
+    {
+      "value": "37",
+      "claim": "beetles used in the escape experiment, 23 to one toad species and 14 to the other",
+      "tag": "EV0",
+      "source": "Sugiura & Sato, Biology Letters 14:20170647 (2018)"
+    },
+    {
+      "value": "1996",
+      "claim": "year Darwin's Black Box made the irreducibility argument mainstream",
+      "tag": "EV0",
+      "source": "Behe, Darwin's Black Box, Free Press (1996)"
+    },
+    {
+      "value": "2018",
+      "claim": "year of the Kobe University escape experiment",
+      "tag": "EV0",
+      "source": "Sugiura & Sato, Biology Letters 14:20170647 (2018)"
+    }
+  ],
+  "compiled_from": "projects/bombardier-beetle/bombardier.mst"
+}

@@ -1,3 +1,10 @@
+---
+name: 07-autonomous-ultra-monarch
+description: Kinetic-cinema and physics pass for a sequence: camera as narrator, Newtonian impact, real shutter motion blur, 3-layer binaural Foley at -14 LUFS. Use when a cut looks flat or floaty.
+metadata:
+  status: prose-only
+---
+
 # Stage 07 — V17 "Autonomous Ultra Monarch" Kinetic Cinema, Physics & Eargasm SFX (`SKILL.md`)
 
 > **Benchmark Standard:** Every shot produced in `Monarch.studio` must go beyond static photorealism into **hypnotic viewer retention** — where the camera acts as an active physical narrator, every impact obeys Newton's 3rd Law, every moving frame renders real Cycles 3D shutter motion blur + linear optical halation, and every micro-action is paired with 3-layer binaural Foley mastered via Spotify `pedalboard` to `-14.0 LUFS`.
@@ -21,14 +28,20 @@
 
 ---
 
-## 2. Biomechanical Action-Reaction Physics (`biomech_physics.py`)
+## 2. Biomechanical Action-Reaction Physics (`biomech_physics.py`) + Simulated Catapults (`latch_spring.py`)
 
 1. **Newton's 3rd Law Recoil (`damped_recoil_spring`):**
    - Nothing launches from a frozen statue-like floor or leaf. Whenever a character/mechanism fires or lands, deflect and oscillate the supporting leaf/branch/chassis (`-A * exp(-zeta*w*t) * sin(w_d*t)`).
 2. **Secondary Micro-Matter (`eval_ballistic_droplet` & `create_macro_pollen_motes`):**
    - Scatter resting dewdrops, dust, or sparks into ballistic parabolic arcs (`z0 + vz*t - 0.5*g*t^2`) with Rayleigh capillary oscillation at the exact frame of detonation.
    - Populate macro scenes with 3D floating golden-hour pollen motes (`Emission` spheres in shallow `f/0.48..0.62` DOF) for organic foreground/background optical bokeh and velocity light trails.
-3. **C1 Bullet-Time Speed Ramping (`speed_ramp_progress`):**
+3. **Launches come from the latch, not from a curve (`latch_spring.py`, `17.5.0`):**
+   - Build every jump from `simulate_catapult(CatapultParams(...))` and sample it with `bake_curves(fps, frames)`. The returned `theta/omega/accel_g/vel` arrays are your F-curves; nothing is eyeballed.
+   - Gate it: `scripts/verify_physics_gate.py`. Bands: `300–500 G`, `0.4–1.2 ms`, `1–4 m/s`; latch must not leak before release. Measured reference: `418 G`, `0.56 ms`, `1.46 m/s`, `25%` energy transfer.
+   - Tune `k` (stiffness) and `damping` until the gate passes — not until the frame looks fast. If the picture and the physics disagree, the picture is wrong.
+   - Yaw: geared release (`30 us`) gives `3.6 deg`, gearless (`300 us`) gives `35.8 deg`. That ratio is what makes the "threw away its gears" beat legible.
+
+4. **C1 Bullet-Time Speed Ramping (`speed_ramp_progress`):**
    - Enter fast (`180%`), drop into `25%` bullet-time right at the mechanical mesh / apex / failure moment so the viewer's eye registers every tooth, then snap out crisp.
 
 ---

@@ -1,3 +1,10 @@
+---
+name: 08-full-length-four-act-production
+description: Take an approved ~18 s pilot to a 60-90 s four-act film without re-rendering the pilot or breaking continuity. Use when a pilot is signed off and the full length is next.
+metadata:
+  status: prose-only
+---
+
 # Stage 08 — Full-Length 4-Act Production (Pilot -> `2,298`-Frame Film) (`SKILL.md`)
 
 > **Mission:** turn an approved `~18s` pilot into a complete `60–90s` multi-act film **without re-rendering the approved pilot, without breaking continuity, and without blowing the bash timeout**. This is the exact playbook used to take the V17 pilot (`0..551`) to the V17.1 `76.60s` full film (`0..2297`).
@@ -8,6 +15,18 @@
 - `projects/planthopper-gears-v17-ultra-pilot/build_full_film_meshes_v17.py` — all new bespoke `*_v17.ply` hero meshes in one deterministic script.
 - `projects/planthopper-gears-v17-ultra-pilot/compose_v17_full_master.py` — the full-length `1080p` compositor.
 - `benchmarks/PRODUCTION_LEDGER.md` — measured `s/frame` so you can size batches correctly.
+
+---
+
+## 0. Describe The Film In One File (`film.json`) — do this first
+
+1. Start from the template: `.venv/bin/python3 scripts/validate_film.py --new > films/<film>.json`.
+2. Fill in: `fps`, `frames`, `duration_sec`, `resolution`, `acts` -> `shots` (each with `start`, `end`, `engine`, `scene`, `shutter`, `spp`), `audio` (VO lines, `master_ceiling_dbtp: -1.5`, `max_true_peak_dbtp: -1.0`), `typography`, `gates`, `deliverable`.
+3. `build.frames_3d` may be a **list** of directories — split builds (pilot + continuation) are normal and the resume scanner unions them.
+4. Validate until clean: `.venv/bin/python3 scripts/validate_film.py films/<film>.json`
+5. From then on, never hardcode a frame range in a script: read it from the film file. `monarch status` gives rendered-vs-missing per shot with a measured ETA, and `monarch render --execute` renders only the gaps after a crash.
+
+**Why this replaced duplicated constants:** the shot registry used to exist in three places (engine spec, compositor frame count, docs). One of them being stale is invisible until frames are missing at the end of a four-hour render.
 
 ---
 
